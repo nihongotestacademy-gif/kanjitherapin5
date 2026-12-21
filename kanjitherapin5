@@ -46,6 +46,15 @@
             color: #1e293b;
             -webkit-tap-highlight-color: transparent;
         }
+        .watermark-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180' viewBox='0 0 260 180'%3E%3Cg transform='rotate(-22 130 90)'%3E%3Ctext x='130' y='98' text-anchor='middle' fill='%231e2d7d' font-family='sans-serif' font-size='22' font-weight='700' letter-spacing='2'%3EAbdul Malek%3C/text%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
         .jp-text {
             font-family: 'Noto Sans JP', sans-serif;
         }
@@ -80,12 +89,6 @@
         .fade-in {
             animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        .logo-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 9999px;
-        }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -100,13 +103,13 @@
     </style>
 </head>
 <body class="min-h-screen flex justify-center items-start py-4 px-3 sm:py-8">
+    <div class="watermark-overlay" aria-hidden="true"></div>
 
     <!-- Mobile-First App Container -->
-    <main class="w-full max-w-[480px] relative">
+    <main class="w-full max-w-[480px] relative z-10">
 
         <!-- ==================== 1. HOME SCREEN ==================== -->
         <section id="home-screen" class="app-card p-5 sm:p-7 relative fade-in">
-            <!-- Top-left Pill Button -->
             <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 bg-white text-navy font-semibold text-sm px-3 py-1.5 rounded-full pill-shadow border border-slate-100 hover:bg-slate-50 transition mb-4 cursor-pointer">
                 <svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                     <defs>
@@ -131,7 +134,6 @@
                 <span>‹ হাব</span>
             </button>
 
-            <!-- Circular Emblem / Logo Badge -->
             <div class="flex flex-col items-center text-center">
                 <div class="w-32 h-32 rounded-full p-1 bg-gradient-to-tr from-[#ec4899] via-[#f59e0b] to-[#4f46e5] shadow-lg mb-3 flex items-center justify-center overflow-hidden bg-white">
                     <svg class="w-full h-full rounded-full" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ManabiOrbit Logo">
@@ -204,7 +206,6 @@
                     </svg>
                 </div>
 
-                <!-- Brand Name -->
                 <div class="text-lg sm:text-xl font-extrabold tracking-tight mb-0.5">
                     <span class="text-navy">Manabi</span><span class="text-pink-600">Orbit</span>
                     <span class="jp-text text-xs font-bold text-navy/80 ml-1">(まなびオービット)</span>
@@ -213,12 +214,10 @@
                     Learn • Practice • Achieve
                 </p>
 
-                <!-- Large Golden Kanji Emblem -->
                 <div class="jp-text text-5xl sm:text-6xl font-bold text-amberGold tracking-widest mb-2 drop-shadow-sm">
                     漢字
                 </div>
 
-                <!-- Subtitle & Main Title -->
                 <p class="text-xs sm:text-sm font-bold tracking-[0.12em] text-navy/75 uppercase mb-1">
                     JLPT N5 — বেসিক ও জোড়া কাঞ্জি প্রস্তুতি
                 </p>
@@ -226,19 +225,16 @@
                     JLPT N5 কাঞ্জি কুইজ<br>সম্পূর্ণ মক টেস্ট
                 </h1>
 
-                <!-- Dark Navy Pill Banner -->
                 <div class="w-full bg-navy text-white text-sm sm:text-base font-medium py-2.5 px-4 rounded-xl shadow-md mb-4 flex items-center justify-center gap-2">
                     <span>N5 পরীক্ষার প্রস্তুতির জন্য...</span>
                     <span>🎌</span>
                 </div>
 
-                <!-- Light Slate Info Card -->
                 <div class="w-full bg-slate-100 text-slate-700 text-left text-sm sm:text-[15px] leading-relaxed p-4 rounded-2xl mb-5 border border-slate-200/70">
                     <p class="font-semibold text-navy mb-1">কাঞ্জি হবে পানির মত সহজ! 💧</p>
                     <p>২৫টি লেসনের একক কাঞ্জি ও গুরুত্বপূর্ণ <strong>জোড়া কাঞ্জি (Compound Kanji)</strong> নিয়ে এই কুইজ। উত্তরের পর পাবেন অন্যোমি, কুনিওমি, বানান ও উদাহরণ বাক্য!</p>
                 </div>
 
-                <!-- 3-Column Stat Cards -->
                 <div class="grid grid-cols-3 gap-2.5 w-full mb-5">
                     <div class="bg-slate-50 border border-slate-200/80 rounded-2xl py-3 px-2 text-center shadow-sm">
                         <div class="text-2xl font-bold text-navy" id="home-total-q">0</div>
@@ -254,7 +250,6 @@
                     </div>
                 </div>
 
-                <!-- Quiz Mode Selector (3 Modes) -->
                 <div class="w-full grid grid-cols-3 gap-2 mb-4">
                     <button type="button" id="mode-all" onclick="setQuizMode('all')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border-2 border-navy bg-navy/10 text-navy transition cursor-pointer leading-tight">
                         সব প্রশ্ন<br><span class="font-normal opacity-80">(All)</span>
@@ -267,7 +262,6 @@
                     </button>
                 </div>
 
-                <!-- Start Quiz CTA Button -->
                 <button type="button" onclick="startQuiz()" class="btn-navy w-full text-white font-bold text-lg py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 cursor-pointer">
                     <span>পরীক্ষা শুরু করুন</span>
                     <span class="text-sm">▶</span>
@@ -277,7 +271,6 @@
 
         <!-- ==================== 2. QUIZ SCREEN ==================== -->
         <section id="quiz-screen" class="hidden fade-in">
-            <!-- Top Bar -->
             <div class="mb-3 px-1">
                 <div class="flex items-center justify-between gap-2 mb-2.5">
                     <div class="flex items-center gap-2">
@@ -298,21 +291,17 @@
                     </div>
                 </div>
 
-                <!-- Progress Indicator & Live Score -->
                 <div class="flex justify-between items-center text-xs sm:text-sm font-semibold text-slate-600 mb-1.5">
                     <span id="progress-text">প্রশ্ন 1 / 100</span>
                     <span id="live-score" class="text-navy">সঠিক: 0</span>
                 </div>
 
-                <!-- Smooth Progress Bar -->
                 <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                     <div id="progress-bar" class="h-full bg-navy rounded-full transition-all duration-300" style="width: 1%;"></div>
                 </div>
             </div>
 
-            <!-- Main White Quiz Card -->
             <div class="app-card p-5 sm:p-6">
-                <!-- Card Top Bar: Gold Pill Badge, Type Badge & Mini Logo -->
                 <div class="flex justify-between items-center mb-4">
                     <div class="flex items-center gap-2">
                         <span class="jp-text inline-block text-xs font-bold text-amberGold border border-amberGold/50 bg-amberGold/10 px-3 py-0.5 rounded-full">
@@ -324,22 +313,18 @@
                     </div>
                 </div>
 
-                <!-- Large Navy Kanji Display Box -->
                 <div class="w-full bg-lavender rounded-2xl py-9 sm:py-11 px-4 flex items-center justify-center mb-5 border border-slate-200/60">
                     <span id="kanji-display" class="jp-text text-[54px] sm:text-[64px] font-bold text-navy tracking-wider leading-none select-none text-center">
                         日本
                     </span>
                 </div>
 
-                <!-- Question Prompt -->
                 <h3 class="text-center text-lg sm:text-xl font-bold text-slate-800 mb-4">
                     এই কাঞ্জির অর্থ কী?
                 </h3>
 
-                <!-- 4 Option Buttons Container -->
                 <div id="options-container" class="flex flex-col gap-2.5"></div>
 
-                <!-- Soft Warm Yellow Explanation Card -->
                 <div id="explanation-card" class="hidden mt-5 bg-cream border border-[#fde68a] rounded-2xl p-4 text-sm sm:text-[15px] text-slate-800 leading-relaxed fade-in">
                     <p class="font-bold text-navy mb-1" id="exp-answer"></p>
                     <p class="mb-1" id="exp-reading"></p>
@@ -349,7 +334,6 @@
                     </div>
                 </div>
 
-                <!-- Next Question / Finish Button -->
                 <button type="button" id="next-btn" onclick="nextQuestion()" class="hidden btn-navy w-full text-white font-bold text-base sm:text-lg py-3.5 rounded-2xl shadow-md mt-4 flex items-center justify-center gap-2 cursor-pointer fade-in">
                     <span id="next-btn-text">পরবর্তী প্রশ্ন</span>
                     <span class="text-sm">▶</span>
