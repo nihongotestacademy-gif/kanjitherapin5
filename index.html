@@ -107,7 +107,7 @@
         <!-- ==================== 1. HOME SCREEN ==================== -->
         <section id="home-screen" class="app-card p-5 sm:p-7 relative fade-in">
             <!-- Top-left Pill Button -->
-            <button onclick="goHome()" class="inline-flex items-center gap-1.5 bg-white text-navy font-semibold text-sm px-3 py-1.5 rounded-full pill-shadow border border-slate-100 hover:bg-slate-50 transition mb-4 cursor-pointer">
+            <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 bg-white text-navy font-semibold text-sm px-3 py-1.5 rounded-full pill-shadow border border-slate-100 hover:bg-slate-50 transition mb-4 cursor-pointer">
                 <svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="ring-sm-1" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -134,7 +134,6 @@
             <!-- Circular Emblem / Logo Badge -->
             <div class="flex flex-col items-center text-center">
                 <div class="w-32 h-32 rounded-full p-1 bg-gradient-to-tr from-[#ec4899] via-[#f59e0b] to-[#4f46e5] shadow-lg mb-3 flex items-center justify-center overflow-hidden bg-white">
-                    <!-- Rich Self-Contained ManabiOrbit SVG Emblem -->
                     <svg class="w-full h-full rounded-full" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ManabiOrbit Logo">
                         <defs>
                             <linearGradient id="bgSky" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -159,19 +158,13 @@
                                 <circle cx="120" cy="120" r="108"/>
                             </clipPath>
                         </defs>
-                        <!-- Background & Gold/Gradient Border -->
                         <circle cx="120" cy="120" r="115" fill="#ffffff" stroke="url(#outerRing)" stroke-width="8"/>
                         <circle cx="120" cy="120" r="108" fill="url(#bgSky)" stroke="#f59e0b" stroke-width="3"/>
 
                         <g clip-path="url(#circleClip)">
-                            <!-- Rising Sun -->
                             <circle cx="120" cy="88" r="44" fill="url(#sunGrad)" opacity="0.92"/>
-
-                            <!-- Soft Clouds -->
                             <ellipse cx="64" cy="108" rx="22" ry="8" fill="#ffffff" opacity="0.8"/>
                             <ellipse cx="182" cy="102" rx="20" ry="7" fill="#ffffff" opacity="0.8"/>
-
-                            <!-- Red Torii Gate -->
                             <g transform="translate(152, 74)">
                                 <path d="M2 8 Q28 0 54 8 L52 14 Q28 8 4 14 Z" fill="#dc2626"/>
                                 <rect x="8" y="18" width="40" height="5" rx="1.5" fill="#dc2626"/>
@@ -179,13 +172,8 @@
                                 <rect x="38" y="11" width="5" height="44" fill="#b91c1c"/>
                                 <rect x="26" y="12" width="4" height="8" fill="#1e293b"/>
                             </g>
-
-                            <!-- Mount Fuji -->
                             <path d="M20 148 L120 74 L220 148 Z" fill="url(#fujiGrad)"/>
-                            <!-- Snow Cap -->
                             <path d="M92 95 L120 74 L148 95 L138 103 L129 94 L120 105 L111 94 L102 103 Z" fill="#ffffff"/>
-
-                            <!-- Top Sakura Flower -->
                             <g transform="translate(120, 46)">
                                 <ellipse cx="0" cy="-16" rx="9" ry="13" fill="#f9a8d4" stroke="#ec4899" stroke-width="1"/>
                                 <ellipse cx="15" cy="-5" rx="9" ry="13" transform="rotate(72, 15, -5)" fill="#fbcfe8" stroke="#ec4899" stroke-width="1"/>
@@ -195,24 +183,16 @@
                                 <circle cx="0" cy="0" r="6" fill="#facc15"/>
                                 <circle cx="0" cy="0" r="2.5" fill="#d97706"/>
                             </g>
-
-                            <!-- Small Floating Sakura Petals -->
                             <ellipse cx="48" cy="64" rx="5" ry="3" transform="rotate(-30, 48, 64)" fill="#f472b6" opacity="0.9"/>
                             <ellipse cx="72" cy="48" rx="4" ry="2.5" transform="rotate(25, 72, 48)" fill="#fbcfe8"/>
                             <ellipse cx="176" cy="52" rx="4.5" ry="2.5" transform="rotate(40, 176, 52)" fill="#f472b6" opacity="0.85"/>
-
-                            <!-- Curved White Lower Arch -->
                             <path d="M0 156 Q120 128 240 156 L240 240 L0 240 Z" fill="#ffffff"/>
-
-                            <!-- Open Book -->
                             <g transform="translate(120, 142)">
                                 <path d="M-54 0 Q-26 -8 0 6 Q26 -8 54 0 L62 18 Q26 8 0 22 Q-26 8 -62 18 Z" fill="#1e2d7d"/>
                                 <path d="M-50 2 Q-24 -5 0 7 Q24 -5 50 2 L56 15 Q24 6 0 18 Q-24 6 -56 15 Z" fill="#ec4899"/>
                                 <path d="M-46 0 Q-22 -8 0 4 Q22 -8 46 0 L50 11 Q22 2 0 14 Q-22 2 -50 11 Z" fill="#ffffff"/>
                                 <line x1="0" y1="4" x2="0" y2="14" stroke="#1e2d7d" stroke-width="1.5"/>
                             </g>
-
-                            <!-- Clean ManabiOrbit Branding Text -->
                             <text x="120" y="183" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="22" font-weight="900" letter-spacing="-0.5">
                                 <tspan fill="#1e2d7d">Manabi</tspan><tspan fill="#ec4899">Orbit</tspan>
                             </text>
@@ -276,19 +256,19 @@
 
                 <!-- Quiz Mode Selector (3 Modes) -->
                 <div class="w-full grid grid-cols-3 gap-2 mb-4">
-                    <button id="mode-all" onclick="setQuizMode('all')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border-2 border-navy bg-navy/10 text-navy transition cursor-pointer leading-tight">
+                    <button type="button" id="mode-all" onclick="setQuizMode('all')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border-2 border-navy bg-navy/10 text-navy transition cursor-pointer leading-tight">
                         সব প্রশ্ন<br><span class="font-normal opacity-80">(All)</span>
                     </button>
-                    <button id="mode-quick" onclick="setQuizMode('quick')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border border-slate-200 bg-white text-slate-600 transition cursor-pointer leading-tight">
+                    <button type="button" id="mode-quick" onclick="setQuizMode('quick')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border border-slate-200 bg-white text-slate-600 transition cursor-pointer leading-tight">
                         কুইক প্র্যাকটিস<br><span class="font-normal opacity-80">(২৫টি)</span>
                     </button>
-                    <button id="mode-compound" onclick="setQuizMode('compound')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border border-slate-200 bg-white text-slate-600 transition cursor-pointer leading-tight">
+                    <button type="button" id="mode-compound" onclick="setQuizMode('compound')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border border-slate-200 bg-white text-slate-600 transition cursor-pointer leading-tight">
                         জোড়া কাঞ্জি<br><span class="font-normal opacity-80" id="compound-count-label">(0টি)</span>
                     </button>
                 </div>
 
                 <!-- Start Quiz CTA Button -->
-                <button onclick="startQuiz()" class="btn-navy w-full text-white font-bold text-lg py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                <button type="button" onclick="startQuiz()" class="btn-navy w-full text-white font-bold text-lg py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 cursor-pointer">
                     <span>পরীক্ষা শুরু করুন</span>
                     <span class="text-sm">▶</span>
                 </button>
@@ -300,31 +280,19 @@
             <!-- Top Bar -->
             <div class="mb-3 px-1">
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                    <div class="flex items-center gap-2.5">
-                        <button onclick="goHome()" class="inline-flex items-center gap-1.5 bg-white text-navy font-semibold text-xs sm:text-sm px-3 py-1.5 rounded-full pill-shadow border border-slate-100 hover:bg-slate-50 transition shrink-0 cursor-pointer">
-                            <svg class="w-4 h-4 rounded-full shrink-0" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="100" cy="100" r="95" fill="#fff5f8" stroke="url(#ring-sm-1)" stroke-width="12"/>
-                                <circle cx="100" cy="78" r="36" fill="#fb7185"/>
-                                <path d="M34 128 L100 68 L166 128 Z" fill="#1e3a8a"/>
-                                <path d="M81 86 L100 68 L119 86 L110 93 L100 85 L90 93 Z" fill="#ffffff"/>
-                                <circle cx="100" cy="46" r="10" fill="#f472b6"/>
-                                <path d="M56 140 Q100 130 100 148 Q100 130 144 140 L148 156 Q100 146 100 162 Q100 146 52 156 Z" fill="#ffffff" stroke="#1e2d7d" stroke-width="4"/>
-                            </svg>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 bg-white text-navy font-semibold text-xs sm:text-sm px-3 py-1.5 rounded-full pill-shadow border border-slate-100 hover:bg-slate-50 transition shrink-0 cursor-pointer">
                             <span>‹ হাব</span>
                         </button>
-                        <div>
+                        <span id="quiz-subtitle" class="text-xs font-semibold text-slate-600">JLPT N5 কুইজ</span>
+                    </div>
                     <div class="w-9 h-9 rounded-full p-0.5 bg-gradient-to-tr from-[#ec4899] via-[#f59e0b] to-[#4f46e5] flex items-center justify-center shadow-sm overflow-hidden bg-white">
                         <svg class="w-full h-full rounded-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ManabiOrbit Mini Logo">
                             <circle cx="100" cy="100" r="98" fill="#fdf2f8"/>
                             <circle cx="100" cy="80" r="38" fill="#f43f5e"/>
                             <path d="M26 132 L100 66 L174 132 Z" fill="#1e3a8a"/>
                             <path d="M78 86 L100 66 L122 86 L112 94 L100 84 L88 94 Z" fill="#ffffff"/>
-                            <rect x="130" y="88" width="38" height="5" rx="2" fill="#dc2626"/>
-                            <rect x="136" y="98" width="26" height="4" fill="#dc2626"/>
-                            <rect x="139" y="93" width="4" height="26" fill="#dc2626"/>
-                            <rect x="155" y="93" width="4" height="26" fill="#dc2626"/>
                             <circle cx="100" cy="44" r="12" fill="#f472b6"/>
-                            <circle cx="100" cy="44" r="5" fill="#facc15"/>
                             <path d="M52 142 Q100 132 100 150 Q100 132 148 142 L152 158 Q100 148 100 166 Q100 148 48 158 Z" fill="#ffffff" stroke="#1e2d7d" stroke-width="5"/>
                         </svg>
                     </div>
@@ -354,9 +322,6 @@
                             একক কাঞ্জি
                         </span>
                     </div>
-                    <div class="w-9 h-9 rounded-full p-0.5 bg-gradient-to-tr from-[#ec4899] via-[#f59e0b] to-[#1e2d7d] flex items-center justify-center shadow-sm overflow-hidden bg-white">
-                        <img src="1000008709_2.png" alt="ManabiOrbit" class="logo-img">
-                    </div>
                 </div>
 
                 <!-- Large Navy Kanji Display Box -->
@@ -372,11 +337,9 @@
                 </h3>
 
                 <!-- 4 Option Buttons Container -->
-                <div id="options-container" class="flex flex-col gap-2.5">
-                    <!-- Dynamic Options injected here -->
-                </div>
+                <div id="options-container" class="flex flex-col gap-2.5"></div>
 
-                <!-- Soft Warm Yellow Explanation Card (Hidden until answered) -->
+                <!-- Soft Warm Yellow Explanation Card -->
                 <div id="explanation-card" class="hidden mt-5 bg-cream border border-[#fde68a] rounded-2xl p-4 text-sm sm:text-[15px] text-slate-800 leading-relaxed fade-in">
                     <p class="font-bold text-navy mb-1" id="exp-answer"></p>
                     <p class="mb-1" id="exp-reading"></p>
@@ -386,8 +349,8 @@
                     </div>
                 </div>
 
-                <!-- Next Question / Finish Button (Hidden until answered) -->
-                <button id="next-btn" onclick="nextQuestion()" class="hidden btn-navy w-full text-white font-bold text-base sm:text-lg py-3.5 rounded-2xl shadow-md mt-4 flex items-center justify-center gap-2 cursor-pointer fade-in">
+                <!-- Next Question / Finish Button -->
+                <button type="button" id="next-btn" onclick="nextQuestion()" class="hidden btn-navy w-full text-white font-bold text-base sm:text-lg py-3.5 rounded-2xl shadow-md mt-4 flex items-center justify-center gap-2 cursor-pointer fade-in">
                     <span id="next-btn-text">পরবর্তী প্রশ্ন</span>
                     <span class="text-sm">▶</span>
                 </button>
@@ -396,19 +359,9 @@
 
         <!-- ==================== 3. RESULT SCREEN ==================== -->
         <section id="result-screen" class="hidden fade-in space-y-5">
-            <!-- Summary Card -->
             <div class="app-card p-6 sm:p-7 relative text-center">
-                <!-- Top-left '< হাব' Button -->
                 <div class="flex justify-start mb-2">
-                    <button onclick="goHome()" class="inline-flex items-center gap-1.5 bg-white text-navy font-semibold text-sm px-3 py-1.5 rounded-full pill-shadow border border-slate-100 hover:bg-slate-50 transition cursor-pointer">
-                        <svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="100" cy="100" r="95" fill="#fff5f8" stroke="url(#ring-sm-1)" stroke-width="10"/>
-                            <circle cx="100" cy="78" r="36" fill="#fb7185"/>
-                            <path d="M34 128 L100 68 L166 128 Z" fill="#1e3a8a"/>
-                            <path d="M81 86 L100 68 L119 86 L110 93 L100 85 L90 93 Z" fill="#ffffff"/>
-                            <circle cx="100" cy="46" r="10" fill="#f472b6"/>
-                            <path d="M56 140 Q100 130 100 148 Q100 130 144 140 L148 156 Q100 146 100 162 Q100 146 52 156 Z" fill="#ffffff" stroke="#1e2d7d" stroke-width="4"/>
-                        </svg>
+                    <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 bg-white text-navy font-semibold text-sm px-3 py-1.5 rounded-full pill-shadow border border-slate-100 hover:bg-slate-50 transition cursor-pointer">
                         <span>‹ হাব</span>
                     </button>
                 </div>
@@ -416,12 +369,9 @@
                 <div class="text-5xl mb-2">🎓</div>
                 <h2 class="text-2xl sm:text-3xl font-bold text-navy mb-5">পরীক্ষা সম্পন্ন!</h2>
 
-                <!-- Animated SVG Circular Progress Ring -->
                 <div class="relative w-40 h-40 mx-auto mb-3 flex items-center justify-center">
                     <svg class="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
-                        <!-- Background Track -->
                         <circle cx="60" cy="60" r="50" stroke="#e2e8f0" stroke-width="10" fill="none" />
-                        <!-- Active Progress Arc -->
                         <circle id="result-ring" cx="60" cy="60" r="50" stroke="#1e2d7d" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="transition-all duration-1000 ease-out" />
                     </svg>
                     <div class="absolute inset-0 flex flex-col items-center justify-center">
@@ -431,19 +381,14 @@
 
                 <p id="result-percent" class="text-lg font-bold text-slate-600 mb-5">0%</p>
 
-                <!-- Encouraging Message Box -->
-                <div id="result-message-box" class="bg-slate-100 text-slate-700 text-sm sm:text-base p-4 rounded-2xl mb-5 border border-slate-200/70 leading-relaxed">
-                    <!-- Dynamic Bengali message -->
-                </div>
+                <div id="result-message-box" class="bg-slate-100 text-slate-700 text-sm sm:text-base p-4 rounded-2xl mb-5 border border-slate-200/70 leading-relaxed"></div>
 
-                <!-- Retry Button -->
-                <button onclick="startQuiz()" class="btn-navy w-full text-white font-bold text-base sm:text-lg py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                <button type="button" onclick="startQuiz()" class="btn-navy w-full text-white font-bold text-base sm:text-lg py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 cursor-pointer">
                     <span>আবার পরীক্ষা দিন</span>
                     <span class="text-lg leading-none">↺</span>
                 </button>
             </div>
 
-            <!-- Answer Review Card -->
             <div class="app-card p-5 sm:p-6">
                 <h3 class="text-lg font-bold text-navy mb-3 pb-2 border-b border-slate-100">
                     উত্তরপত্র পর্যালোচনা
@@ -458,9 +403,7 @@
                                 <th class="py-2.5 px-2 rounded-tr-xl font-bold text-center">✓/✗</th>
                             </tr>
                         </thead>
-                        <tbody id="review-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
-                            <!-- Dynamic rows injected here -->
-                        </tbody>
+                        <tbody id="review-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
                     </table>
                 </div>
             </div>
@@ -470,9 +413,7 @@
 
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
-        // Comprehensive JLPT N5 Kanji Dataset (Single Kanji + Essential Compound Kanji / জোড়া কাঞ্জি)
         const kanjiDataset = [
-            // --- SINGLE KANJI (Body, Nature, Basic) ---
             { kanji: "足", meaning: "পা", hiragana: "あし", readings: "ソク・あし", exampleJp: "足が痛いです。", exampleBn: "পা ব্যথা করছে।" },
             { kanji: "耳", meaning: "কান", hiragana: "みみ", readings: "ジ・みみ", exampleJp: "耳が大きいです。", exampleBn: "কান বড়।" },
             { kanji: "頭", meaning: "মাথা", hiragana: "あたま", readings: "トウ・あたま", exampleJp: "頭がいいですね。", exampleBn: "আপনার বুদ্ধি খুব ভালো।" },
@@ -506,8 +447,6 @@
             { kanji: "肉", meaning: "মাংস", hiragana: "にく", readings: "ニク", exampleJp: "肉はあまり食べません。", exampleBn: "আমি খুব একটা মাংস খাই না।" },
             { kanji: "鳥", meaning: "পাখি", hiragana: "とり", readings: "チョウ・とり", exampleJp: "空に鳥が飛んでいます。", exampleBn: "আকাশে পাখি উড়ছে।" },
             { kanji: "馬", meaning: "ঘোড়া", hiragana: "うま", readings: "バ・うま", exampleJp: "馬は速く走ります。", exampleBn: "ঘোড়া দ্রুত দৌড়ায়।" },
-
-            // --- Days, Directions & Positions ---
             { kanji: "曜日", meaning: "বার", hiragana: "ようび", readings: "ヨウ・ビ", exampleJp: "何曜日ですか。", exampleBn: "আজ কি বার?", type: "compound" },
             { kanji: "月曜日", meaning: "সোমবার", hiragana: "げつようび", readings: "ゲツ・ヨウ・ビ", exampleJp: "月曜日に学校へ行きます。", exampleBn: "সোমবার স্কুলে যাই।", type: "compound" },
             { kanji: "火曜日", meaning: "মঙ্গলবার", hiragana: "かようび", readings: "カ・ヨウ・ビ", exampleJp: "火曜日にテストがあります。", exampleBn: "মঙ্গলবার পরীক্ষা আছে।", type: "compound" },
@@ -537,8 +476,6 @@
             { kanji: "入ります", meaning: "প্রবেশ করা", hiragana: "はいります", readings: "ニュウ・はい・る", exampleJp: "部屋に入ります。", exampleBn: "ঘরে প্রবেশ করি।" },
             { kanji: "中", meaning: "ভিতরে", hiragana: "なか", readings: "チュウ・なか", exampleJp: "かばんの中に財布があります。", exampleBn: "ব্যাগের ভিতরে মানিব্যাগ আছে।" },
             { kanji: "外", meaning: "বাহিরে", hiragana: "そと", readings: "ガイ・そと", exampleJp: "外は寒いです。", exampleBn: "বাইরে ঠান্ডা।" },
-
-            // --- Numbers, Money, Dates & Counters ---
             { kanji: "一", meaning: "এক", hiragana: "いち", readings: "イチ・ひと・つ", exampleJp: "りんごを一つください。", exampleBn: "একটি আপেল দিন।" },
             { kanji: "二", meaning: "দুই", hiragana: "に", readings: "ニ・ふた・つ", exampleJp: "二時に始まります。", exampleBn: "২টায় শুরু হবে।" },
             { kanji: "三", meaning: "তিন", hiragana: "さん", readings: "サン・みっ・つ", exampleJp: "三日間休みました。", exampleBn: "তিন দিন ছুটি নিয়েছিলাম।" },
@@ -580,8 +517,6 @@
             { kanji: "一本", meaning: "একটি (লম্বা জিনিস)", hiragana: "いっぽん", readings: "イッポン", exampleJp: "ペンを一本借ります。", exampleBn: "একটি কলম ধার নেব।", type: "compound" },
             { kanji: "一杯", meaning: "এক গ্লাস / কাপ", hiragana: "いっぱい", readings: "イッパイ", exampleJp: "コーヒーを一杯飲みます。", exampleBn: "এক কাপ কফি খাব।", type: "compound" },
             { kanji: "一匹", meaning: "একটি (ছোট প্রাণী)", hiragana: "いっぴき", readings: "イッピキ", exampleJp: "猫が一匹います。", exampleBn: "একটি বিড়াল আছে।", type: "compound" },
-
-            // --- Colors ---
             { kanji: "赤い", meaning: "লাল", hiragana: "あかい", readings: "セキ・あか・い", exampleJp: "赤いりんごを食べます。", exampleBn: "লাল আপেল খাই।" },
             { kanji: "青い", meaning: "নীল", hiragana: "あおい", readings: "セイ・あお・い", exampleJp: "空が青いです。", exampleBn: "আকাশ নীল।" },
             { kanji: "黒い", meaning: "কালো", hiragana: "くろい", readings: "コク・くろ・い", exampleJp: "黒いかばんを持っています。", exampleBn: "কালো ব্যাগ আছে।" },
@@ -589,8 +524,6 @@
             { kanji: "黄色", meaning: "হলুদ", hiragana: "きいろ", readings: "コウ・きいろ", exampleJp: "黄色い花が好きです。", exampleBn: "হলুদ ফুল পছন্দ করি।", type: "compound" },
             { kanji: "茶色", meaning: "বাদামী", hiragana: "ちゃいろ", readings: "チャ・イロ", exampleJp: "茶色の靴です。", exampleBn: "বাদামী রঙের জুতা।", type: "compound" },
             { kanji: "何色", meaning: "কি রং", hiragana: "なにいろ", readings: "ナン・イロ", exampleJp: "何色が好きですか。", exampleBn: "কোন রং পছন্দ করেন?", type: "compound" },
-
-            // --- Verbs ---
             { kanji: "食べます", meaning: "খাওয়া", hiragana: "たべます", readings: "ショク・た・べる", exampleJp: "朝ごはんを食べます。", exampleBn: "সকালের নাস্তা খাই।" },
             { kanji: "飲みます", meaning: "পান করা", hiragana: "のみます", readings: "イン・の・む", exampleJp: "お茶を飲みます。", exampleBn: "চা পান করি।" },
             { kanji: "行きます", meaning: "যাওয়া", hiragana: "いきます", readings: "コウ・い・く", exampleJp: "東京へ行きます。", exampleBn: "টোকিও যাচ্ছি।" },
@@ -604,8 +537,6 @@
             { kanji: "生まれます", meaning: "জন্ম গ্রহণ করা", hiragana: "うまれます", readings: "セイ・う・まれる", exampleJp: "バングラデシュで生まれました。", exampleBn: "বাংলাদেশে জন্মগ্রহণ করেছি।" },
             { kanji: "会います", meaning: "দেখা করা", hiragana: "あいます", readings: "カイ・あ・う", exampleJp: "駅で会います。", exampleBn: "স্টেশনে দেখা করব।" },
             { kanji: "働きます", meaning: "কাজ করা", hiragana: "はたらきます", readings: "ドウ・はたら・く", exampleJp: "会社で働きます。", exampleBn: "কোম্পানিতে কাজ করি।" },
-
-            // --- Single Adjectives, Family & Places ---
             { kanji: "物", meaning: "জিনিস", hiragana: "もの", readings: "ブツ・もの", exampleJp: "食べ物を買います。", exampleBn: "খাবার কিনব।" },
             { kanji: "店", meaning: "দোকান", hiragana: "みせ", readings: "テン・みせ", exampleJp: "あの店は安いです。", exampleBn: "ওই দোকানটি সস্তা।" },
             { kanji: "お金", meaning: "টাকা", hiragana: "おかね", readings: "キン・かね", exampleJp: "お金が足りません。", exampleBn: "টাকা কম পড়ছে।" },
@@ -635,8 +566,6 @@
             { kanji: "明るい", meaning: "উজ্জ্বল", hiragana: "あかるい", readings: "メイ・あか・るい", exampleJp: "明るい部屋ですね。", exampleBn: "উজ্জ্বল ঘর তো!" },
             { kanji: "暗い", meaning: "অন্ধকার", hiragana: "くらい", readings: "アン・くら・い", exampleJp: "外は暗いです。", exampleBn: "বাইরে অন্ধকার।" },
             { kanji: "駅", meaning: "স্টেশন", hiragana: "えき", readings: "エキ", exampleJp: "駅で待ち合わせます。", exampleBn: "স্টেশনে দেখা করব।" },
-
-            // --- COMPOUND KANJI (জোড়া কাঞ্জি - Essential JLPT N5) ---
             { kanji: "学校", meaning: "বিদ্যালয়", hiragana: "がっこう", readings: "ガク・コウ", exampleJp: "学校へ通います。", exampleBn: "স্কুলে যাই।", type: "compound" },
             { kanji: "先生", meaning: "শিক্ষক", hiragana: "せんせい", readings: "セン・セイ", exampleJp: "先生に質問します。", exampleBn: "শিক্ষককে প্রশ্ন করি।", type: "compound" },
             { kanji: "学生", meaning: "ছাত্র / ছাত্রী", hiragana: "がくせい", readings: "ガク・セイ", exampleJp: "私は日本語の学生です。", exampleBn: "আমি জাপানি ভাষার ছাত্র।", type: "compound" },
@@ -704,25 +633,22 @@
             { kanji: "飛行機", meaning: "উড়োজাহাজ", hiragana: "ひこうき", readings: "ヒ・コウ・キ", exampleJp: "飛行機で日本へ行きます。", exampleBn: "উড়োজাহাজে জাপানে যাব।", type: "compound" }
         ];
 
-        // Pre-compute compound kanji list
         const compoundDataset = kanjiDataset.filter(item => item.type === 'compound');
 
-        // Dynamically set total question counts on Home Screen
         document.getElementById('home-total-q').textContent = kanjiDataset.length;
         document.getElementById('compound-count-label').textContent = `(${compoundDataset.length}টি)`;
 
-        // App State
-        let quizMode = 'all'; // 'all', 'quick', 'compound'
+        let quizMode = 'all';
         let quizQuestions = [];
         let currentIndex = 0;
         let score = 0;
         let userAnswers = [];
         let isAnswered = false;
 
-        // DOM Elements
         const homeScreen = document.getElementById('home-screen');
         const quizScreen = document.getElementById('quiz-screen');
         const resultScreen = document.getElementById('result-screen');
+        const quizSubtitle = document.getElementById('quiz-subtitle');
 
         const progressText = document.getElementById('progress-text');
         const liveScore = document.getElementById('live-score');
@@ -734,7 +660,6 @@
         const nextBtn = document.getElementById('next-btn');
         const nextBtnText = document.getElementById('next-btn-text');
 
-        // Helper: Shuffle array (Fisher-Yates)
         function shuffle(array) {
             const arr = [...array];
             for (let i = arr.length - 1; i > 0; i--) {
@@ -744,12 +669,10 @@
             return arr;
         }
 
-        // Format Option Text: Meaning (Hiragana)
         function formatOptionText(item) {
             return `${item.meaning} (${item.hiragana})`;
         }
 
-        // Navigation: Go Home
         function goHome() {
             homeScreen.classList.remove('hidden');
             quizScreen.classList.add('hidden');
@@ -757,7 +680,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Toggle Quiz Mode ('all' | 'quick' | 'compound')
         function setQuizMode(mode) {
             quizMode = mode;
             const activeClass = 'py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border-2 border-navy bg-navy/10 text-navy transition cursor-pointer leading-tight';
@@ -768,18 +690,17 @@
             document.getElementById('mode-compound').className = mode === 'compound' ? activeClass : inactiveClass;
         }
 
-        // Start / Restart Quiz
         function startQuiz() {
             let selectedDeck = [];
             if (quizMode === 'quick') {
                 selectedDeck = shuffle(kanjiDataset).slice(0, 25);
-                document.getElementById('quiz-subtitle').textContent = 'কুইক প্র্যাকটিস • ২৫টি প্রশ্ন';
+                if (quizSubtitle) quizSubtitle.textContent = 'কুইক প্র্যাকটিস • ২৫টি প্রশ্ন';
             } else if (quizMode === 'compound') {
                 selectedDeck = shuffle(compoundDataset);
-                document.getElementById('quiz-subtitle').textContent = `জোড়া কাঞ্জি • মোট ${selectedDeck.length}টি প্রশ্ন`;
+                if (quizSubtitle) quizSubtitle.textContent = `জোড়া কাঞ্জি • মোট ${selectedDeck.length}টি প্রশ্ন`;
             } else {
                 selectedDeck = shuffle(kanjiDataset);
-                document.getElementById('quiz-subtitle').textContent = `২৫টি লেসন • মোট ${selectedDeck.length}টি প্রশ্ন`;
+                if (quizSubtitle) quizSubtitle.textContent = `২৫টি লেসন • মোট ${selectedDeck.length}টি প্রশ্ন`;
             }
 
             quizQuestions = selectedDeck.map(correctItem => {
@@ -789,10 +710,7 @@
                     text: formatOptionText(opt),
                     isCorrect: opt.kanji === correctItem.kanji
                 }));
-                return {
-                    ...correctItem,
-                    options
-                };
+                return { ...correctItem, options };
             });
 
             currentIndex = 0;
@@ -808,29 +726,21 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Render Current Question
         function renderQuestion() {
             isAnswered = false;
             const q = quizQuestions[currentIndex];
             const total = quizQuestions.length;
 
-            // Update Header & Progress Bar
             progressText.textContent = `প্রশ্ন ${currentIndex + 1} / ${total}`;
             liveScore.textContent = `সঠিক: ${score}`;
-            const progressPercent = ((currentIndex + 1) / total) * 100;
-            progressBar.style.width = `${progressPercent}%`;
+            progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
 
-            // Update Type Badge
             questionTypeBadge.textContent = q.type === 'compound' ? 'জোড়া কাঞ্জি' : 'একক কাঞ্জি';
-
-            // Display Kanji
             kanjiDisplay.textContent = q.kanji;
 
-            // Hide Explanation & Next Button
             explanationCard.classList.add('hidden');
             nextBtn.classList.add('hidden');
 
-            // Render 4 Options
             const labels = ['A', 'B', 'C', 'D'];
             optionsContainer.innerHTML = '';
 
@@ -851,7 +761,6 @@
             });
         }
 
-        // Handle Option Selection
         function handleSelect(selectedIdx) {
             if (isAnswered) return;
             isAnswered = true;
@@ -867,7 +776,6 @@
                 liveScore.textContent = `সঠিক: ${score}`;
             }
 
-            // Record for Review Table
             userAnswers.push({
                 kanji: q.kanji,
                 correctText: correctOption.text,
@@ -875,7 +783,6 @@
                 isCorrect: isRight
             });
 
-            // Style Options & Disable Buttons
             buttons.forEach((btn, idx) => {
                 btn.disabled = true;
                 btn.classList.remove('cursor-pointer');
@@ -897,27 +804,19 @@
                 }
             });
 
-            // Populate & Show Warm Yellow Explanation Card
-            document.getElementById('exp-answer').innerHTML = 
+            document.getElementById('exp-answer').innerHTML =
                 `<span class="jp-text">答え</span> (সঠিক উত্তর): <span class="jp-text text-navy">${q.kanji}</span> (<span class="jp-text">${q.readings}</span>) — "${q.meaning}"`;
-            document.getElementById('exp-reading').innerHTML = 
+            document.getElementById('exp-reading').innerHTML =
                 `বানান : <span class="jp-text font-semibold text-navy">${q.hiragana}</span>`;
-            document.getElementById('exp-example-jp').innerHTML = 
+            document.getElementById('exp-example-jp').innerHTML =
                 `উদাহরণ : <span class="jp-text">${q.exampleJp}</span>`;
             document.getElementById('exp-example-bn').textContent = `(${q.exampleBn})`;
 
             explanationCard.classList.remove('hidden');
-
-            // Show Next / Finish Button
-            if (currentIndex === quizQuestions.length - 1) {
-                nextBtnText.textContent = 'ফলাফল দেখুন';
-            } else {
-                nextBtnText.textContent = 'পরবর্তী প্রশ্ন';
-            }
+            nextBtnText.textContent = currentIndex === quizQuestions.length - 1 ? 'ফলাফল দেখুন' : 'পরবর্তী প্রশ্ন';
             nextBtn.classList.remove('hidden');
         }
 
-        // Next Question or Show Results
         function nextQuestion() {
             if (currentIndex < quizQuestions.length - 1) {
                 currentIndex++;
@@ -928,7 +827,6 @@
             }
         }
 
-        // Show Result Screen
         function showResults() {
             quizScreen.classList.add('hidden');
             resultScreen.classList.remove('hidden');
@@ -939,16 +837,13 @@
             document.getElementById('result-score-text').textContent = `${score} / ${total}`;
             document.getElementById('result-percent').textContent = `${percent}%`;
 
-            // Animate SVG Circular Progress Ring
             const ring = document.getElementById('result-ring');
-            const circumference = 2 * Math.PI * 50; // ~314.16
+            const circumference = 2 * Math.PI * 50;
             ring.style.strokeDashoffset = circumference;
             setTimeout(() => {
-                const offset = circumference - (percent / 100) * circumference;
-                ring.style.strokeDashoffset = offset;
+                ring.style.strokeDashoffset = circumference - (percent / 100) * circumference;
             }, 100);
 
-            // Dynamic Encouraging Message based on Score Percentage
             const msgBox = document.getElementById('result-message-box');
             if (percent >= 80) {
                 msgBox.textContent = 'অসাধারণ! 🎉 JLPT N5 কাঞ্জির ওপর আপনার দখল দারুণ। এভাবেই অনুশীলন চালিয়ে যান!';
@@ -958,7 +853,6 @@
                 msgBox.textContent = 'চিন্তা করবেন না, কাঞ্জি ধীরে ধীরে আয়ত্তে আসে। ব্যাখ্যাগুলো আবার পড়ে আরেকবার চেষ্টা করুন। 🙂';
             }
 
-            // Populate Answer Review Table
             const tbody = document.getElementById('review-table-body');
             tbody.innerHTML = '';
 
@@ -970,9 +864,7 @@
                     <td class="py-3 px-2 text-slate-700">${item.correctText}</td>
                     <td class="py-3 px-2 ${item.isCorrect ? 'text-slate-700' : 'text-red-700 font-medium'}">${item.userText}</td>
                     <td class="py-3 px-2 text-center font-bold text-base">
-                        ${item.isCorrect 
-                            ? '<span class="text-green-600">✓</span>' 
-                            : '<span class="text-red-600">✗</span>'}
+                        ${item.isCorrect ? '<span class="text-green-600">✓</span>' : '<span class="text-red-600">✗</span>'}
                     </td>
                 `;
                 tbody.appendChild(tr);
