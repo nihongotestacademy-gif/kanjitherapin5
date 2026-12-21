@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ManabiOrbit — JLPT N4 (Kanji 320) কুইজ</title>
+    <title>ManabiOrbit — JLPT N5 কাঞ্জি কুইজ</title>
     <!-- Self-contained SVG Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ec4899'/%3E%3Cstop offset='50%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='96' fill='%23ffffff' stroke='url(%23g)' stroke-width='8'/%3E%3Ccircle cx='100' cy='80' r='36' fill='%23f43f5e' opacity='0.9'/%3E%3Cpath d='M35 128 L100 68 L165 128 Z' fill='%231e3a8a'/%3E%3Cpath d='M82 85 L100 68 L118 85 L110 92 L100 84 L90 92 Z' fill='%23ffffff'/%3E%3Crect x='132' y='88' width='36' height='5' rx='2' fill='%23dc2626'/%3E%3Crect x='138' y='98' width='24' height='4' fill='%23dc2626'/%3E%3Crect x='140' y='93' width='4' height='26' fill='%23dc2626'/%3E%3Crect x='156' y='93' width='4' height='26' fill='%23dc2626'/%3E%3Ccircle cx='100' cy='46' r='10' fill='%23f472b6'/%3E%3Ccircle cx='100' cy='46' r='4' fill='%23facc15'/%3E%3Cpath d='M60 140 Q100 132 100 148 Q100 132 140 140 L146 154 Q100 146 100 160 Q100 146 54 154 Z' fill='%23ffffff' stroke='%231e2d7d' stroke-width='3'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Noto Sans Bengali & Noto Sans JP -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
@@ -22,8 +22,14 @@
                         jp: ['"Noto Sans JP"', 'sans-serif'],
                     },
                     colors: {
-                        navy: { DEFAULT: '#1e2d7d', dark: '#1a237e' },
-                        amberGold: { DEFAULT: '#d97706', light: '#f59e0b' },
+                        navy: {
+                            DEFAULT: '#1e2d7d',
+                            dark: '#1a237e',
+                        },
+                        amberGold: {
+                            DEFAULT: '#d97706',
+                            light: '#f59e0b',
+                        },
                         bgsoft: '#eef2f6',
                         lavender: '#edf0f7',
                         cream: '#fefce8',
@@ -40,48 +46,68 @@
             color: #1e293b;
             -webkit-tap-highlight-color: transparent;
         }
-        .watermark-overlay {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 40;
-            opacity: 0.08;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180' viewBox='0 0 260 180'%3E%3Cg transform='rotate(-22 130 90)'%3E%3Ctext x='130' y='98' text-anchor='middle' fill='%231e2d7d' font-family='sans-serif' font-size='22' font-weight='700' letter-spacing='2'%3EAbdul Malek%3C/text%3E%3C/g%3E%3C/svg%3E");
-            background-repeat: repeat;
+        .jp-text {
+            font-family: 'Noto Sans JP', sans-serif;
         }
-        .jp-text { font-family: 'Noto Sans JP', sans-serif; }
         .app-card {
             background: #ffffff;
             border-radius: 22px;
             box-shadow: 0 12px 30px -8px rgba(30, 45, 125, 0.1), 0 4px 12px -4px rgba(30, 45, 125, 0.05);
         }
-        .pill-shadow { box-shadow: 0 4px 12px rgba(30, 45, 125, 0.1); }
+        .pill-shadow {
+            box-shadow: 0 4px 12px rgba(30, 45, 125, 0.1);
+        }
         .btn-navy {
             background: linear-gradient(135deg, #1e2d7d 0%, #1a237e 100%);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .btn-navy:hover { box-shadow: 0 8px 22px rgba(26, 35, 126, 0.35); }
-        .btn-navy:active { transform: scale(0.98); }
-        .option-btn { transition: all 0.2s ease; }
-        .option-btn:not(:disabled):hover { background-color: #f8fafc; border-color: #1e2d7d; }
-        .option-btn:not(:disabled):active { transform: scale(0.99); }
-        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .btn-navy:hover {
+            box-shadow: 0 8px 22px rgba(26, 35, 126, 0.35);
+        }
+        .btn-navy:active {
+            transform: scale(0.98);
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:not(:disabled):hover {
+            background-color: #f8fafc;
+            border-color: #1e2d7d;
+        }
+        .option-btn:not(:disabled):active {
+            transform: scale(0.99);
+        }
+        .fade-in {
+            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 9999px;
+        }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .custom-scroll::-webkit-scrollbar { height: 5px; }
-        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scroll::-webkit-scrollbar {
+            height: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
     </style>
 </head>
 <body class="min-h-screen flex justify-center items-start py-4 px-3 sm:py-8">
-    <div class="watermark-overlay" aria-hidden="true"></div>
 
-    <main class="w-full max-w-[480px] relative z-10">
+    <!-- Mobile-First App Container -->
+    <main class="w-full max-w-[480px] relative">
 
         <!-- ==================== 1. HOME SCREEN ==================== -->
         <section id="home-screen" class="app-card p-5 sm:p-7 relative fade-in">
-            <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 bg-white text-navy font-semibold text-sm px-3 py-1.5 rounded-full pill-shadow border border-slate-100 hover:bg-slate-50 transition mb-4 cursor-pointer">
+            <!-- Top-left Pill Button -->
+            <button onclick="goHome()" class="inline-flex items-center gap-1.5 bg-white text-navy font-semibold text-sm px-3 py-1.5 rounded-full pill-shadow border border-slate-100 hover:bg-slate-50 transition mb-4 cursor-pointer">
                 <svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="ring-sm-1" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -105,8 +131,10 @@
                 <span>‹ হাব</span>
             </button>
 
+            <!-- Circular Emblem / Logo Badge -->
             <div class="flex flex-col items-center text-center">
                 <div class="w-32 h-32 rounded-full p-1 bg-gradient-to-tr from-[#ec4899] via-[#f59e0b] to-[#4f46e5] shadow-lg mb-3 flex items-center justify-center overflow-hidden bg-white">
+                    <!-- Rich Self-Contained ManabiOrbit SVG Emblem -->
                     <svg class="w-full h-full rounded-full" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ManabiOrbit Logo">
                         <defs>
                             <linearGradient id="bgSky" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -127,14 +155,23 @@
                                 <stop offset="0%" stop-color="#f43f5e"/>
                                 <stop offset="100%" stop-color="#ec4899"/>
                             </linearGradient>
-                            <clipPath id="circleClip"><circle cx="120" cy="120" r="108"/></clipPath>
+                            <clipPath id="circleClip">
+                                <circle cx="120" cy="120" r="108"/>
+                            </clipPath>
                         </defs>
+                        <!-- Background & Gold/Gradient Border -->
                         <circle cx="120" cy="120" r="115" fill="#ffffff" stroke="url(#outerRing)" stroke-width="8"/>
                         <circle cx="120" cy="120" r="108" fill="url(#bgSky)" stroke="#f59e0b" stroke-width="3"/>
+
                         <g clip-path="url(#circleClip)">
+                            <!-- Rising Sun -->
                             <circle cx="120" cy="88" r="44" fill="url(#sunGrad)" opacity="0.92"/>
+
+                            <!-- Soft Clouds -->
                             <ellipse cx="64" cy="108" rx="22" ry="8" fill="#ffffff" opacity="0.8"/>
                             <ellipse cx="182" cy="102" rx="20" ry="7" fill="#ffffff" opacity="0.8"/>
+
+                            <!-- Red Torii Gate -->
                             <g transform="translate(152, 74)">
                                 <path d="M2 8 Q28 0 54 8 L52 14 Q28 8 4 14 Z" fill="#dc2626"/>
                                 <rect x="8" y="18" width="40" height="5" rx="1.5" fill="#dc2626"/>
@@ -142,8 +179,13 @@
                                 <rect x="38" y="11" width="5" height="44" fill="#b91c1c"/>
                                 <rect x="26" y="12" width="4" height="8" fill="#1e293b"/>
                             </g>
+
+                            <!-- Mount Fuji -->
                             <path d="M20 148 L120 74 L220 148 Z" fill="url(#fujiGrad)"/>
+                            <!-- Snow Cap -->
                             <path d="M92 95 L120 74 L148 95 L138 103 L129 94 L120 105 L111 94 L102 103 Z" fill="#ffffff"/>
+
+                            <!-- Top Sakura Flower -->
                             <g transform="translate(120, 46)">
                                 <ellipse cx="0" cy="-16" rx="9" ry="13" fill="#f9a8d4" stroke="#ec4899" stroke-width="1"/>
                                 <ellipse cx="15" cy="-5" rx="9" ry="13" transform="rotate(72, 15, -5)" fill="#fbcfe8" stroke="#ec4899" stroke-width="1"/>
@@ -153,16 +195,24 @@
                                 <circle cx="0" cy="0" r="6" fill="#facc15"/>
                                 <circle cx="0" cy="0" r="2.5" fill="#d97706"/>
                             </g>
+
+                            <!-- Small Floating Sakura Petals -->
                             <ellipse cx="48" cy="64" rx="5" ry="3" transform="rotate(-30, 48, 64)" fill="#f472b6" opacity="0.9"/>
                             <ellipse cx="72" cy="48" rx="4" ry="2.5" transform="rotate(25, 72, 48)" fill="#fbcfe8"/>
                             <ellipse cx="176" cy="52" rx="4.5" ry="2.5" transform="rotate(40, 176, 52)" fill="#f472b6" opacity="0.85"/>
+
+                            <!-- Curved White Lower Arch -->
                             <path d="M0 156 Q120 128 240 156 L240 240 L0 240 Z" fill="#ffffff"/>
+
+                            <!-- Open Book -->
                             <g transform="translate(120, 142)">
                                 <path d="M-54 0 Q-26 -8 0 6 Q26 -8 54 0 L62 18 Q26 8 0 22 Q-26 8 -62 18 Z" fill="#1e2d7d"/>
                                 <path d="M-50 2 Q-24 -5 0 7 Q24 -5 50 2 L56 15 Q24 6 0 18 Q-24 6 -56 15 Z" fill="#ec4899"/>
                                 <path d="M-46 0 Q-22 -8 0 4 Q22 -8 46 0 L50 11 Q22 2 0 14 Q-22 2 -50 11 Z" fill="#ffffff"/>
                                 <line x1="0" y1="4" x2="0" y2="14" stroke="#1e2d7d" stroke-width="1.5"/>
                             </g>
+
+                            <!-- Clean ManabiOrbit Branding Text -->
                             <text x="120" y="183" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="22" font-weight="900" letter-spacing="-0.5">
                                 <tspan fill="#1e2d7d">Manabi</tspan><tspan fill="#ec4899">Orbit</tspan>
                             </text>
@@ -174,6 +224,7 @@
                     </svg>
                 </div>
 
+                <!-- Brand Name -->
                 <div class="text-lg sm:text-xl font-extrabold tracking-tight mb-0.5">
                     <span class="text-navy">Manabi</span><span class="text-pink-600">Orbit</span>
                     <span class="jp-text text-xs font-bold text-navy/80 ml-1">(まなびオービット)</span>
@@ -182,55 +233,62 @@
                     Learn • Practice • Achieve
                 </p>
 
+                <!-- Large Golden Kanji Emblem -->
                 <div class="jp-text text-5xl sm:text-6xl font-bold text-amberGold tracking-widest mb-2 drop-shadow-sm">
                     漢字
                 </div>
 
+                <!-- Subtitle & Main Title -->
                 <p class="text-xs sm:text-sm font-bold tracking-[0.12em] text-navy/75 uppercase mb-1">
-                    MLC Basic Kanji 320 (121–320)
+                    JLPT N5 — বেসিক ও জোড়া কাঞ্জি প্রস্তুতি
                 </p>
                 <h1 class="text-2xl sm:text-[26px] font-bold text-navy leading-snug mb-4">
-                    JLPT N4 কাঞ্জি কুইজ<br>সম্পূর্ণ মক টেস্ট
+                    JLPT N5 কাঞ্জি কুইজ<br>সম্পূর্ণ মক টেস্ট
                 </h1>
 
+                <!-- Dark Navy Pill Banner -->
                 <div class="w-full bg-navy text-white text-sm sm:text-base font-medium py-2.5 px-4 rounded-xl shadow-md mb-4 flex items-center justify-center gap-2">
-                    <span>N4 পরীক্ষার প্রস্তুতির জন্য...</span>
+                    <span>N5 পরীক্ষার প্রস্তুতির জন্য...</span>
                     <span>🎌</span>
                 </div>
 
+                <!-- Light Slate Info Card -->
                 <div class="w-full bg-slate-100 text-slate-700 text-left text-sm sm:text-[15px] leading-relaxed p-4 rounded-2xl mb-5 border border-slate-200/70">
-                    <p class="font-semibold text-navy mb-1">Kanji 320 শিট অনুযায়ী সম্পূর্ণ! 💧</p>
-                    <p>আপনার দেওয়া <strong>Kanji-320-N4.pdf</strong> শিটের ১২১–৩২০ নম্বর কাঞ্জি ও গুরুত্বপূর্ণ জোড়া কাঞ্জি নিয়ে এই কুইজ। উত্তরের পর পাবেন হিরাগানা, কাতাকানা রিডিং ও উদাহরণ বাক্য!</p>
+                    <p class="font-semibold text-navy mb-1">কাঞ্জি হবে পানির মত সহজ! 💧</p>
+                    <p>২৫টি লেসনের একক কাঞ্জি ও গুরুত্বপূর্ণ <strong>জোড়া কাঞ্জি (Compound Kanji)</strong> নিয়ে এই কুইজ। উত্তরের পর পাবেন অন্যোমি, কুনিওমি, বানান ও উদাহরণ বাক্য!</p>
                 </div>
 
+                <!-- 3-Column Stat Cards -->
                 <div class="grid grid-cols-3 gap-2.5 w-full mb-5">
                     <div class="bg-slate-50 border border-slate-200/80 rounded-2xl py-3 px-2 text-center shadow-sm">
                         <div class="text-2xl font-bold text-navy" id="home-total-q">0</div>
                         <div class="text-xs font-medium text-slate-500 mt-0.5">মোট প্রশ্ন</div>
                     </div>
                     <div class="bg-slate-50 border border-slate-200/80 rounded-2xl py-3 px-2 text-center shadow-sm">
-                        <div class="text-2xl font-bold text-navy">121–320</div>
-                        <div class="text-xs font-medium text-slate-500 mt-0.5">কাঞ্জি নং</div>
+                        <div class="text-2xl font-bold text-navy">25</div>
+                        <div class="text-xs font-medium text-slate-500 mt-0.5">লেসন</div>
                     </div>
                     <div class="bg-slate-50 border border-slate-200/80 rounded-2xl py-3 px-2 text-center shadow-sm">
-                        <div class="text-2xl font-bold text-navy">N4</div>
+                        <div class="text-2xl font-bold text-navy">N5</div>
                         <div class="text-xs font-medium text-slate-500 mt-0.5">JLPT লেভেল</div>
                     </div>
                 </div>
 
+                <!-- Quiz Mode Selector (3 Modes) -->
                 <div class="w-full grid grid-cols-3 gap-2 mb-4">
-                    <button type="button" id="mode-all" onclick="setQuizMode('all')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border-2 border-navy bg-navy/10 text-navy transition cursor-pointer leading-tight">
+                    <button id="mode-all" onclick="setQuizMode('all')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border-2 border-navy bg-navy/10 text-navy transition cursor-pointer leading-tight">
                         সব প্রশ্ন<br><span class="font-normal opacity-80">(All)</span>
                     </button>
-                    <button type="button" id="mode-quick" onclick="setQuizMode('quick')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border border-slate-200 bg-white text-slate-600 transition cursor-pointer leading-tight">
+                    <button id="mode-quick" onclick="setQuizMode('quick')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border border-slate-200 bg-white text-slate-600 transition cursor-pointer leading-tight">
                         কুইক প্র্যাকটিস<br><span class="font-normal opacity-80">(২৫টি)</span>
                     </button>
-                    <button type="button" id="mode-compound" onclick="setQuizMode('compound')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border border-slate-200 bg-white text-slate-600 transition cursor-pointer leading-tight">
+                    <button id="mode-compound" onclick="setQuizMode('compound')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border border-slate-200 bg-white text-slate-600 transition cursor-pointer leading-tight">
                         জোড়া কাঞ্জি<br><span class="font-normal opacity-80" id="compound-count-label">(0টি)</span>
                     </button>
                 </div>
 
-                <button type="button" onclick="startQuiz()" class="btn-navy w-full text-white font-bold text-lg py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                <!-- Start Quiz CTA Button -->
+                <button onclick="startQuiz()" class="btn-navy w-full text-white font-bold text-lg py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 cursor-pointer">
                     <span>পরীক্ষা শুরু করুন</span>
                     <span class="text-sm">▶</span>
                 </button>
@@ -239,37 +297,54 @@
 
         <!-- ==================== 2. QUIZ SCREEN ==================== -->
         <section id="quiz-screen" class="hidden fade-in">
+            <!-- Top Bar -->
             <div class="mb-3 px-1">
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 bg-white text-navy font-semibold text-xs sm:text-sm px-3 py-1.5 rounded-full pill-shadow border border-slate-100 hover:bg-slate-50 transition shrink-0 cursor-pointer">
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="goHome()" class="inline-flex items-center gap-1.5 bg-white text-navy font-semibold text-xs sm:text-sm px-3 py-1.5 rounded-full pill-shadow border border-slate-100 hover:bg-slate-50 transition shrink-0 cursor-pointer">
+                            <svg class="w-4 h-4 rounded-full shrink-0" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="100" cy="100" r="95" fill="#fff5f8" stroke="url(#ring-sm-1)" stroke-width="12"/>
+                                <circle cx="100" cy="78" r="36" fill="#fb7185"/>
+                                <path d="M34 128 L100 68 L166 128 Z" fill="#1e3a8a"/>
+                                <path d="M81 86 L100 68 L119 86 L110 93 L100 85 L90 93 Z" fill="#ffffff"/>
+                                <circle cx="100" cy="46" r="10" fill="#f472b6"/>
+                                <path d="M56 140 Q100 130 100 148 Q100 130 144 140 L148 156 Q100 146 100 162 Q100 146 52 156 Z" fill="#ffffff" stroke="#1e2d7d" stroke-width="4"/>
+                            </svg>
                             <span>‹ হাব</span>
                         </button>
-                        <span id="quiz-subtitle" class="text-xs font-semibold text-slate-600">JLPT N4 কুইজ</span>
-                    </div>
+                        <div>
                     <div class="w-9 h-9 rounded-full p-0.5 bg-gradient-to-tr from-[#ec4899] via-[#f59e0b] to-[#4f46e5] flex items-center justify-center shadow-sm overflow-hidden bg-white">
                         <svg class="w-full h-full rounded-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ManabiOrbit Mini Logo">
                             <circle cx="100" cy="100" r="98" fill="#fdf2f8"/>
                             <circle cx="100" cy="80" r="38" fill="#f43f5e"/>
                             <path d="M26 132 L100 66 L174 132 Z" fill="#1e3a8a"/>
                             <path d="M78 86 L100 66 L122 86 L112 94 L100 84 L88 94 Z" fill="#ffffff"/>
+                            <rect x="130" y="88" width="38" height="5" rx="2" fill="#dc2626"/>
+                            <rect x="136" y="98" width="26" height="4" fill="#dc2626"/>
+                            <rect x="139" y="93" width="4" height="26" fill="#dc2626"/>
+                            <rect x="155" y="93" width="4" height="26" fill="#dc2626"/>
                             <circle cx="100" cy="44" r="12" fill="#f472b6"/>
+                            <circle cx="100" cy="44" r="5" fill="#facc15"/>
                             <path d="M52 142 Q100 132 100 150 Q100 132 148 142 L152 158 Q100 148 100 166 Q100 148 48 158 Z" fill="#ffffff" stroke="#1e2d7d" stroke-width="5"/>
                         </svg>
                     </div>
                 </div>
 
+                <!-- Progress Indicator & Live Score -->
                 <div class="flex justify-between items-center text-xs sm:text-sm font-semibold text-slate-600 mb-1.5">
                     <span id="progress-text">প্রশ্ন 1 / 100</span>
                     <span id="live-score" class="text-navy">সঠিক: 0</span>
                 </div>
 
+                <!-- Smooth Progress Bar -->
                 <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                     <div id="progress-bar" class="h-full bg-navy rounded-full transition-all duration-300" style="width: 1%;"></div>
                 </div>
             </div>
 
+            <!-- Main White Quiz Card -->
             <div class="app-card p-5 sm:p-6">
+                <!-- Card Top Bar: Gold Pill Badge, Type Badge & Mini Logo -->
                 <div class="flex justify-between items-center mb-4">
                     <div class="flex items-center gap-2">
                         <span class="jp-text inline-block text-xs font-bold text-amberGold border border-amberGold/50 bg-amberGold/10 px-3 py-0.5 rounded-full">
@@ -279,20 +354,29 @@
                             একক কাঞ্জি
                         </span>
                     </div>
+                    <div class="w-9 h-9 rounded-full p-0.5 bg-gradient-to-tr from-[#ec4899] via-[#f59e0b] to-[#1e2d7d] flex items-center justify-center shadow-sm overflow-hidden bg-white">
+                        <img src="1000008709_2.png" alt="ManabiOrbit" class="logo-img">
+                    </div>
                 </div>
 
+                <!-- Large Navy Kanji Display Box -->
                 <div class="w-full bg-lavender rounded-2xl py-9 sm:py-11 px-4 flex items-center justify-center mb-5 border border-slate-200/60">
                     <span id="kanji-display" class="jp-text text-[54px] sm:text-[64px] font-bold text-navy tracking-wider leading-none select-none text-center">
-                        土曜
+                        日本
                     </span>
                 </div>
 
+                <!-- Question Prompt -->
                 <h3 class="text-center text-lg sm:text-xl font-bold text-slate-800 mb-4">
                     এই কাঞ্জির অর্থ কী?
                 </h3>
 
-                <div id="options-container" class="flex flex-col gap-2.5"></div>
+                <!-- 4 Option Buttons Container -->
+                <div id="options-container" class="flex flex-col gap-2.5">
+                    <!-- Dynamic Options injected here -->
+                </div>
 
+                <!-- Soft Warm Yellow Explanation Card (Hidden until answered) -->
                 <div id="explanation-card" class="hidden mt-5 bg-cream border border-[#fde68a] rounded-2xl p-4 text-sm sm:text-[15px] text-slate-800 leading-relaxed fade-in">
                     <p class="font-bold text-navy mb-1" id="exp-answer"></p>
                     <p class="mb-1" id="exp-reading"></p>
@@ -302,7 +386,8 @@
                     </div>
                 </div>
 
-                <button type="button" id="next-btn" onclick="nextQuestion()" class="hidden btn-navy w-full text-white font-bold text-base sm:text-lg py-3.5 rounded-2xl shadow-md mt-4 flex items-center justify-center gap-2 cursor-pointer fade-in">
+                <!-- Next Question / Finish Button (Hidden until answered) -->
+                <button id="next-btn" onclick="nextQuestion()" class="hidden btn-navy w-full text-white font-bold text-base sm:text-lg py-3.5 rounded-2xl shadow-md mt-4 flex items-center justify-center gap-2 cursor-pointer fade-in">
                     <span id="next-btn-text">পরবর্তী প্রশ্ন</span>
                     <span class="text-sm">▶</span>
                 </button>
@@ -311,9 +396,19 @@
 
         <!-- ==================== 3. RESULT SCREEN ==================== -->
         <section id="result-screen" class="hidden fade-in space-y-5">
+            <!-- Summary Card -->
             <div class="app-card p-6 sm:p-7 relative text-center">
+                <!-- Top-left '< হাব' Button -->
                 <div class="flex justify-start mb-2">
-                    <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 bg-white text-navy font-semibold text-sm px-3 py-1.5 rounded-full pill-shadow border border-slate-100 hover:bg-slate-50 transition cursor-pointer">
+                    <button onclick="goHome()" class="inline-flex items-center gap-1.5 bg-white text-navy font-semibold text-sm px-3 py-1.5 rounded-full pill-shadow border border-slate-100 hover:bg-slate-50 transition cursor-pointer">
+                        <svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="100" cy="100" r="95" fill="#fff5f8" stroke="url(#ring-sm-1)" stroke-width="10"/>
+                            <circle cx="100" cy="78" r="36" fill="#fb7185"/>
+                            <path d="M34 128 L100 68 L166 128 Z" fill="#1e3a8a"/>
+                            <path d="M81 86 L100 68 L119 86 L110 93 L100 85 L90 93 Z" fill="#ffffff"/>
+                            <circle cx="100" cy="46" r="10" fill="#f472b6"/>
+                            <path d="M56 140 Q100 130 100 148 Q100 130 144 140 L148 156 Q100 146 100 162 Q100 146 52 156 Z" fill="#ffffff" stroke="#1e2d7d" stroke-width="4"/>
+                        </svg>
                         <span>‹ হাব</span>
                     </button>
                 </div>
@@ -321,9 +416,12 @@
                 <div class="text-5xl mb-2">🎓</div>
                 <h2 class="text-2xl sm:text-3xl font-bold text-navy mb-5">পরীক্ষা সম্পন্ন!</h2>
 
+                <!-- Animated SVG Circular Progress Ring -->
                 <div class="relative w-40 h-40 mx-auto mb-3 flex items-center justify-center">
                     <svg class="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+                        <!-- Background Track -->
                         <circle cx="60" cy="60" r="50" stroke="#e2e8f0" stroke-width="10" fill="none" />
+                        <!-- Active Progress Arc -->
                         <circle id="result-ring" cx="60" cy="60" r="50" stroke="#1e2d7d" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="transition-all duration-1000 ease-out" />
                     </svg>
                     <div class="absolute inset-0 flex flex-col items-center justify-center">
@@ -333,14 +431,19 @@
 
                 <p id="result-percent" class="text-lg font-bold text-slate-600 mb-5">0%</p>
 
-                <div id="result-message-box" class="bg-slate-100 text-slate-700 text-sm sm:text-base p-4 rounded-2xl mb-5 border border-slate-200/70 leading-relaxed"></div>
+                <!-- Encouraging Message Box -->
+                <div id="result-message-box" class="bg-slate-100 text-slate-700 text-sm sm:text-base p-4 rounded-2xl mb-5 border border-slate-200/70 leading-relaxed">
+                    <!-- Dynamic Bengali message -->
+                </div>
 
-                <button type="button" onclick="startQuiz()" class="btn-navy w-full text-white font-bold text-base sm:text-lg py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                <!-- Retry Button -->
+                <button onclick="startQuiz()" class="btn-navy w-full text-white font-bold text-base sm:text-lg py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 cursor-pointer">
                     <span>আবার পরীক্ষা দিন</span>
                     <span class="text-lg leading-none">↺</span>
                 </button>
             </div>
 
+            <!-- Answer Review Card -->
             <div class="app-card p-5 sm:p-6">
                 <h3 class="text-lg font-bold text-navy mb-3 pb-2 border-b border-slate-100">
                     উত্তরপত্র পর্যালোচনা
@@ -355,7 +458,9 @@
                                 <th class="py-2.5 px-2 rounded-tr-xl font-bold text-center">✓/✗</th>
                             </tr>
                         </thead>
-                        <tbody id="review-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                        <tbody id="review-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                            <!-- Dynamic rows injected here -->
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -365,223 +470,259 @@
 
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
-        // MLC Basic Kanji 320 (No. 121 - 320)
+        // Comprehensive JLPT N5 Kanji Dataset (Single Kanji + Essential Compound Kanji / জোড়া কাঞ্জি)
         const kanjiDataset = [
-            { kanji: "曜日", meaning: "সপ্তাহের বার", hiragana: "ようび", readings: "ヨウ", exampleJp: "土曜日は休みです。", exampleBn: "শনিবার ছুটি।", type: "compound" },
-            { kanji: "作ります", meaning: "তৈরি করা", hiragana: "つくります", readings: "サク・つく(ります)", exampleJp: "ここで車を作っています。", exampleBn: "এখানে গাড়ি তৈরি করা হয়।" },
-            { kanji: "使います", meaning: "ব্যবহার করা", hiragana: "つかいます", readings: "シ・つか(います)", exampleJp: "このペンを使ってもいいですか。", exampleBn: "এই কলমটি ব্যবহার করতে পারি?" },
-            { kanji: "待ちます", meaning: "অপেক্ষা করা", hiragana: "まちます", readings: "ま(ちます)", exampleJp: "友だちを二時間待ちました。", exampleBn: "বন্ধুর জন্য দুই ঘণ্টা অপেক্ষা করেছি।" },
-            { kanji: "力", meaning: "শক্তি / সামর্থ্য", hiragana: "ちから", readings: "リョク・ちから", exampleJp: "男は女より力があります。", exampleBn: "পুরুষের নারীর চেয়ে শক্তি বেশি।" },
-            { kanji: "不便", meaning: "অসুবিধাজনক", hiragana: "ふべん", readings: "フ・ベン", exampleJp: "ここは電気がなくて、とても不便です。", exampleBn: "এখানে বিদ্যুৎ নেই, তাই খুব অসুবিধাজনক।", type: "compound" },
-            { kanji: "心", meaning: "মন / হৃদয়", hiragana: "こころ", readings: "シン・こころ", exampleJp: "父は心が広いです。", exampleBn: "বাবার মন অনেক বড়।" },
-            { kanji: "文", meaning: "বাক্য", hiragana: "ぶん", readings: "ブン", exampleJp: "この文を読んでください。", exampleBn: "এই বাক্যটি পড়ুন।" },
+            // --- SINGLE KANJI (Body, Nature, Basic) ---
+            { kanji: "足", meaning: "পা", hiragana: "あし", readings: "ソク・あし", exampleJp: "足が痛いです。", exampleBn: "পা ব্যথা করছে।" },
+            { kanji: "耳", meaning: "কান", hiragana: "みみ", readings: "ジ・みみ", exampleJp: "耳が大きいです。", exampleBn: "কান বড়।" },
+            { kanji: "頭", meaning: "মাথা", hiragana: "あたま", readings: "トウ・あたま", exampleJp: "頭がいいですね。", exampleBn: "আপনার বুদ্ধি খুব ভালো।" },
+            { kanji: "口", meaning: "মুখ", hiragana: "くち", readings: "コウ・くち", exampleJp: "口を開けてください。", exampleBn: "দয়া করে মুখ খুলুন।" },
+            { kanji: "目", meaning: "চোখ", hiragana: "め", readings: "モク・め", exampleJp: "目がきれいです。", exampleBn: "চোখ সুন্দর।" },
+            { kanji: "自", meaning: "নিজ", hiragana: "じぶん", readings: "ジ・みずか・ら", exampleJp: "自分で作りました。", exampleBn: "আমি নিজেই তৈরি করেছি।" },
+            { kanji: "首", meaning: "ঘাড়", hiragana: "くび", readings: "シュ・くび", exampleJp: "首が長いです。", exampleBn: "ঘাড় লম্বা।" },
+            { kanji: "道", meaning: "রাস্তা", hiragana: "みち", readings: "ドウ・みち", exampleJp: "この道をまっすぐ行きます。", exampleBn: "এই রাস্তা দিয়ে সোজা যান।" },
+            { kanji: "手", meaning: "হাত", hiragana: "て", readings: "シュ・て", exampleJp: "手を洗ってください。", exampleBn: "দয়া করে হাত ধুয়ে নিন।" },
+            { kanji: "体", meaning: "দেহ / শরীর", hiragana: "からだ", readings: "タイ・からだ", exampleJp: "体に気をつけてください。", exampleBn: "শরীরের যত্ন নেবেন।" },
+            { kanji: "人", meaning: "ব্যক্তি / মানুষ", hiragana: "ひと", readings: "ジン・ニン・ひと", exampleJp: "あの人は親切です。", exampleBn: "ওই মানুষটি দয়ালু।" },
+            { kanji: "火", meaning: "আগুন", hiragana: "ひ", readings: "カ・ひ", exampleJp: "火に気をつけて。", exampleBn: "আগুন থেকে সাবধান।" },
+            { kanji: "大きい", meaning: "বড়", hiragana: "おおきい", readings: "ダイ・タイ・おお・きい", exampleJp: "大きい家ですね。", exampleBn: "অনেক বড় বাড়ি তো!" },
+            { kanji: "天", meaning: "আকাশ / স্বর্গ", hiragana: "てん", readings: "テン・あま", exampleJp: "今日は天気がいいです。", exampleBn: "আজ আবহাওয়া ভালো।" },
+            { kanji: "犬", meaning: "কুকুর", hiragana: "いぬ", readings: "ケン・いぬ", exampleJp: "犬が好きです。", exampleBn: "আমি কুকুর পছন্দ করি।" },
+            { kanji: "太い", meaning: "মোটা", hiragana: "ふとい", readings: "タイ・タ・ふと・い", exampleJp: "太いペンを買いました。", exampleBn: "একটি মোটা কলম কিনেছি।" },
+            { kanji: "木", meaning: "গাছ", hiragana: "き", readings: "ボク・モク・き", exampleJp: "公園に木があります。", exampleBn: "পার্কে গাছ আছে।" },
+            { kanji: "林", meaning: "ছোট বন / কাঠ", hiragana: "はやし", readings: "リン・はやし", exampleJp: "家の後ろに林があります。", exampleBn: "বাড়ির পিছনে ছোট বন আছে।" },
+            { kanji: "森", meaning: "জঙ্গল", hiragana: "もり", readings: "シン・もり", exampleJp: "森の中を歩きます。", exampleBn: "জঙ্গলের ভেতর দিয়ে হাঁটি।" },
+            { kanji: "休み", meaning: "ছুটি", hiragana: "やすみ", readings: "キュウ・やす・み", exampleJp: "明日は休みです。", exampleBn: "আগামীকাল ছুটি।" },
+            { kanji: "本", meaning: "বই", hiragana: "ほん", readings: "ホン・もと", exampleJp: "毎日、本を読みます。", exampleBn: "প্রতিদিন বই পড়ি।" },
+            { kanji: "白い", meaning: "সাদা", hiragana: "しろい", readings: "ハク・しろ・い", exampleJp: "白いシャツを着ています。", exampleBn: "সাদা শার্ট পরে আছি।" },
+            { kanji: "水", meaning: "পানি", hiragana: "みず", readings: "スイ・みず", exampleJp: "水をください。", exampleBn: "দয়া করে পানি দিন।" },
+            { kanji: "山", meaning: "পাহাড়", hiragana: "やま", readings: "サン・やま", exampleJp: "富士山は高いです。", exampleBn: "ফুজি পাহাড় উঁচু।" },
+            { kanji: "花", meaning: "ফুল", hiragana: "はな", readings: "カ・はな", exampleJp: "きれいな花ですね。", exampleBn: "সুন্দর ফুল তো!" },
+            { kanji: "海", meaning: "সাগর", hiragana: "うみ", readings: "カイ・うみ", exampleJp: "夏に海へ行きます。", exampleBn: "গ্রীষ্মে সাগরে যাই।" },
+            { kanji: "川", meaning: "নদী", hiragana: "かわ", readings: "セン・かわ", exampleJp: "大きな川があります。", exampleBn: "একটি বড় নদী আছে।" },
+            { kanji: "雨", meaning: "বৃষ্টি", hiragana: "あめ", readings: "ウ・あめ", exampleJp: "雨が降っています。", exampleBn: "বৃষ্টি পড়ছে।" },
+            { kanji: "魚", meaning: "মাছ", hiragana: "さかな", readings: "ギョ・さかな", exampleJp: "魚を食べます。", exampleBn: "আমি মাছ খাই।" },
+            { kanji: "牛", meaning: "গরু", hiragana: "うし", readings: "ギュウ・うし", exampleJp: "牧場に牛がいます。", exampleBn: "খামারে গরু আছে।" },
+            { kanji: "肉", meaning: "মাংস", hiragana: "にく", readings: "ニク", exampleJp: "肉はあまり食べません。", exampleBn: "আমি খুব একটা মাংস খাই না।" },
+            { kanji: "鳥", meaning: "পাখি", hiragana: "とり", readings: "チョウ・とり", exampleJp: "空に鳥が飛んでいます。", exampleBn: "আকাশে পাখি উড়ছে।" },
+            { kanji: "馬", meaning: "ঘোড়া", hiragana: "うま", readings: "バ・うま", exampleJp: "馬は速く走ります。", exampleBn: "ঘোড়া দ্রুত দৌড়ায়।" },
+
+            // --- Days, Directions & Positions ---
+            { kanji: "曜日", meaning: "বার", hiragana: "ようび", readings: "ヨウ・ビ", exampleJp: "何曜日ですか。", exampleBn: "আজ কি বার?", type: "compound" },
+            { kanji: "月曜日", meaning: "সোমবার", hiragana: "げつようび", readings: "ゲツ・ヨウ・ビ", exampleJp: "月曜日に学校へ行きます。", exampleBn: "সোমবার স্কুলে যাই।", type: "compound" },
+            { kanji: "火曜日", meaning: "মঙ্গলবার", hiragana: "かようび", readings: "カ・ヨウ・ビ", exampleJp: "火曜日にテストがあります。", exampleBn: "মঙ্গলবার পরীক্ষা আছে।", type: "compound" },
+            { kanji: "水曜日", meaning: "বুধবার", hiragana: "すいようび", readings: "スイ・ヨウ・ビ", exampleJp: "水曜日に会いましょう。", exampleBn: "বুধবার দেখা করি।", type: "compound" },
+            { kanji: "木曜日", meaning: "বৃহস্পতিবার", hiragana: "もくようび", readings: "モク・ヨウ・ビ", exampleJp: "木曜日は忙しいです。", exampleBn: "বৃহস্পতিবার ব্যস্ত থাকি।", type: "compound" },
+            { kanji: "金曜日", meaning: "শুক্রবার", hiragana: "きんようび", readings: "キン・ヨウ・ビ", exampleJp: "金曜日は休みです。", exampleBn: "শুক্রবার ছুটির দিন।", type: "compound" },
+            { kanji: "土曜日", meaning: "শনিবার", hiragana: "どようび", readings: "ド・ヨウ・ビ", exampleJp: "土曜日に買い物します。", exampleBn: "শনিবার কেনাকাটা করি।", type: "compound" },
+            { kanji: "日曜日", meaning: "রবিবার", hiragana: "にちようび", readings: "ニチ・ヨウ・ビ", exampleJp: "日曜日は家にいます。", exampleBn: "রবিবার বাসায় থাকি।", type: "compound" },
+            { kanji: "何曜日", meaning: "কি বার", hiragana: "なんようび", readings: "ナン・ヨウ・ビ", exampleJp: "今日は何曜日ですか。", exampleBn: "আজ কি বার?", type: "compound" },
+            { kanji: "門", meaning: "গেইট", hiragana: "もん", readings: "モン・かど", exampleJp: "学校の門の前で待ちます。", exampleBn: "স্কুলের গেইটের সামনে অপেক্ষা করি।" },
+            { kanji: "間", meaning: "মাঝামাঝি / সময়কাল", hiragana: "あいだ", readings: "カン・ケン・あいだ", exampleJp: "机と椅子の間にあります。", exampleBn: "টেবিল ও চেয়ারের মাঝামাঝি আছে।" },
+            { kanji: "聞きます", meaning: "শোনা / জিজ্ঞেস করা", hiragana: "ききます", readings: "ブン・き・く", exampleJp: "音楽を聞きます。", exampleBn: "গান শুনি।" },
+            { kanji: "開けます", meaning: "খোলা", hiragana: "あけます", readings: "カイ・あ・ける", exampleJp: "窓を開けてください。", exampleBn: "দয়া করে জানালা খুলুন।" },
+            { kanji: "閉まります", meaning: "বন্ধ হওয়া / করা", hiragana: "しまります", readings: "ヘイ・し・まる", exampleJp: "ドアが閉まります。", exampleBn: "দরজা বন্ধ হচ্ছে।" },
+            { kanji: "上", meaning: "উপরে", hiragana: "うえ", readings: "ジョウ・うえ", exampleJp: "机の上に本があります。", exampleBn: "টেবিলের উপরে বই আছে।" },
+            { kanji: "下", meaning: "নিচে", hiragana: "した", readings: "カ・ゲ・した", exampleJp: "テーブルの下に猫がいます。", exampleBn: "টেবিলের নিচে বিড়াল আছে।" },
+            { kanji: "前", meaning: "আগে / সামনে", hiragana: "まえ", readings: "ゼン・まえ", exampleJp: "駅の前にいます。", exampleBn: "স্টেশনের সামনে আছি।" },
+            { kanji: "後ろ", meaning: "পিছনে", hiragana: "うしろ", readings: "ゴ・コウ・うし・ろ", exampleJp: "私の後ろに田中さんがいます。", exampleBn: "আমার পিছনে তানাকা সান আছেন।" },
+            { kanji: "後で", meaning: "পরে", hiragana: "あとで", readings: "ゴ・あと", exampleJp: "後で電話します。", exampleBn: "পরে ফোন করব।" },
+            { kanji: "左", meaning: "বাম", hiragana: "ひだり", readings: "サ・ひだり", exampleJp: "左に曲がってください。", exampleBn: "দয়া করে বামে ঘুরুন।" },
+            { kanji: "右", meaning: "ডান", hiragana: "みぎ", readings: "ウ・ユウ・みぎ", exampleJp: "右に銀行があります。", exampleBn: "ডানে ব্যাংক আছে।" },
+            { kanji: "北", meaning: "উত্তর", hiragana: "きた", readings: "ホク・きた", exampleJp: "北海道は北にあります。", exampleBn: "হোক্কাইডো উত্তরে অবস্থিত।" },
+            { kanji: "南", meaning: "দক্ষিণ", hiragana: "みなみ", readings: "ナン・みなみ", exampleJp: "南の部屋は明るいです。", exampleBn: "দক্ষিণের ঘরটি উজ্জ্বল।" },
+            { kanji: "東", meaning: "পূর্ব", hiragana: "ひがし", readings: "トウ・ひがし", exampleJp: "太陽は東から昇ります。", exampleBn: "সূর্য পূর্ব দিকে ওঠে।" },
+            { kanji: "西", meaning: "পশ্চিম", hiragana: "にし", readings: "セイ・サイ・にし", exampleJp: "西の空が赤いです。", exampleBn: "পশ্চিম আকাশ লাল।" },
+            { kanji: "出ます", meaning: "বাহির হওয়া", hiragana: "でます", readings: "シュツ・で・る", exampleJp: "八時に家を出ます。", exampleBn: "৮টায় বাসা থেকে বের হই।" },
+            { kanji: "入ります", meaning: "প্রবেশ করা", hiragana: "はいります", readings: "ニュウ・はい・る", exampleJp: "部屋に入ります。", exampleBn: "ঘরে প্রবেশ করি।" },
+            { kanji: "中", meaning: "ভিতরে", hiragana: "なか", readings: "チュウ・なか", exampleJp: "かばんの中に財布があります。", exampleBn: "ব্যাগের ভিতরে মানিব্যাগ আছে।" },
+            { kanji: "外", meaning: "বাহিরে", hiragana: "そと", readings: "ガイ・そと", exampleJp: "外は寒いです。", exampleBn: "বাইরে ঠান্ডা।" },
+
+            // --- Numbers, Money, Dates & Counters ---
+            { kanji: "一", meaning: "এক", hiragana: "いち", readings: "イチ・ひと・つ", exampleJp: "りんごを一つください。", exampleBn: "একটি আপেল দিন।" },
+            { kanji: "二", meaning: "দুই", hiragana: "に", readings: "ニ・ふた・つ", exampleJp: "二時に始まります。", exampleBn: "২টায় শুরু হবে।" },
+            { kanji: "三", meaning: "তিন", hiragana: "さん", readings: "サン・みっ・つ", exampleJp: "三日間休みました。", exampleBn: "তিন দিন ছুটি নিয়েছিলাম।" },
+            { kanji: "四", meaning: "চার", hiragana: "よん / し", readings: "シ・よん", exampleJp: "四月に入学します。", exampleBn: "এপ্রিল মাসে ভর্তি হব।" },
+            { kanji: "五", meaning: "পাঁচ", hiragana: "ご", readings: "ゴ・いつ・つ", exampleJp: "五時に終わります。", exampleBn: "৫টায় শেষ হবে।" },
+            { kanji: "六", meaning: "ছয়", hiragana: "ろく", readings: "ロク・むっ・つ", exampleJp: "六時に起きます。", exampleBn: "৬টায় উঠি।" },
+            { kanji: "七", meaning: "সাত", hiragana: "なな / しち", readings: "シチ・なな", exampleJp: "七時に朝ごはんを食べます。", exampleBn: "৭টায় নাস্তা খাই।" },
+            { kanji: "八", meaning: "আট", hiragana: "はち", readings: "ハチ・やっ・つ", exampleJp: "八月に旅行します。", exampleBn: "আগস্টে ভ্রমণ করব।" },
+            { kanji: "九", meaning: "নয়", hiragana: "きゅう / く", readings: "キュウ・ク", exampleJp: "九時に寝ます。", exampleBn: "৯টায় ঘুমাই।" },
+            { kanji: "十", meaning: "দশ", hiragana: "じゅう", readings: "ジュウ・とお", exampleJp: "十分待ちました。", exampleBn: "১০ মিনিট অপেক্ষা করলাম।" },
+            { kanji: "百", meaning: "শত", hiragana: "ひゃく", readings: "ヒャク", exampleJp: "これは百円です。", exampleBn: "এটার দাম একশ ইয়েন।" },
+            { kanji: "千", meaning: "হাজার", hiragana: "せん", readings: "セン・ち", exampleJp: "千円札をください。", exampleBn: "এক হাজার ইয়েনের নোট দিন।" },
+            { kanji: "万", meaning: "দশ হাজার", hiragana: "まん", readings: "マン・バン", exampleJp: "一万円かかります。", exampleBn: "দশ হাজার ইয়েন লাগবে।" },
+            { kanji: "円", meaning: "ইয়েন (মুদ্রা)", hiragana: "えん", readings: "エン・まる・い", exampleJp: "全部で五百円です。", exampleBn: "মোট পাঁচশ ইয়েন।" },
+            { kanji: "一日", meaning: "১ তারিখ / একদিন", hiragana: "ついたち / いちにち", readings: "ツイタチ・イチニチ", exampleJp: "一日は月曜日です。", exampleBn: "১ তারিখ সোমবার।", type: "compound" },
+            { kanji: "二日", meaning: "২ তারিখ", hiragana: "ふつか", readings: "フツカ", exampleJp: "二日に行きます。", exampleBn: "২ তারিখে যাব।", type: "compound" },
+            { kanji: "三日", meaning: "৩ তারিখ", hiragana: "みっか", readings: "ミッカ", exampleJp: "三日は休みです。", exampleBn: "৩ তারিখ ছুটি।", type: "compound" },
+            { kanji: "四日", meaning: "৪ তারিখ", hiragana: "よっか", readings: "ヨッカ", exampleJp: "四日に会います。", exampleBn: "৪ তারিখে দেখা করব।", type: "compound" },
+            { kanji: "五日", meaning: "৫ তারিখ", hiragana: "いつか", readings: "イツカ", exampleJp: "五日から始まります。", exampleBn: "৫ তারিখ থেকে শুরু হবে।", type: "compound" },
+            { kanji: "六日", meaning: "৬ তারিখ", hiragana: "むいか", readings: "ムイカ", exampleJp: "六日に帰ります。", exampleBn: "৬ তারিখে ফিরব।", type: "compound" },
+            { kanji: "七日", meaning: "৭ তারিখ", hiragana: "なのか", readings: "ナノカ", exampleJp: "七日はテストです。", exampleBn: "৭ তারিখ পরীক্ষা।", type: "compound" },
+            { kanji: "八日", meaning: "৮ তারিখ", hiragana: "ようか", readings: "ヨウカ", exampleJp: "八日に来てください。", exampleBn: "৮ তারিখে আসবেন।", type: "compound" },
+            { kanji: "九日", meaning: "৯ তারিখ", hiragana: "ここのか", readings: "ココノカ", exampleJp: "九日は誕生日です。", exampleBn: "৯ তারিখ জন্মদিন।", type: "compound" },
+            { kanji: "十日", meaning: "১০ তারিখ", hiragana: "とおか", readings: "トオカ", exampleJp: "十日まで待ちます。", exampleBn: "১০ তারিখ পর্যন্ত অপেক্ষা করব।", type: "compound" },
+            { kanji: "二十日", meaning: "২০ তারিখ", hiragana: "はつか", readings: "ハツカ", exampleJp: "二十日に出発します。", exampleBn: "২০ তারিখে রওনা দেব।", type: "compound" },
+            { kanji: "何日", meaning: "কত তারিখ", hiragana: "なんにち", readings: "ナンニチ", exampleJp: "今日は何日ですか。", exampleBn: "আজ কত তারিখ?", type: "compound" },
+            { kanji: "一月", meaning: "জানুয়ারি", hiragana: "いちがつ", readings: "イチガツ", exampleJp: "一月は寒いです。", exampleBn: "জানুয়ারি মাসে ঠান্ডা থাকে।", type: "compound" },
+            { kanji: "何月", meaning: "কোন মাস", hiragana: "なんがつ", readings: "ナンガツ", exampleJp: "お誕生日は何月ですか。", exampleBn: "আপনার জন্মদিন কোন মাসে?", type: "compound" },
+            { kanji: "一人", meaning: "একজন", hiragana: "ひとり", readings: "ヒトリ", exampleJp: "一人で行きます。", exampleBn: "একাই যাব।", type: "compound" },
+            { kanji: "二人", meaning: "দুইজন", hiragana: "ふたり", readings: "フタリ", exampleJp: "二人で食べました。", exampleBn: "দুইজন মিলে খেয়েছি।", type: "compound" },
+            { kanji: "何人", meaning: "কতজন", hiragana: "なんにん", readings: "ナンニン", exampleJp: "家族は何人ですか。", exampleBn: "আপনার পরিবারে কতজন আছেন?", type: "compound" },
+            { kanji: "一番", meaning: "এক নাম্বার / সবচেয়ে", hiragana: "いちばん", readings: "イチバン", exampleJp: "これが一番好きです。", exampleBn: "এটাই সবচেয়ে পছন্দ করি।", type: "compound" },
+            { kanji: "一枚", meaning: "একটি (পাতলা জিনিস)", hiragana: "いちまい", readings: "イチマイ", exampleJp: "紙を一枚ください。", exampleBn: "একটি কাগজ দিন।", type: "compound" },
+            { kanji: "一台", meaning: "একটি (গাড়ি/মেশিন)", hiragana: "いちだい", readings: "イチダイ", exampleJp: "車が一台あります。", exampleBn: "একটি গাড়ি আছে।", type: "compound" },
+            { kanji: "一冊", meaning: "একটি (বই)", hiragana: "いっさつ", readings: "イッサツ", exampleJp: "本を一冊買いました。", exampleBn: "একটি বই কিনেছি।", type: "compound" },
+            { kanji: "一歳", meaning: "এক বছর বয়স", hiragana: "いっさい", readings: "イッサイ", exampleJp: "弟は一歳です。", exampleBn: "ছোট ভাইয়ের বয়স এক বছর।", type: "compound" },
+            { kanji: "一回", meaning: "একবার", hiragana: "いっかい", readings: "イッカイ", exampleJp: "一回だけ行きました。", exampleBn: "মাত্র একবার গিয়েছি।", type: "compound" },
+            { kanji: "一個", meaning: "একটি (ছোট জিনিস)", hiragana: "いっこ", readings: "イッコ", exampleJp: "卵を一個買います。", exampleBn: "একটি ডিম কিনব।", type: "compound" },
+            { kanji: "一本", meaning: "একটি (লম্বা জিনিস)", hiragana: "いっぽん", readings: "イッポン", exampleJp: "ペンを一本借ります。", exampleBn: "একটি কলম ধার নেব।", type: "compound" },
+            { kanji: "一杯", meaning: "এক গ্লাস / কাপ", hiragana: "いっぱい", readings: "イッパイ", exampleJp: "コーヒーを一杯飲みます。", exampleBn: "এক কাপ কফি খাব।", type: "compound" },
+            { kanji: "一匹", meaning: "একটি (ছোট প্রাণী)", hiragana: "いっぴき", readings: "イッピキ", exampleJp: "猫が一匹います。", exampleBn: "একটি বিড়াল আছে।", type: "compound" },
+
+            // --- Colors ---
+            { kanji: "赤い", meaning: "লাল", hiragana: "あかい", readings: "セキ・あか・い", exampleJp: "赤いりんごを食べます。", exampleBn: "লাল আপেল খাই।" },
+            { kanji: "青い", meaning: "নীল", hiragana: "あおい", readings: "セイ・あお・い", exampleJp: "空が青いです。", exampleBn: "আকাশ নীল।" },
+            { kanji: "黒い", meaning: "কালো", hiragana: "くろい", readings: "コク・くろ・い", exampleJp: "黒いかばんを持っています。", exampleBn: "কালো ব্যাগ আছে।" },
+            { kanji: "緑", meaning: "সবুজ", hiragana: "みどり", readings: "リョク・みどり", exampleJp: "緑が多い街です。", exampleBn: "সবুজে ঘেরা শহর।" },
+            { kanji: "黄色", meaning: "হলুদ", hiragana: "きいろ", readings: "コウ・きいろ", exampleJp: "黄色い花が好きです。", exampleBn: "হলুদ ফুল পছন্দ করি।", type: "compound" },
+            { kanji: "茶色", meaning: "বাদামী", hiragana: "ちゃいろ", readings: "チャ・イロ", exampleJp: "茶色の靴です。", exampleBn: "বাদামী রঙের জুতা।", type: "compound" },
+            { kanji: "何色", meaning: "কি রং", hiragana: "なにいろ", readings: "ナン・イロ", exampleJp: "何色が好きですか。", exampleBn: "কোন রং পছন্দ করেন?", type: "compound" },
+
+            // --- Verbs ---
+            { kanji: "食べます", meaning: "খাওয়া", hiragana: "たべます", readings: "ショク・た・べる", exampleJp: "朝ごはんを食べます。", exampleBn: "সকালের নাস্তা খাই।" },
+            { kanji: "飲みます", meaning: "পান করা", hiragana: "のみます", readings: "イン・の・む", exampleJp: "お茶を飲みます。", exampleBn: "চা পান করি।" },
+            { kanji: "行きます", meaning: "যাওয়া", hiragana: "いきます", readings: "コウ・い・く", exampleJp: "東京へ行きます。", exampleBn: "টোকিও যাচ্ছি।" },
+            { kanji: "来ます", meaning: "আসা", hiragana: "きます", readings: "ライ・く・る", exampleJp: "友達が来ます。", exampleBn: "বন্ধু আসছে।" },
+            { kanji: "帰ります", meaning: "ফিরে আসা", hiragana: "かえります", readings: "キ・かえ・る", exampleJp: "五時に家に帰ります。", exampleBn: "৫টায় বাসায় ফিরি।" },
+            { kanji: "見ます", meaning: "দেখা", hiragana: "みます", readings: "ケン・み・る", exampleJp: "テレビを見ます。", exampleBn: "টিভি দেখি।" },
+            { kanji: "買います", meaning: "ক্রয় করা", hiragana: "かいます", readings: "バイ・か・う", exampleJp: "パンを買います。", exampleBn: "রুটি কিনি।" },
+            { kanji: "書きます", meaning: "লেখা", hiragana: "かきます", readings: "ショ・か・く", exampleJp: "手紙を書きます。", exampleBn: "চিঠি লিখি।" },
+            { kanji: "話します", meaning: "কথা বলা", hiragana: "はなします", readings: "ワ・はな・す", exampleJp: "日本語で話します。", exampleBn: "জাপানিতে কথা বলি।" },
+            { kanji: "読みます", meaning: "পড়া", hiragana: "よみます", readings: "ドク・よ・む", exampleJp: "新聞を読みます。", exampleBn: "সংবাদপত্র পড়ি।" },
+            { kanji: "生まれます", meaning: "জন্ম গ্রহণ করা", hiragana: "うまれます", readings: "セイ・う・まれる", exampleJp: "バングラデシュで生まれました。", exampleBn: "বাংলাদেশে জন্মগ্রহণ করেছি।" },
+            { kanji: "会います", meaning: "দেখা করা", hiragana: "あいます", readings: "カイ・あ・う", exampleJp: "駅で会います。", exampleBn: "স্টেশনে দেখা করব।" },
+            { kanji: "働きます", meaning: "কাজ করা", hiragana: "はたらきます", readings: "ドウ・はたら・く", exampleJp: "会社で働きます。", exampleBn: "কোম্পানিতে কাজ করি।" },
+
+            // --- Single Adjectives, Family & Places ---
+            { kanji: "物", meaning: "জিনিস", hiragana: "もの", readings: "ブツ・もの", exampleJp: "食べ物を買います。", exampleBn: "খাবার কিনব।" },
+            { kanji: "店", meaning: "দোকান", hiragana: "みせ", readings: "テン・みせ", exampleJp: "あの店は安いです。", exampleBn: "ওই দোকানটি সস্তা।" },
+            { kanji: "お金", meaning: "টাকা", hiragana: "おかね", readings: "キン・かね", exampleJp: "お金が足りません。", exampleBn: "টাকা কম পড়ছে।" },
+            { kanji: "今", meaning: "এখন", hiragana: "いま", readings: "コン・いま", exampleJp: "今、三時です。", exampleBn: "এখন তিনটা বাজে।" },
+            { kanji: "父", meaning: "বাবা", hiragana: "ちち", readings: "フ・ちち", exampleJp: "父は会社員です。", exampleBn: "আমার বাবা চাকরিজীবী।" },
+            { kanji: "母", meaning: "মা", hiragana: "はは", readings: "ボ・はは", exampleJp: "母の料理が好きです。", exampleBn: "মায়ের রান্না পছন্দ করি।" },
+            { kanji: "兄", meaning: "বড় ভাই", hiragana: "あに", readings: "ケイ・あに", exampleJp: "兄は東京にいます。", exampleBn: "বড় ভাই টোকিওতে আছেন।" },
+            { kanji: "妹", meaning: "ছোট বোন", hiragana: "いもうと", readings: "マイ・いもうと", exampleJp: "妹は学生です。", exampleBn: "ছোট বোন ছাত্রী।" },
+            { kanji: "車", meaning: "গাড়ি", hiragana: "くるま", readings: "シャ・くるま", exampleJp: "車で行きます。", exampleBn: "গাড়িতে করে যাব।" },
+            { kanji: "小さい", meaning: "ছোট", hiragana: "ちいさい", readings: "ショウ・ちい・さい", exampleJp: "小さいかばんです。", exampleBn: "ছোট ব্যাগ।" },
+            { kanji: "字", meaning: "বর্ণ / অক্ষর", hiragana: "じ", readings: "ジ", exampleJp: "字がきれいですね。", exampleBn: "হাতের লেখা সুন্দর!" },
+            { kanji: "同じ", meaning: "একই রকম", hiragana: "おなじ", readings: "ドウ・おな・じ", exampleJp: "同じ学校です。", exampleBn: "একই স্কুল।" },
+            { kanji: "町", meaning: "শহর", hiragana: "まち", readings: "チョウ・まち", exampleJp: "静かな町です。", exampleBn: "শান্ত শহর।" },
+            { kanji: "村", meaning: "গ্রাম", hiragana: "むら", readings: "ソン・むら", exampleJp: "村に住んでいます。", exampleBn: "গ্রামে থাকি।" },
+            { kanji: "男", meaning: "পুরুষ", hiragana: "おとこ", readings: "ダン・おとこ", exampleJp: "男の人です。", exampleBn: "একজন পুরুষ মানুষ।" },
+            { kanji: "子ども", meaning: "শিশু", hiragana: "こども", readings: "シ・こ", exampleJp: "子どもが遊んでいます。", exampleBn: "শিশুরা খেলছে।" },
+            { kanji: "国", meaning: "দেশ", hiragana: "くに", readings: "コク・くに", exampleJp: "国へ帰ります。", exampleBn: "দেশে ফিরব।" },
+            { kanji: "新しい", meaning: "নতুন", hiragana: "あたらしい", readings: "シン・あたら・しい", exampleJp: "新しい靴を買いました。", exampleBn: "নতুন জুতা কিনেছি।" },
+            { kanji: "古い", meaning: "পুরাতন", hiragana: "ふるい", readings: "コ・ふる・い", exampleJp: "古いお寺を見ました。", exampleBn: "পুরাতন মন্দির দেখেছি।" },
+            { kanji: "長い", meaning: "দীর্ঘ / লম্বা", hiragana: "ながい", readings: "チョウ・なが・い", exampleJp: "髪が長いです。", exampleBn: "চুল লম্বা।" },
+            { kanji: "短い", meaning: "ছোট / সংক্ষিপ্ত", hiragana: "みじかい", readings: "タン・みじか・い", exampleJp: "時間が短いです。", exampleBn: "সময় খুব কম।" },
+            { kanji: "高い", meaning: "উঁচু / দামি", hiragana: "たかい", readings: "コウ・たか・い", exampleJp: "この山は高いです。", exampleBn: "এই পাহাড়টি উঁচু।" },
+            { kanji: "低い", meaning: "নিচু", hiragana: "ひくい", readings: "テイ・ひく・い", exampleJp: "背が低いです。", exampleBn: "উচ্চতা কম।" },
+            { kanji: "安い", meaning: "সস্তা", hiragana: "やすい", readings: "アン・やす・い", exampleJp: "この店は安いです。", exampleBn: "এই দোকানটি সস্তা।" },
+            { kanji: "多い", meaning: "অনেক / বেশি", hiragana: "おおい", readings: "タ・おお・い", exampleJp: "人が多いです。", exampleBn: "অনেক মানুষ আছে।" },
+            { kanji: "少ない", meaning: "অল্প / কম", hiragana: "すくない", readings: "ショウ・すく・ない", exampleJp: "時間が少ないです。", exampleBn: "সময় কম।" },
+            { kanji: "明るい", meaning: "উজ্জ্বল", hiragana: "あかるい", readings: "メイ・あか・るい", exampleJp: "明るい部屋ですね。", exampleBn: "উজ্জ্বল ঘর তো!" },
+            { kanji: "暗い", meaning: "অন্ধকার", hiragana: "くらい", readings: "アン・くら・い", exampleJp: "外は暗いです。", exampleBn: "বাইরে অন্ধকার।" },
+            { kanji: "駅", meaning: "স্টেশন", hiragana: "えき", readings: "エキ", exampleJp: "駅で待ち合わせます。", exampleBn: "স্টেশনে দেখা করব।" },
+
+            // --- COMPOUND KANJI (জোড়া কাঞ্জি - Essential JLPT N5) ---
+            { kanji: "学校", meaning: "বিদ্যালয়", hiragana: "がっこう", readings: "ガク・コウ", exampleJp: "学校へ通います。", exampleBn: "স্কুলে যাই।", type: "compound" },
+            { kanji: "先生", meaning: "শিক্ষক", hiragana: "せんせい", readings: "セン・セイ", exampleJp: "先生に質問します。", exampleBn: "শিক্ষককে প্রশ্ন করি।", type: "compound" },
+            { kanji: "学生", meaning: "ছাত্র / ছাত্রী", hiragana: "がくせい", readings: "ガク・セイ", exampleJp: "私は日本語の学生です。", exampleBn: "আমি জাপানি ভাষার ছাত্র।", type: "compound" },
+            { kanji: "大学", meaning: "বিশ্ববিদ্যালয়", hiragana: "だいがく", readings: "ダイ・ガク", exampleJp: "大学で勉強します。", exampleBn: "বিশ্ববিদ্যালয়ে পড়াশোনা করি।", type: "compound" },
+            { kanji: "毎日", meaning: "প্রতিদিন", hiragana: "まいにち", readings: "マイ・ニチ", exampleJp: "毎日、漢字を練習します。", exampleBn: "প্রতিদিন কাঞ্জি অনুশীলন করি।", type: "compound" },
+            { kanji: "毎月", meaning: "প্রতিমাস", hiragana: "まいつき", readings: "マイ・ゲツ", exampleJp: "毎月本を買います。", exampleBn: "প্রতিমাসে বই কিনি।", type: "compound" },
+            { kanji: "毎年", meaning: "প্রতিবছর", hiragana: "まいとし", readings: "マイ・ネン", exampleJp: "毎年旅行に行きます。", exampleBn: "প্রতিবছর ভ্রমণে যাই।", type: "compound" },
+            { kanji: "今朝", meaning: "আজ সকাল", hiragana: "けさ", readings: "コン・チョウ", exampleJp: "今朝、パンを食べました。", exampleBn: "আজ সকালে রুটি খেয়েছি।", type: "compound" },
+            { kanji: "今日", meaning: "আজ", hiragana: "きょう", readings: "コン・ニチ", exampleJp: "今日は暑いです。", exampleBn: "আজ গরম।", type: "compound" },
+            { kanji: "昨日", meaning: "গতকাল", hiragana: "きのう", readings: "サク・ジツ", exampleJp: "昨日は雨でした。", exampleBn: "গতকাল বৃষ্টি ছিল।", type: "compound" },
+            { kanji: "明日", meaning: "আগামীকাল", hiragana: "あした", readings: "メイ・ニチ", exampleJp: "明日会いましょう。", exampleBn: "আগামীকাল দেখা হবে।", type: "compound" },
+            { kanji: "先週", meaning: "গত সপ্তাহ", hiragana: "せんしゅう", readings: "セン・シュウ", exampleJp: "先週テストがありました。", exampleBn: "গত সপ্তাহে পরীক্ষা ছিল।", type: "compound" },
+            { kanji: "今週", meaning: "এই সপ্তাহ", hiragana: "こんしゅう", readings: "コン・シュウ", exampleJp: "今週は暇です。", exampleBn: "এই সপ্তাহে ফ্রি আছি।", type: "compound" },
+            { kanji: "来週", meaning: "আগামী সপ্তাহ", hiragana: "らいしゅう", readings: "ライ・シュウ", exampleJp: "来週東京へ行きます。", exampleBn: "আগামী সপ্তাহে টোকিও যাব।", type: "compound" },
+            { kanji: "先月", meaning: "গত মাস", hiragana: "せんげつ", readings: "セン・ゲツ", exampleJp: "先月日本に来ました。", exampleBn: "গত মাসে জাপানে এসেছি।", type: "compound" },
+            { kanji: "今月", meaning: "এই মাস", hiragana: "こんげつ", readings: "コン・ゲツ", exampleJp: "今月は忙しいです。", exampleBn: "এই মাসে ব্যস্ত।", type: "compound" },
+            { kanji: "来月", meaning: "আগামী মাস", hiragana: "らいげつ", readings: "ライ・ゲツ", exampleJp: "来月帰ります。", exampleBn: "আগামী মাসে ফিরব।", type: "compound" },
+            { kanji: "去年", meaning: "গত বছর", hiragana: "きょねん", readings: "キョ・ネン", exampleJp: "去年卒業しました。", exampleBn: "গত বছর পাস করেছি।", type: "compound" },
+            { kanji: "今年", meaning: "এই বছর", hiragana: "ことし", readings: "コン・ネン", exampleJp: "今年N5を受けます。", exampleBn: "এই বছর N5 পরীক্ষা দেব।", type: "compound" },
+            { kanji: "来年", meaning: "আগামী বছর", hiragana: "らいねん", readings: "ライ・ネン", exampleJp: "来年日本へ行きたいです。", exampleBn: "আগামী বছর জাপানে যেতে চাই।", type: "compound" },
+            { kanji: "午前", meaning: "সকাল / AM", hiragana: "ごぜん", readings: "ゴ・ゼン", exampleJp: "午前九時に起きます。", exampleBn: "সকাল ৯টায় ঘুম থেকে উঠি।", type: "compound" },
+            { kanji: "午後", meaning: "বিকাল / PM", hiragana: "ごご", readings: "ゴ・ゴ", exampleJp: "午後二時に会いましょう。", exampleBn: "বিকাল ২টায় দেখা করি।", type: "compound" },
+            { kanji: "時間", meaning: "সময় / ঘণ্টা", hiragana: "じかん", readings: "ジ・カン", exampleJp: "時間がありません。", exampleBn: "সময় নেই।", type: "compound" },
+            { kanji: "時計", meaning: "ঘড়ি", hiragana: "とけい", readings: "ト・ケイ", exampleJp: "新しい時計を買いました。", exampleBn: "নতুন ঘড়ি কিনেছি।", type: "compound" },
+            { kanji: "電車", meaning: "ট্রেন", hiragana: "でんしゃ", readings: "デン・シャ", exampleJp: "電車は速いです。", exampleBn: "ট্রেন দ্রুত চলে।", type: "compound" },
+            { kanji: "電話", meaning: "টেলিফোন", hiragana: "でんわ", readings: "デン・ワ", exampleJp: "あとで電話します。", exampleBn: "পরে ফোন করব।", type: "compound" },
+            { kanji: "電気", meaning: "বিদ্যুৎ / বাতি", hiragana: "でんき", readings: "デン・キ", exampleJp: "電気をつけてください。", exampleBn: "দয়া করে বাতি জ্বালান।", type: "compound" },
+            { kanji: "天気", meaning: "আবহাওয়া", hiragana: "てんき", readings: "テン・キ", exampleJp: "いい天気ですね。", exampleBn: "আবহাওয়াটা খুব সুন্দর!", type: "compound" },
             { kanji: "元気", meaning: "সুস্থ / ভালো", hiragana: "げんき", readings: "ゲン・キ", exampleJp: "お元気ですか。", exampleBn: "আপনি কেমন আছেন?", type: "compound" },
-            { kanji: "音", meaning: "শব্দ / আওয়াজ", hiragana: "おと", readings: "オン・おと", exampleJp: "車の音が聞こえます。", exampleBn: "গাড়ির শব্দ শোনা যাচ্ছে।" },
-            { kanji: "楽しい", meaning: "আনন্দদায়ক", hiragana: "たのしい", readings: "ガク・ラク・たの(しい)", exampleJp: "パーティーはとても楽しかったです。", exampleBn: "পার্টিটি খুব আনন্দদায়ক ছিল।" },
-            { kanji: "持ちます", meaning: "ধরা / থাকা", hiragana: "もちます", readings: "も(ちます)", exampleJp: "車を持っていますか。", exampleBn: "আপনার কি গাড়ি আছে?" },
-            { kanji: "映画", meaning: "সিনেমা / চলচ্চিত্র", hiragana: "えいが", readings: "エイ・ガ", exampleJp: "日曜日、映画を見に行きませんか。", exampleBn: "রবিবার সিনেমা দেখতে যাবেন?", type: "compound" },
-            { kanji: "計画", meaning: "পরিকল্পনা", hiragana: "けいかく", readings: "ケイ・カク", exampleJp: "社長はその計画を知っていますか。", exampleBn: "প্রেসিডেন্ট কি সেই পরিকল্পনা জানেন?", type: "compound" },
-            { kanji: "料理", meaning: "রান্না / খাবার", hiragana: "りょうり", readings: "リョウ・リ", exampleJp: "母は料理が上手です。", exampleBn: "মা রান্নায় দক্ষ।", type: "compound" },
-            { kanji: "理由", meaning: "কারণ", hiragana: "りゆう", readings: "リ・ユウ", exampleJp: "理由を話してください。", exampleBn: "কারণটি বলুন।", type: "compound" },
-            { kanji: "方", meaning: "ব্যক্তি (সম্মানার্থে) / দিক", hiragana: "かた / ほう", readings: "ホウ・かた", exampleJp: "この方を知っていますか。", exampleBn: "এই ব্যক্তিকে চেনেন?" },
-            { kanji: "台所", meaning: "রান্নাঘর", hiragana: "だいどころ", readings: "ダイ・タイ", exampleJp: "母は今、台所で料理をしています。", exampleBn: "মা এখন রান্নাঘরে রান্না করছেন।", type: "compound" },
-            { kanji: "字", meaning: "অক্ষর / বর্ণ", hiragana: "じ", readings: "ジ", exampleJp: "この字の読み方を知っていますか。", exampleBn: "এই অক্ষরটির পড়া জানেন?" },
-            { kanji: "主人", meaning: "স্বামী", hiragana: "しゅじん", readings: "シュ・ジン", exampleJp: "主人はアメリカにいます。", exampleBn: "আমার স্বামী আমেরিকায় আছেন।", type: "compound" },
-            { kanji: "以外", meaning: "ব্যতীত / ছাড়া", hiragana: "いがい", readings: "イ・ガイ", exampleJp: "金曜以外は時間があります。", exampleBn: "শুক্রবার ছাড়া সময় আছে।", type: "compound" },
-            { kanji: "去年", meaning: "গত বছর", hiragana: "きょねん", readings: "キョ・ネン", exampleJp: "去年の夏に日本に来ました。", exampleBn: "গত বছরের গ্রীষ্মে জাপানে এসেছি।", type: "compound" },
-            { kanji: "正しい", meaning: "সঠিক", hiragana: "ただしい", readings: "ショウ・ただ(しい)", exampleJp: "この漢字は正しいですか。", exampleBn: "এই কাঞ্জিটি কি সঠিক?" },
-            { kanji: "田", meaning: "ধানক্ষেত", hiragana: "た", readings: "た", exampleJp: "こちらは山田さんです。", exampleBn: "ইনি ইয়ামাদা সান।" },
-            { kanji: "同じ", meaning: "একই", hiragana: "おなじ", readings: "おな(じ)", exampleJp: "私の車は田中さんのと同じです。", exampleBn: "আমার গাড়িটি তানাকা সানের মতো একই।" },
-            { kanji: "早い", meaning: "আগেভাগে / সকাল সকাল", hiragana: "はやい", readings: "はや(い)", exampleJp: "私は毎朝早く起きます。", exampleBn: "আমি প্রতিদিন সকালে তাড়াতাড়ি উঠি।" },
-            { kanji: "明るい", meaning: "উজ্জ্বল / আলোকিত", hiragana: "あかるい", readings: "メイ・あか(るい)", exampleJp: "この店は明るいですね。", exampleBn: "এই দোকানটি উজ্জ্বল তো!" },
-            { kanji: "牛", meaning: "গরু", hiragana: "うし", readings: "ギュウ・うし", exampleJp: "あそこに牛がたくさんいます。", exampleBn: "ওখানে অনেক গরু আছে।" },
-            { kanji: "肉", meaning: "মাংস", hiragana: "にく", readings: "ニク", exampleJp: "肉より魚の方が好きです。", exampleBn: "মাংসের চেয়ে মাছ বেশি পছন্দ করি।" },
-            { kanji: "世界", meaning: "বিশ্ব / পৃথিবী", hiragana: "せかい", readings: "セ・カイ", exampleJp: "あれは世界一高いビルです。", exampleBn: "ওটি বিশ্বের সবচেয়ে উঁচু বিল্ডিং।", type: "compound" },
-            { kanji: "仕事", meaning: "কাজ / চাকরি", hiragana: "しごと", readings: "シ・ジ", exampleJp: "今日は仕事がたくさんあります。", exampleBn: "আজ অনেক কাজ আছে।", type: "compound" },
-            { kanji: "工事", meaning: "নির্মাণকাজ", hiragana: "こうじ", readings: "コウ・ジ", exampleJp: "ガスの工事はいつからですか。", exampleBn: "গ্যাসের কাজ কবে থেকে?", type: "compound" },
-            { kanji: "場所", meaning: "জায়গা / স্থান", hiragana: "ばしょ", readings: "ジョウ・ば", exampleJp: "場所と時間は後でメールします。", exampleBn: "জায়গা ও সময় পরে ইমেইল করব।", type: "compound" },
-            { kanji: "工場", meaning: "কারখানা", hiragana: "こうじょう", readings: "コウ・ジョウ", exampleJp: "あれはビール工場です。", exampleBn: "ওটি বিয়ারের কারখানা।", type: "compound" },
-            { kanji: "屋上", meaning: "ছাদ", hiragana: "おくじょう", readings: "オク・や", exampleJp: "屋上でバーベキューをしましょう。", exampleBn: "ছাদে বারবিকিউ করি।", type: "compound" },
-            { kanji: "旅行", meaning: "ভ্রমণ", hiragana: "りょこう", readings: "リョ・コウ", exampleJp: "ヨーロッパを旅行したいです。", exampleBn: "ইউরোপ ভ্রমণ করতে চাই।", type: "compound" },
-            { kanji: "動きます", meaning: "নড়াচড়া করা / চলা", hiragana: "うごきます", readings: "ドウ・うご(きます)", exampleJp: "動かないでください。", exampleBn: "নড়বেন না।" },
-            { kanji: "勉強します", meaning: "পড়াশোনা করা", hiragana: "べんきょうします", readings: "ベン・キョウ", exampleJp: "毎日一時間以上勉強します。", exampleBn: "প্রতিদিন এক ঘণ্টার বেশি পড়াশোনা করি।", type: "compound" },
-            { kanji: "強い", meaning: "শক্তিশালী", hiragana: "つよい", readings: "キョウ・つよ(い)", exampleJp: "あの人は力が強いです。", exampleBn: "ওই লোকটির গায়ে খুব শক্তি।" },
-            { kanji: "考えます", meaning: "চিন্তা করা / ভাবা", hiragana: "かんがえます", readings: "かんが(えます)", exampleJp: "よく考えてから電話します。", exampleBn: "ভালোভাবে চিন্তা করে ফোন করব।" },
-            { kanji: "送ります", meaning: "পাঠানো", hiragana: "おくります", readings: "おく(ります)", exampleJp: "今朝、会社にFAXを送りました。", exampleBn: "আজ সকালে অফিসে ফ্যাক্স পাঠিয়েছি।" },
-            { kanji: "売ります", meaning: "বিক্রি করা", hiragana: "うります", readings: "う(ります)", exampleJp: "どこで新聞を売っていますか。", exampleBn: "কোথায় পত্রিকা বিক্রি হচ্ছে?" },
-            { kanji: "始めます", meaning: "শুরু করা", hiragana: "はじめます", readings: "はじ(めます)", exampleJp: "九時に仕事を始めます。", exampleBn: "৯টায় কাজ শুরু করি।" },
-            { kanji: "終わります", meaning: "শেষ হওয়া", hiragana: "おわります", readings: "お(わります)", exampleJp: "今、レッスンが終わりました。", exampleBn: "এইমাত্র ক্লাস শেষ হলো।" },
-            { kanji: "時計", meaning: "ঘড়ি", hiragana: "とけい", readings: "ケイ", exampleJp: "ハワイに行った時、この時計を買いました。", exampleBn: "হাওয়াই যাওয়ার সময় এই ঘড়িটি কিনেছিলাম।", type: "compound" },
-            { kanji: "兄", meaning: "বড় ভাই", hiragana: "あに", readings: "キョウ・あに", exampleJp: "兄は中学校の先生です。", exampleBn: "আমার বড় ভাই জুনিয়র হাই স্কুলের শিক্ষক।" },
-            { kanji: "弟", meaning: "ছোট ভাই", hiragana: "おとうと", readings: "ダイ・おとうと", exampleJp: "弟が二人います。", exampleBn: "আমার দুইজন ছোট ভাই আছে।" },
-            { kanji: "兄弟", meaning: "ভাই-বোন", hiragana: "きょうだい", readings: "キョウ・ダイ", exampleJp: "兄弟は何人いますか。", exampleBn: "ভাই-বোন কতজন?", type: "compound" },
-            { kanji: "姉", meaning: "বড় বোন", hiragana: "あね", readings: "あね", exampleJp: "日曜日、姉と映画を見に行きました。", exampleBn: "রবিবার বড় বোনের সাথে সিনেমা দেখতে গিয়েছিলাম।" },
-            { kanji: "妹", meaning: "ছোট বোন", hiragana: "いもうと", readings: "いもうと", exampleJp: "妹は料理が上手です。", exampleBn: "ছোট বোন রান্নায় দক্ষ।" },
-            { kanji: "代わりに", meaning: "পরিবর্তে / পক্ষে", hiragana: "かわりに", readings: "ダイ・か(わります)", exampleJp: "私の代わりに中山さんが行きます。", exampleBn: "আমার পরিবর্তে নাকায়ামা সান যাবেন।" },
-            { kanji: "用事", meaning: "কাজ / প্রয়োজন", hiragana: "ようじ", readings: "ヨウ・ジ", exampleJp: "明日は、用事があります。", exampleBn: "আগামীকাল কাজ আছে।", type: "compound" },
-            { kanji: "自分", meaning: "নিজে", hiragana: "じぶん", readings: "ジ・ブン", exampleJp: "この時計は自分で買いました。", exampleBn: "এই ঘড়িটি আমি নিজে কিনেছি।", type: "compound" },
-            { kanji: "地下", meaning: "মাটির নিচে / বেসমেন্ট", hiragana: "ちか", readings: "チ・ジ", exampleJp: "肉売り場は地下です。", exampleBn: "মাংসের দোকানটি বেসমেন্টে।", type: "compound" },
-            { kanji: "地図", meaning: "মানচিত্র", hiragana: "ちず", readings: "チ・ズ", exampleJp: "地図を見て友だちの家に行きました。", exampleBn: "মানচিত্র দেখে বন্ধুর বাড়িতে গিয়েছিলাম।", type: "compound" },
-            { kanji: "旅館", meaning: "জাপানি ইন / হোটেল", hiragana: "りょかん", readings: "リョ・カン", exampleJp: "旅館までの地図をFAXしてください。", exampleBn: "রিয়োকান পর্যন্ত মানচিত্র ফ্যাক্স করুন।", type: "compound" },
-            { kanji: "英語", meaning: "ইংরেজি ভাষা", hiragana: "えいご", readings: "エイ・ゴ", exampleJp: "英語が話せますか。", exampleBn: "ইংরেজি বলতে পারেন?", type: "compound" },
-            { kanji: "鉄", meaning: "লোহা", hiragana: "てつ", readings: "テツ", exampleJp: "これは鉄ですか。", exampleBn: "এটি কি লোহা?" },
-            { kanji: "町", meaning: "শহর", hiragana: "まち", readings: "まち", exampleJp: "小さい町で生まれました。", exampleBn: "ছোট শহরে জন্মেছিলাম।" },
-            { kanji: "東京", meaning: "টোকিও", hiragana: "とうきょう", readings: "トウ・キョウ", exampleJp: "東京は人も車も多いです。", exampleBn: "টোকিওতে মানুষ ও গাড়ি দুটোই বেশি।", type: "compound" },
-            { kanji: "味", meaning: "স্বাদ", hiragana: "あじ", readings: "ミ・あじ", exampleJp: "どんな味がしますか。", exampleBn: "কেমন স্বাদ?" },
-            { kanji: "意味", meaning: "অর্থ", hiragana: "いみ", readings: "イ・ミ", exampleJp: "「工事中」ってどういう意味ですか。", exampleBn: "কৌজিচু-এর অর্থ কী?", type: "compound" },
-            { kanji: "一度", meaning: "একবার", hiragana: "いちど", readings: "ド", exampleJp: "もう一度言ってください。", exampleBn: "আরেকবার বলুন।", type: "compound" },
-            { kanji: "風", meaning: "বাতাস", hiragana: "かぜ", readings: "フウ・かぜ", exampleJp: "今日は風が強いですね。", exampleBn: "আজ বাতাস খুব প্রবল!" },
-            { kanji: "洋服", meaning: "পোশাক (ওয়েস্টার্ন)", hiragana: "ようふく", readings: "ヨウ・フク", exampleJp: "姉は洋服をたくさん持っています。", exampleBn: "বড় বোনের অনেক পোশাক আছে।", type: "compound" },
-            { kanji: "お茶", meaning: "চা", hiragana: "おちゃ", readings: "チャ", exampleJp: "お茶を飲みませんか。", exampleBn: "চা খাবেন?" },
-            { kanji: "鳥", meaning: "পাখি", hiragana: "とり", readings: "とり", exampleJp: "木の上に鳥がたくさんいます。", exampleBn: "গাছের ওপর অনেক পাখি আছে।" },
-            { kanji: "食堂", meaning: "ক্যান্টিন / ডাইনিং হল", hiragana: "しょくどう", readings: "ショク・ドウ", exampleJp: "会社の食堂で昼ごはんを食べます。", exampleBn: "অফিসের ক্যান্টিনে দুপুরের খাবার খাই।", type: "compound" },
-            { kanji: "教室", meaning: "শ্রেণিকক্ষ", hiragana: "きょうしつ", readings: "キョウ・シツ", exampleJp: "この学校の教室は広くてきれいです。", exampleBn: "এই স্কুলের ক্লাসরুম বড় ও সুন্দর।", type: "compound" },
-            { kanji: "色", meaning: "রং", hiragana: "いろ", readings: "いろ", exampleJp: "明るい色のカーテンがほしいです。", exampleBn: "উজ্জ্বল রঙের পর্দা চাই।" },
-            { kanji: "青い", meaning: "নীল", hiragana: "あおい", readings: "あお(い)", exampleJp: "目が青いねこを見ました。", exampleBn: "নীল চোখের বিড়াল দেখেছি।" },
-            { kanji: "黒い", meaning: "কালো", hiragana: "くろい", readings: "くろ(い)", exampleJp: "黒いペンで書いてください。", exampleBn: "কালো কলম দিয়ে লিখুন।" },
-            { kanji: "品物", meaning: "পণ্যসামগ্রী", hiragana: "しなもの", readings: "ヒン・しな", exampleJp: "この店は品物が多いです。", exampleBn: "এই দোকানে অনেক জিনিসপত্র আছে।", type: "compound" },
-            { kanji: "食べ物", meaning: "খাবার", hiragana: "たべもの", readings: "ブツ・もの", exampleJp: "何か食べ物を買って来てください。", exampleBn: "কোনো খাবার কিনে আনুন।", type: "compound" },
-            { kanji: "注射", meaning: "ইনজেকশন", hiragana: "ちゅうしゃ", readings: "チュウ", exampleJp: "明日、注射をしなければなりません。", exampleBn: "আগামীকাল ইনজেকশন নিতে হবে।", type: "compound" },
-            { kanji: "注意します", meaning: "সতর্ক থাকা / মনোযোগ দেওয়া", hiragana: "ちゅういします", readings: "チュウ・イ", exampleJp: "車に注意してください。", exampleBn: "গাড়ি থেকে সাবধান থাকুন।", type: "compound" },
-            { kanji: "医学", meaning: "চিকিৎসাবিজ্ঞান", hiragana: "いがく", readings: "イ・ガク", exampleJp: "大学で西洋医学を勉強しました。", exampleBn: "বিশ্ববিদ্যালয়ে পাশ্চাত্য চিকিৎসাবিজ্ঞান পড়েছি।", type: "compound" },
-            { kanji: "医者", meaning: "ডাক্তার", hiragana: "いしゃ", readings: "イ・シャ", exampleJp: "子どもの時、医者になりたかったです。", exampleBn: "ছোটবেলায় ডাক্তার হতে চেয়েছিলাম।", type: "compound" },
-            { kanji: "病気", meaning: "অসুখ / রোগ", hiragana: "びょうき", readings: "ビョウ・キ", exampleJp: "先週、病気で会社を休みました。", exampleBn: "গত সপ্তাহে অসুস্থতার জন্য ছুটি নিয়েছিলাম।", type: "compound" },
-            { kanji: "病院", meaning: "হাসপাতাল", hiragana: "びょういん", readings: "ビョウ・イン", exampleJp: "病院に行くので、早く帰ります。", exampleBn: "হাসপাতালে যাব, তাই তাড়াতাড়ি ফিরছি।", type: "compound" },
-            { kanji: "急ぎます", meaning: "তাড়াহুড়ো করা", hiragana: "いそぎます", readings: "キュウ・いそ(ぎます)", exampleJp: "時間がないので急いでください。", exampleBn: "সময় নেই, তাই তাড়াতাড়ি করুন।" },
-            { kanji: "春", meaning: "বসন্তকাল", hiragana: "はる", readings: "はる", exampleJp: "毎年、春に花見をします。", exampleBn: "প্রতি বছর বসন্তে ফুল দেখি।" },
-            { kanji: "夏", meaning: "গ্রীষ্মকাল", hiragana: "なつ", readings: "なつ", exampleJp: "今年の夏に会社でハワイに行きます。", exampleBn: "এ বছরের গ্রীষ্মে অফিস থেকে হাওয়াই যাব।" },
-            { kanji: "秋", meaning: "শরৎকাল", hiragana: "あき", readings: "あき", exampleJp: "去年の秋に友だちとキャンプをしました。", exampleBn: "গত শরতে বন্ধুদের সাথে ক্যাম্প করেছি।" },
-            { kanji: "冬", meaning: "শীতকাল", hiragana: "ふゆ", readings: "ふゆ", exampleJp: "毎年、冬にカナダにスキーに行きます。", exampleBn: "প্রতি শীতে কানাডায় স্কি করতে যাই।" },
-            { kanji: "親", meaning: "মা-বাবা / অভিভাবক", hiragana: "おや", readings: "シン・おや", exampleJp: "私の親は医者です。", exampleBn: "আমার মা-বাবা ডাক্তার।" },
-            { kanji: "切手", meaning: "ডাকটিকিট", hiragana: "きって", readings: "セツ・き(ります)", exampleJp: "切手を買って来てください。", exampleBn: "ডাকটিকিট কিনে আনুন।", type: "compound" },
-            { kanji: "親切", meaning: "দয়ালু / অমায়িক", hiragana: "しんせつ", readings: "シン・セツ", exampleJp: "その店の人たちはとても親切です。", exampleBn: "ওই দোকানের লোকেরা খুব দয়ালু।", type: "compound" },
-            { kanji: "特急", meaning: "স্পেশাল এক্সপ্রেস", hiragana: "とっきゅう", readings: "トク・キュウ", exampleJp: "急行より特急の方が早いです。", exampleBn: "এক্সপ্রেসের চেয়ে স্পেশাল এক্সপ্রেস দ্রুত।", type: "compound" },
-            { kanji: "特別", meaning: "বিশেষ", hiragana: "とくべつ", readings: "トク・ベツ", exampleJp: "今日は特別な日です。", exampleBn: "আজ বিশেষ দিন।", type: "compound" },
-            { kanji: "写真", meaning: "ছবি / ফটো", hiragana: "しゃしん", readings: "シャ・シン", exampleJp: "今度、兄弟の写真を見せてください。", exampleBn: "পরের বার ভাই-বোনদের ছবি দেখাবেন।", type: "compound" },
-            { kanji: "運びます", meaning: "বহন করা", hiragana: "はこびます", readings: "はこ(びます)", exampleJp: "買った物を車まで運んでください。", exampleBn: "কেনা জিনিসগুলো গাড়ি পর্যন্ত নিয়ে যান।" },
-            { kanji: "運転します", meaning: "গাড়ি চালানো", hiragana: "うんてんします", readings: "ウン・テン", exampleJp: "父も母も車を運転します。", exampleBn: "বাবা ও মা দুজনেই গাড়ি চালান।", type: "compound" },
-            { kanji: "質問", meaning: "প্রশ্ন", hiragana: "しつもん", readings: "シツ・モン", exampleJp: "何か質問がありますか。", exampleBn: "কোনো প্রশ্ন আছে?", type: "compound" },
-            { kanji: "問題", meaning: "সমস্যা / প্রশ্ন", hiragana: "もんだい", readings: "モン・ダイ", exampleJp: "テストの問題は三つあります。", exampleBn: "পরীক্ষার প্রশ্ন তিনটি।", type: "compound" },
-            { kanji: "答えます", meaning: "উত্তর দেওয়া", hiragana: "こたえます", readings: "こた(えます)", exampleJp: "私の質問に答えてください。", exampleBn: "আমার প্রশ্নের উত্তর দিন।" },
-            { kanji: "教えます", meaning: "শেখানো / বলা", hiragana: "おしえます", readings: "おし(えます)", exampleJp: "姉は高校で英語を教えています。", exampleBn: "বড় বোন হাই স্কুলে ইংরেজি শেখান।" },
-            { kanji: "習います", meaning: "শেখা", hiragana: "ならいます", readings: "シュウ・なら(います)", exampleJp: "週に一回、料理を習っています。", exampleBn: "সপ্তাহে একবার রান্না শিখছি।" },
-            { kanji: "起きます", meaning: "ঘুম থেকে ওঠা", hiragana: "おきます", readings: "お(きます)", exampleJp: "今朝、何時に起きましたか。", exampleBn: "আজ সকালে কয়টায় উঠেছেন?" },
-            { kanji: "死にます", meaning: "মারা যাওয়া", hiragana: "しにます", readings: "し(にます)", exampleJp: "去年、ペットの鳥が死んでしまいました。", exampleBn: "গত বছর পোষা পাখিটি মারা গেছে।" },
-            { kanji: "悪い", meaning: "খারাপ", hiragana: "わるい", readings: "わる(い)", exampleJp: "私は目が悪いです。", exampleBn: "আমার চোখ খারাপ।" },
-            { kanji: "重い", meaning: "ভারী", hiragana: "おもい", readings: "おも(い)", exampleJp: "これは重くて一人で運べません。", exampleBn: "এটি ভারী, একা বহন করতে পারি না।" },
-            { kanji: "出発します", meaning: "রওনা দেওয়া", hiragana: "しゅっぱつします", readings: "シュツ・ハツ", exampleJp: "明日、何時に出発しますか。", exampleBn: "আগামীকাল কয়টায় রওনা দেবেন?", type: "compound" },
-            { kanji: "帰ります", meaning: "ফিরে যাওয়া / আসা", hiragana: "かえります", readings: "かえ(ります)", exampleJp: "ご主人が帰ったら電話をください。", exampleBn: "স্বামী ফিরলে ফোন করবেন।" },
-            { kanji: "通います", meaning: "যাতায়াত করা", hiragana: "かよいます", readings: "とお(ります)・かよ(います)", exampleJp: "車で会社に通っています。", exampleBn: "গাড়িতে অফিসে যাতায়াত করি।" },
-            { kanji: "開けます", meaning: "খোলা", hiragana: "あけます", readings: "あ(けます)", exampleJp: "ドアを開けないでください。", exampleBn: "দরজা খুলবেন না।" },
-            { kanji: "集めます", meaning: "সংগ্রহ করা / জড়ো করা", hiragana: "あつめます", readings: "あつ(めます)", exampleJp: "外国の切手を集めています。", exampleBn: "বিদেশী ডাকটিকিট সংগ্রহ করছি।" },
-            { kanji: "歌います", meaning: "গান গাওয়া", hiragana: "うたいます", readings: "うた(います)", exampleJp: "カラオケで日本語の歌を歌いました。", exampleBn: "কারাওকেতে জাপানি গান গেয়েছি।" },
-            { kanji: "着ます", meaning: "পরা (পোশাক)", hiragana: "きます", readings: "き(ます)・つ(きます)", exampleJp: "このスーツを着てみてもいいですか。", exampleBn: "এই স্যুটটি পরে দেখতে পারি?" },
-            { kanji: "貸します", meaning: "ধার দেওয়া", hiragana: "かします", readings: "か(します)", exampleJp: "お金が足りないので、少し貸してください。", exampleBn: "টাকা কম পড়েছে, একটু ধার দিন।" },
-            { kanji: "借ります", meaning: "ধার নেওয়া", hiragana: "かります", readings: "か(ります)", exampleJp: "銀行で五百万円借りました。", exampleBn: "ব্যাংক থেকে ৫০ লক্ষ ইয়েন ধার নিয়েছি।" },
-            { kanji: "犬", meaning: "কুকুর", hiragana: "いぬ", readings: "いぬ", exampleJp: "子どもの時、家に大きい犬がいました。", exampleBn: "ছোটবেলায় বাসায় বড় কুকুর ছিল।" },
-            { kanji: "服", meaning: "পোশাক", hiragana: "ふく", readings: "フク", exampleJp: "その服、どこで買ったんですか。", exampleBn: "ওই পোশাকটি কোথা থেকে কিনেছেন?" },
-            { kanji: "建てます", meaning: "নির্মাণ করা", hiragana: "たてます", readings: "た(てます)", exampleJp: "五年後に東京に家を建てたいです。", exampleBn: "পাঁচ বছর পর টোকিওতে বাড়ি বানাতে চাই।" },
-            { kanji: "海", meaning: "সমুদ্র / সাগর", hiragana: "うみ", readings: "カイ・うみ", exampleJp: "夏休みに海に行くつもりです。", exampleBn: "গ্রীষ্মের ছুটিতে সাগরে যাওয়ার ইচ্ছা আছে।" },
-            { kanji: "会社員", meaning: "কোম্পানি চাকরিজীবী", hiragana: "かいしゃいん", readings: "イン", exampleJp: "父は会社員です。", exampleBn: "বাবা চাকরিজীবী।", type: "compound" },
-            { kanji: "家族", meaning: "পরিবার", hiragana: "かぞく", readings: "カ・ゾク", exampleJp: "いつも家族の写真を持っています。", exampleBn: "সবসময় পরিবারের ছবি সাথে রাখি।", type: "compound" },
-            { kanji: "ご飯", meaning: "ভাত / খাবার", hiragana: "ごはん", readings: "ハン", exampleJp: "パンとご飯とどちらをよく食べますか。", exampleBn: "রুটি ও ভাতের মধ্যে কোনটি বেশি খান?" },
-            { kanji: "野菜", meaning: "শাকসবজি", hiragana: "やさい", readings: "ヤ・サイ", exampleJp: "あの八百屋は野菜が安いです。", exampleBn: "ওই সবজির দোকানে সবজি সস্তা।", type: "compound" },
-            { kanji: "止めます", meaning: "থামানো", hiragana: "とめます", readings: "シ・と(めます)", exampleJp: "駅の前で止めてください。", exampleBn: "স্টেশনের সামনে থামান।" },
-            { kanji: "漢字", meaning: "কাঞ্জি", hiragana: "かんじ", readings: "カン・ジ", exampleJp: "この漢字はどう読みますか。", exampleBn: "এই কাঞ্জিটি কীভাবে পড়ে?", type: "compound" },
-            { kanji: "研究します", meaning: "গবেষণা করা", hiragana: "けんきゅうします", readings: "ケン・キュウ", exampleJp: "兄は大学で動物の研究をしています。", exampleBn: "বড় ভাই বিশ্ববিদ্যালয়ে প্রাণীর ওপর গবেষণা করছেন।", type: "compound" },
-            { kanji: "試験", meaning: "পরীক্ষা", hiragana: "しけん", readings: "シ・ケン", exampleJp: "日本語能力試験は十二月です。", exampleBn: "জাপানি ভাষা দক্ষতা পরীক্ষা ডিসেম্বরে।", type: "compound" },
-            { kanji: "以内", meaning: "ভিতরে / মধ্যে", hiragana: "いない", readings: "イ・ナイ", exampleJp: "田中さんは五分以内に来ると思います。", exampleBn: "তানাকা সান ৫ মিনিটের মধ্যে আসবেন।", type: "compound" },
-            { kanji: "体", meaning: "শরীর / দেহ", hiragana: "からだ", readings: "からだ", exampleJp: "スポーツは体にいいです。", exampleBn: "খেলাধুলা শরীরের জন্য ভালো।" },
-            { kanji: "全部", meaning: "সব / সম্পূর্ণ", hiragana: "ぜんぶ", readings: "ゼン・ブ", exampleJp: "この本は全部読みました。", exampleBn: "এই বইটি পুরোটা পড়েছি।", type: "compound" },
-            { kanji: "回ります", meaning: "ঘোরা", hiragana: "まわります", readings: "カイ・まわ(ります)", exampleJp: "レバーを上げると、モーターが回ります。", exampleBn: "লিভার তুললে মোটর ঘোরে।" },
-            { kanji: "所", meaning: "স্থান / জায়গা", hiragana: "ところ", readings: "ショ・ところ", exampleJp: "山田さんの生まれた町はどんな所ですか。", exampleBn: "ইয়ামাদা সানের জন্মস্থান কেমন?" },
-            { kanji: "公園", meaning: "পার্ক", hiragana: "こうえん", readings: "コウ・エン", exampleJp: "公園を通って家に帰ります。", exampleBn: "পার্কের ভেতর দিয়ে বাসায় ফিরি।", type: "compound" },
-            { kanji: "利用します", meaning: "ব্যবহার করা", hiragana: "りようします", readings: "リ・ヨウ", exampleJp: "この公園は夕方五時まで利用できます。", exampleBn: "এই পার্কটি বিকাল ৫টা পর্যন্ত ব্যবহার করা যাবে।", type: "compound" },
-            { kanji: "便利", meaning: "সুবিধাজনক", hiragana: "べんり", readings: "ベン・リ", exampleJp: "ここは駅から近くて便利ですね。", exampleBn: "এটি স্টেশনের কাছে হওয়ায় সুবিধাজনক।", type: "compound" },
-            { kanji: "頭", meaning: "মাথা", hiragana: "あたま", readings: "あたま", exampleJp: "頭が痛かったので、会社を休みました。", exampleBn: "মাথা ব্যথা থাকায় অফিসে যাইনি।" },
-            { kanji: "祖父", meaning: "দাদা / নানা", hiragana: "そふ", readings: "ソ・フ", exampleJp: "祖父に旅行の写真を送りました。", exampleBn: "দাদাকে ভ্রমণের ছবি পাঠিয়েছি।", type: "compound" },
-            { kanji: "工業", meaning: "শিল্পকারখানা", hiragana: "こうぎょう", readings: "コウ・ギョウ", exampleJp: "妹はイギリスの工業について勉強しています。", exampleBn: "ছোট বোন ইংল্যান্ডের শিল্প নিয়ে পড়ছে।", type: "compound" },
-            { kanji: "太い", meaning: "মোটা", hiragana: "ふとい", readings: "ふと(い)", exampleJp: "ぞうの足は太いです。", exampleBn: "হাতির পা মোটা।" },
-            { kanji: "低い", meaning: "নিচু / কম", hiragana: "ひくい", readings: "ひく(い)", exampleJp: "このテーブルは低いです。", exampleBn: "এই টেবিলটি নিচু।" },
-            { kanji: "短い", meaning: "ছোট / খাটো", hiragana: "みじかい", readings: "みじか(い)", exampleJp: "一時間のレッスンは短いです。", exampleBn: "এক ঘণ্টার ক্লাস ছোট।" },
-            { kanji: "好き", meaning: "পছন্দ", hiragana: "すき", readings: "す(き)", exampleJp: "どんな歌が好きですか。", exampleBn: "কেমন গান পছন্দ করেন?" },
-            { kanji: "若い", meaning: "তরুণ / যুবক", hiragana: "わかい", readings: "わか(い)", exampleJp: "若い時、よく映画を見ました。", exampleBn: "যুবক বয়সে অনেক সিনেমা দেখতাম।" },
-            { kanji: "弱い", meaning: "দুর্বল", hiragana: "よわい", readings: "よわ(い)", exampleJp: "女性は男性より力が弱いです。", exampleBn: "নারীরা পুরুষের চেয়ে শারীরিকভাবে দুর্বল।" },
-            { kanji: "軽い", meaning: "হালকা", hiragana: "かるい", readings: "かる(い)", exampleJp: "これは軽いので、一人で持てます。", exampleBn: "এটি হালকা, একা ধরতে পারি।" },
-            { kanji: "遠い", meaning: "দূরে", hiragana: "とおい", readings: "とお(い)", exampleJp: "私の家は、駅から遠いので不便です。", exampleBn: "আমার বাসা স্টেশন থেকে দূরে।" },
-            { kanji: "暑い", meaning: "গরম (আবহাওয়া)", hiragana: "あつい", readings: "あつ(い)", exampleJp: "今日は暑いですね。", exampleBn: "আজ খুব গরম!" },
-            { kanji: "寒い", meaning: "ঠান্ডা (আবহাওয়া)", hiragana: "さむい", readings: "さむ(い)", exampleJp: "今日、外は寒いですか。", exampleBn: "আজ বাইরে কি ঠান্ডা?" },
-            { kanji: "合います", meaning: "মানানো / মিলে যাওয়া", hiragana: "あいます", readings: "あ(います)", exampleJp: "この服とこのくつは、よく合います。", exampleBn: "এই পোশাক ও জুতা ভালো মানিয়েছে।" },
-            { kanji: "伝えます", meaning: "জানানো / পৌঁছে দেওয়া", hiragana: "つたえます", readings: "デン・つた(えます)", exampleJp: "部長に明日の会議の時間を伝えてください。", exampleBn: "ম্যানেজারকে কালকের মিটিংয়ের সময় জানান।" },
-            { kanji: "決めます", meaning: "সিদ্ধান্ত নেওয়া", hiragana: "きめます", readings: "き(めます)", exampleJp: "いつ国に帰るか、まだ決めていません。", exampleBn: "কবে দেশে ফিরব এখনো ঠিক করিনি।" },
-            { kanji: "困ります", meaning: "সমস্যায় পড়া", hiragana: "こまります", readings: "こま(ります)", exampleJp: "お金がなくて困っています。", exampleBn: "টাকা না থাকায় সমস্যায় আছি।" },
-            { kanji: "返します", meaning: "ফেরত দেওয়া", hiragana: "かえします", readings: "ヘン・かえ(します)", exampleJp: "図書館に本を返しましたか。", exampleBn: "লাইব্রেরিতে বই ফেরত দিয়েছেন?" },
-            { kanji: "泳ぎます", meaning: "সাঁতার কাটা", hiragana: "およぎます", readings: "エイ・およ(ぎます)", exampleJp: "週に一回スポーツクラブで泳いでいます。", exampleBn: "সপ্তাহে একবার সাঁতার কাটি।" },
-            { kanji: "消します", meaning: "নেভানো / মুছে ফেলা", hiragana: "けします", readings: "け(します)", exampleJp: "火を消してください。", exampleBn: "আগুন নিভিয়ে দিন।" },
-            { kanji: "忘れます", meaning: "ভুলে যাওয়া", hiragana: "わすれます", readings: "わす(れます)", exampleJp: "家にかぎを忘れました。", exampleBn: "বাসায় চাবি ভুলে এসেছি।" },
-            { kanji: "呼びます", meaning: "ডাকা / আমন্ত্রণ জানানো", hiragana: "よびます", readings: "よ(びます)", exampleJp: "タクシーを呼んでください。", exampleBn: "ট্যাক্সি ডাকুন।" },
-            { kanji: "閉めます", meaning: "বন্ধ করা", hiragana: "しめます", readings: "し(めます)", exampleJp: "カーテンを閉めてください。", exampleBn: "পর্দা টেনে বন্ধ করুন।" },
-            { kanji: "引きます", meaning: "টানা", hiragana: "ひきます", readings: "ひ(きます)", exampleJp: "レバーを引くと、ドアが開きます。", exampleBn: "লিভার টানলে দরজা খুলবে।" },
-            { kanji: "押します", meaning: "ধাক্কা দেওয়া / চাপা", hiragana: "おします", readings: "お(します)", exampleJp: "このスイッチを押すと電気がつきます。", exampleBn: "এই সুইচ চাপলে বাতি জ্বলবে।" },
-            { kanji: "拾います", meaning: "কুড়িয়ে নেওয়া", hiragana: "ひろいます", readings: "ひろ(います)", exampleJp: "道で一万円拾いました。", exampleBn: "রাস্তায় ১০ হাজার ইয়েন কুড়িয়ে পেয়েছি।" },
-            { kanji: "捨てます", meaning: "ফেলে দেওয়া", hiragana: "すてます", readings: "す(てます)", exampleJp: "ここにごみを捨てないでください。", exampleBn: "এখানে ময়লা ফেলবেন না।" },
-            { kanji: "説明します", meaning: "ব্যাখ্যা করা", hiragana: "せつめいします", readings: "セツ・メイ", exampleJp: "もう一度、説明してください。", exampleBn: "আরেকবার ব্যাখ্যা করুন।", type: "compound" },
-            { kanji: "受けます", meaning: "গ্রহণ করা / পরীক্ষা দেওয়া", hiragana: "うけます", readings: "う(けます)", exampleJp: "日本語能力試験三級を受けます。", exampleBn: "জাপানি ভাষা দক্ষতা পরীক্ষা দেব।" },
-            { kanji: "取ります", meaning: "নেওয়া", hiragana: "とります", readings: "と(ります)", exampleJp: "好きなのを一つ取ってください。", exampleBn: "পছন্দের একটি নিন।" },
-            { kanji: "出席します", meaning: "উপস্থিত থাকা", hiragana: "しゅっせきします", readings: "シュツ・セキ", exampleJp: "今日の会議に出席する人は何人ですか。", exampleBn: "আজকের মিটিংয়ে কতজন উপস্থিত থাকবেন?", type: "compound" },
-            { kanji: "連れて行きます", meaning: "সঙ্গে নিয়ে যাওয়া", hiragana: "つれていきます", readings: "つ(れます)", exampleJp: "友だちを病院に連れて行きました。", exampleBn: "বন্ধুকে হাসপাতালে নিয়ে গিয়েছিলাম।" },
-            { kanji: "座ります", meaning: "বসা", hiragana: "すわります", readings: "すわ(ります)", exampleJp: "このいすは低くて座りにくいです。", exampleBn: "এই চেয়ারটি নিচু, বসতে অসুবিধা হয়।" },
-            { kanji: "変えます", meaning: "পরিবর্তন করা", hiragana: "かえます", readings: "ヘン・か(えます)", exampleJp: "部屋のカーテンの色を変えました。", exampleBn: "ঘরের পর্দার রং পরিবর্তন করেছি।" },
-            { kanji: "乗ります", meaning: "ওঠা / চড়া", hiragana: "のります", readings: "の(ります)", exampleJp: "駅前でタクシーに乗りました。", exampleBn: "স্টেশনের সামনে ট্যাক্সিতে চড়েছি।" },
-            { kanji: "降ります", meaning: "নামা / পড়া (বৃষ্টি)", hiragana: "おります / ふります", readings: "お(ります)・ふ(ります)", exampleJp: "バスを降りてから十分ぐらい歩きます。", exampleBn: "বাস থেকে নেমে ১০ মিনিট হাঁটি।" },
-            { kanji: "働きます", meaning: "কাজ করা", hiragana: "はたらきます", readings: "はたら(きます)", exampleJp: "外国で働きたいです。", exampleBn: "বিদেশে কাজ করতে চাই।" },
-            { kanji: "残ります", meaning: "বাকি থাকা / অবশিষ্ট থাকা", hiragana: "のこります", readings: "ザン・のこ(ります)", exampleJp: "食べ物がたくさん残りました。", exampleBn: "অনেক খাবার বাকি রয়ে গেছে।" },
-            { kanji: "調べます", meaning: "তদন্ত করা / খুঁজে দেখা", hiragana: "しらべます", readings: "しら(べます)", exampleJp: "インターネットで場所を調べてください。", exampleBn: "ইন্টারনেটে জায়গাটি খুঁজে দেখুন।" },
-            { kanji: "続けます", meaning: "চালিয়ে যাওয়া", hiragana: "つづけます", readings: "つづ(けます)", exampleJp: "日本語の勉強を続けたいです。", exampleBn: "জাপানি ভাষা পড়া চালিয়ে যেতে চাই।" },
-            { kanji: "練習します", meaning: "অনুশীলন করা", hiragana: "れんしゅうします", readings: "レン・シュウ", exampleJp: "カジュアルな会話を練習したいです。", exampleBn: "সাধারণ কথোপকথন অনুশীলন করতে চাই।", type: "compound" },
-            { kanji: "落とします", meaning: "ফেলে দেওয়া (অসাবধানতাবশত)", hiragana: "おとします", readings: "お(とします)", exampleJp: "ハンカチを落としましたよ。", exampleBn: "রুমাল ফেলে দিয়েছেন!" },
-            { kanji: "寝ます", meaning: "ঘুমানো", hiragana: "ねます", readings: "ね(ます)", exampleJp: "今日は早く寝ます。", exampleBn: "আজ তাড়াতাড়ি ঘুমাব।" },
-            { kanji: "遅れます", meaning: "দেরি হওয়া", hiragana: "おくれます", readings: "おそ(い)・おく(れます)", exampleJp: "今朝、会社に十分遅れてしまいました。", exampleBn: "আজ সকালে অফিসে ১০ মিনিট দেরি হয়েছে।" },
-            { kanji: "顔", meaning: "মুখমণ্ডল", hiragana: "かお", readings: "かお", exampleJp: "その人の顔を忘れてしまいました。", exampleBn: "ওই ব্যক্তির চেহারা ভুলে গেছি।" },
-            { kanji: "首", meaning: "ঘাড়", hiragana: "くび", readings: "くび", exampleJp: "あの鳥、首が長いですね。", exampleBn: "ওই পাখিটির ঘাড় লম্বা!" },
-            { kanji: "声", meaning: "কণ্ঠস্বর", hiragana: "こえ", readings: "こえ", exampleJp: "もっと大きい声で話してください。", exampleBn: "আরও জোরে কথা বলুন।" },
-            { kanji: "東京都", meaning: "টোকিও মেট্রোপলিটন", hiragana: "とうきょうと", readings: "ト", exampleJp: "東京都のホームページを見ました。", exampleBn: "টোকিও মেট্রোপলিটনের ওয়েবসাইট দেখেছি।", type: "compound" },
-            { kanji: "県", meaning: "প্রদেশ / প্রিফেকচার", hiragana: "けん", readings: "ケン", exampleJp: "山口県では、ふぐが有名です。", exampleBn: "ইয়ামাগুচি প্রদেশে ফুগু মাছ বিখ্যাত।" },
-            { kanji: "区", meaning: "ওয়ার্ড / এলাকা", hiragana: "く", readings: "ク", exampleJp: "私は目黒区に住んでいます。", exampleBn: "আমি মেগুরো ওয়ার্ডে থাকি।" },
-            { kanji: "市", meaning: "শহর / সিটি", hiragana: "し", readings: "シ", exampleJp: "町田市に、大きい図書館があります。", exampleBn: "মাচিদা সিটিতে বড় লাইব্রেরি আছে।" },
-            { kanji: "村", meaning: "গ্রাম", hiragana: "むら", readings: "むら", exampleJp: "ここは村でしたが、去年市に変わりました。", exampleBn: "এটি গ্রাম ছিল, গত বছর শহরে পরিণত হয়েছে।" },
-            { kanji: "市民", meaning: "নাগরিক", hiragana: "しみん", readings: "シ・ミン", exampleJp: "月に一回、市民が集まって会議をします。", exampleBn: "মাসে একবার নাগরিকরা বসে মিটিং করেন।", type: "compound" },
-            { kanji: "生産します", meaning: "উৎপাদন করা", hiragana: "せいさんします", readings: "サン", exampleJp: "一年間に車を一千万台生産しています。", exampleBn: "বছরে ১ কোটি গাড়ি উৎপাদন করে।", type: "compound" },
-            { kanji: "林", meaning: "ছোট বন", hiragana: "はやし", readings: "はやし", exampleJp: "その小学校は、林の中に建っています。", exampleBn: "স্কুলটি ছোট বনের মধ্যে তৈরি।" },
-            { kanji: "森", meaning: "বড় বন / জঙ্গল", hiragana: "もり", readings: "もり", exampleJp: "森の中にある小さなホテルに泊まりました。", exampleBn: "জঙ্গলের ছোট হোটেলে ছিলাম।" },
-            { kanji: "池", meaning: "পুকুর", hiragana: "いけ", readings: "いけ", exampleJp: "公園の池で、子どもとボートに乗りました。", exampleBn: "পার্কের পুকুরে নৌকায় চড়েছি।" },
-            { kanji: "門", meaning: "গেইট", hiragana: "もん", readings: "モン", exampleJp: "門を開けたら、大きな犬がいました。", exampleBn: "গেইট খুলতেই বড় কুকুর দেখলাম।" },
-            { kanji: "薬", meaning: "ওষুধ", hiragana: "くすり", readings: "くすり", exampleJp: "薬を飲んで寝ました。", exampleBn: "ওষুধ খেয়ে ঘুমিয়েছি।" },
-            { kanji: "洗います", meaning: "ধোয়া", hiragana: "あらいます", readings: "セン・あら(います)", exampleJp: "朝起きて、顔を洗います。", exampleBn: "সকালে উঠে মুখ ধুই।" },
-            { kanji: "洗濯します", meaning: "কাপড় ধোয়া", hiragana: "せんたくします", readings: "セン・タク", exampleJp: "一週間に三回ぐらい洗濯します。", exampleBn: "সপ্তাহে প্রায় তিনবার কাপড় ধুই।", type: "compound" },
-            { kanji: "進みます", meaning: "এগিয়ে যাওয়া", hiragana: "すすみます", readings: "すす(みます)", exampleJp: "もう少し前に進んでください。", exampleBn: "আরেকটু সামনে এগিয়ে যান।" },
-            { kanji: "暗い", meaning: "অন্ধকার", hiragana: "くらい", readings: "くら(い)", exampleJp: "空が急に暗くなって、雨が降りそうです。", exampleBn: "আকাশ হঠাৎ অন্ধকার হয়ে গেছে, বৃষ্টি হবে মনে হয়।" },
-            { kanji: "光", meaning: "আলো", hiragana: "ひかり", readings: "ひかり", exampleJp: "月の光が部屋の中に入ってきました。", exampleBn: "চাঁদের আলো ঘরে ঢুকেছে।" },
-            { kanji: "線", meaning: "লাইন / রেখা", hiragana: "せん", readings: "セン", exampleJp: "線の外に出ないでください。", exampleBn: "লাইনের বাইরে যাবেন না।" },
-            { kanji: "山手線", meaning: "ইয়ামানোতে লাইন", hiragana: "やまのてせん", readings: "セン", exampleJp: "山手線に乗って、田町駅で降りてください。", exampleBn: "ইয়ামানোতে লাইনে চড়ে তামাচি স্টেশনে নামুন।", type: "compound" }
+            { kanji: "外国", meaning: "বিদেশ", hiragana: "がいこく", readings: "ガイ・コク", exampleJp: "外国へ旅行します。", exampleBn: "বিদেশে ভ্রমণ করব।", type: "compound" },
+            { kanji: "外国人", meaning: "বিদেশী নাগরিক", hiragana: "がいこくじん", readings: "ガイ・コク・ジン", exampleJp: "外国人の友達がいます。", exampleBn: "আমার বিদেশী বন্ধু আছে।", type: "compound" },
+            { kanji: "中国", meaning: "চীন", hiragana: "ちゅうごく", readings: "チュウ・ゴク", exampleJp: "中国から来ました。", exampleBn: "চীন থেকে এসেছি।", type: "compound" },
+            { kanji: "中国語", meaning: "চায়নিজ ভাষা", hiragana: "ちゅうごくご", readings: "チュウ・ゴク・ゴ", exampleJp: "中国語を勉強しています。", exampleBn: "চায়নিজ ভাষা শিখছি।", type: "compound" },
+            { kanji: "日本", meaning: "জাপান", hiragana: "にほん", readings: "ニチ・ホン", exampleJp: "日本に住んでいます。", exampleBn: "জাপানে থাকি।", type: "compound" },
+            { kanji: "日本人", meaning: "জাপানিজ নাগরিক", hiragana: "にほんじん", readings: "ニチ・ホン・ジン", exampleJp: "田中さんは日本人です。", exampleBn: "তানাকা সান জাপানিজ।", type: "compound" },
+            { kanji: "日本語", meaning: "জাপানি ভাষা", hiragana: "にほんご", readings: "ニチ・ホン・ゴ", exampleJp: "日本語を勉強しています。", exampleBn: "জাপানি ভাষা শিখছি।", type: "compound" },
+            { kanji: "英語", meaning: "ইংরেজি ভাষা", hiragana: "えいご", readings: "エイ・ゴ", exampleJp: "英語が話せます。", exampleBn: "ইংরেজি বলতে পারি।", type: "compound" },
+            { kanji: "入口", meaning: "প্রবেশ পথ", hiragana: "いりぐち", readings: "ニュウ・コウ", exampleJp: "入口はあそこです。", exampleBn: "প্রবেশ পথ ওখানে।", type: "compound" },
+            { kanji: "出口", meaning: "বাহির পথ", hiragana: "でぐち", readings: "シュツ・コウ", exampleJp: "出口で会いましょう。", exampleBn: "বাহির পথে দেখা করি।", type: "compound" },
+            { kanji: "名前", meaning: "নাম", hiragana: "なまえ", readings: "メイ・ゼン", exampleJp: "お名前は何ですか。", exampleBn: "আপনার নাম কী?", type: "compound" },
+            { kanji: "新聞", meaning: "সংবাদপত্র", hiragana: "しんぶん", readings: "シン・ブン", exampleJp: "朝、新聞を読みます。", exampleBn: "সকালে সংবাদপত্র পড়ি।", type: "compound" },
+            { kanji: "病院", meaning: "হাসপাতাল", hiragana: "びょういん", readings: "ビョウ・イン", exampleJp: "病院へ行きます。", exampleBn: "হাসপাতালে যাব।", type: "compound" },
+            { kanji: "会社", meaning: "কোম্পানি / অফিস", hiragana: "かいしゃ", readings: "カイ・シャ", exampleJp: "会社で働いています。", exampleBn: "কোম্পানিতে কাজ করছি।", type: "compound" },
+            { kanji: "銀行", meaning: "ব্যাংক", hiragana: "ぎんこう", readings: "ギン・コウ", exampleJp: "銀行でお金を下ろします。", exampleBn: "ব্যাংক থেকে টাকা তুলব।", type: "compound" },
+            { kanji: "郵便局", meaning: "পোস্ট অফিস", hiragana: "ゆうびんきょく", readings: "ユウ・ビン・キョク", exampleJp: "郵便局で切手を買います。", exampleBn: "পোস্ট অফিস থেকে ডাকটিকিট কিনব।", type: "compound" },
+            { kanji: "部屋", meaning: "কক্ষ / রুম", hiragana: "へや", readings: "ブ・ヤ", exampleJp: "私の部屋は広いです。", exampleBn: "আমার রুমটি প্রশস্ত।", type: "compound" },
+            { kanji: "食べ物", meaning: "খাবার", hiragana: "たべもの", readings: "ショク・ブツ", exampleJp: "日本の食べ物が好きです。", exampleBn: "জাপানি খাবার পছন্দ করি।", type: "compound" },
+            { kanji: "飲み物", meaning: "পানীয়", hiragana: "のみもの", readings: "イン・ブツ", exampleJp: "飲み物を買いに行きます。", exampleBn: "পানীয় কিনতে যাচ্ছি।", type: "compound" },
+            { kanji: "買い物", meaning: "কেনাকাটা", hiragana: "かいもの", readings: "バイ・ブツ", exampleJp: "デパートで買い物します。", exampleBn: "ডিপার্টমেন্টাল স্টোরে কেনাকাটা করি।", type: "compound" },
+            { kanji: "牛肉", meaning: "গরুর মাংস", hiragana: "ぎゅうにく", readings: "ギュウ・ニク", exampleJp: "牛肉を買いました。", exampleBn: "গরুর মাংস কিনেছি।", type: "compound" },
+            { kanji: "鳥肉", meaning: "মুরগির মাংস", hiragana: "とりにく", readings: "チョウ・ニク", exampleJp: "鳥肉が好きです。", exampleBn: "মুরগির মাংস পছন্দ করি।", type: "compound" },
+            { kanji: "荷物", meaning: "লাগেজ / পার্সেল", hiragana: "にもつ", readings: "ニ・モツ", exampleJp: "荷物が重いです。", exampleBn: "লাগেজটি ভারী।", type: "compound" },
+            { kanji: "半分", meaning: "অর্ধেক", hiragana: "はんぶん", readings: "ハン・ブン", exampleJp: "半分ずつ食べましょう。", exampleBn: "অর্ধেক করে খাই।", type: "compound" },
+            { kanji: "森林", meaning: "বন জঙ্গল", hiragana: "しんりん", readings: "シン・リン", exampleJp: "森林を守ります。", exampleBn: "বন জঙ্গল রক্ষা করি।", type: "compound" },
+            { kanji: "手首", meaning: "হাতের কব্জি", hiragana: "てくび", readings: "シュ・シュ", exampleJp: "手首に時計をします。", exampleBn: "হাতের কব্জিতে ঘড়ি পরি।", type: "compound" },
+            { kanji: "上手", meaning: "পারদর্শী / দক্ষ", hiragana: "じょうず", readings: "ジョウ・ズ", exampleJp: "日本語が上手ですね。", exampleBn: "আপনার জাপানি খুব ভালো!", type: "compound" },
+            { kanji: "下手", meaning: "অপারদর্শী / অদক্ষ", hiragana: "へた", readings: "ヘ・タ", exampleJp: "私は歌が下手です。", exampleBn: "আমি গানে কাঁচা।", type: "compound" },
+            { kanji: "村人", meaning: "গ্রামবাসী", hiragana: "むらびと", readings: "ソン・ジン", exampleJp: "村人は親切です。", exampleBn: "গ্রামবাসীরা দয়ালু।", type: "compound" },
+            { kanji: "友だち", meaning: "বন্ধু", hiragana: "ともだち", readings: "ユウ・とも", exampleJp: "友だちと話します。", exampleBn: "বন্ধুর সাথে কথা বলি।", type: "compound" },
+            { kanji: "家族", meaning: "পরিবার", hiragana: "かぞく", readings: "カ・ゾク", exampleJp: "家族は四人です。", exampleBn: "আমার পরিবারে চারজন।", type: "compound" },
+            { kanji: "公園", meaning: "পার্ক", hiragana: "こうえん", readings: "コウ・エン", exampleJp: "公園を散歩します。", exampleBn: "পার্কে হাঁটাহাঁটি করি।", type: "compound" },
+            { kanji: "図書館", meaning: "লাইব্রেরি", hiragana: "としょかん", readings: "ト・ショ・カン", exampleJp: "図書館で本を借ります。", exampleBn: "লাইব্রেরি থেকে বই ধার নিই।", type: "compound" },
+            { kanji: "映画館", meaning: "সিনেমা হল", hiragana: "えいがかん", readings: "エイ・ガ・カン", exampleJp: "映画館で映画を見ます。", exampleBn: "সিনেমা হলে সিনেমা দেখি।", type: "compound" },
+            { kanji: "自転車", meaning: "সাইকেল", hiragana: "じてんしゃ", readings: "ジ・テン・シャ", exampleJp: "自転車で学校へ行きます。", exampleBn: "সাইকেলে স্কুলে যাই।", type: "compound" },
+            { kanji: "飛行機", meaning: "উড়োজাহাজ", hiragana: "ひこうき", readings: "ヒ・コウ・キ", exampleJp: "飛行機で日本へ行きます。", exampleBn: "উড়োজাহাজে জাপানে যাব।", type: "compound" }
         ];
 
+        // Pre-compute compound kanji list
         const compoundDataset = kanjiDataset.filter(item => item.type === 'compound');
 
+        // Dynamically set total question counts on Home Screen
         document.getElementById('home-total-q').textContent = kanjiDataset.length;
         document.getElementById('compound-count-label').textContent = `(${compoundDataset.length}টি)`;
 
-        let quizMode = 'all';
+        // App State
+        let quizMode = 'all'; // 'all', 'quick', 'compound'
         let quizQuestions = [];
         let currentIndex = 0;
         let score = 0;
         let userAnswers = [];
         let isAnswered = false;
 
+        // DOM Elements
         const homeScreen = document.getElementById('home-screen');
         const quizScreen = document.getElementById('quiz-screen');
         const resultScreen = document.getElementById('result-screen');
-        const quizSubtitle = document.getElementById('quiz-subtitle');
 
         const progressText = document.getElementById('progress-text');
         const liveScore = document.getElementById('live-score');
@@ -593,6 +734,7 @@
         const nextBtn = document.getElementById('next-btn');
         const nextBtnText = document.getElementById('next-btn-text');
 
+        // Helper: Shuffle array (Fisher-Yates)
         function shuffle(array) {
             const arr = [...array];
             for (let i = arr.length - 1; i > 0; i--) {
@@ -602,10 +744,12 @@
             return arr;
         }
 
+        // Format Option Text: Meaning (Hiragana)
         function formatOptionText(item) {
             return `${item.meaning} (${item.hiragana})`;
         }
 
+        // Navigation: Go Home
         function goHome() {
             homeScreen.classList.remove('hidden');
             quizScreen.classList.add('hidden');
@@ -613,6 +757,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        // Toggle Quiz Mode ('all' | 'quick' | 'compound')
         function setQuizMode(mode) {
             quizMode = mode;
             const activeClass = 'py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border-2 border-navy bg-navy/10 text-navy transition cursor-pointer leading-tight';
@@ -623,17 +768,18 @@
             document.getElementById('mode-compound').className = mode === 'compound' ? activeClass : inactiveClass;
         }
 
+        // Start / Restart Quiz
         function startQuiz() {
             let selectedDeck = [];
             if (quizMode === 'quick') {
                 selectedDeck = shuffle(kanjiDataset).slice(0, 25);
-                if (quizSubtitle) quizSubtitle.textContent = 'কুইক প্র্যাকটিস • ২৫টি প্রশ্ন';
+                document.getElementById('quiz-subtitle').textContent = 'কুইক প্র্যাকটিস • ২৫টি প্রশ্ন';
             } else if (quizMode === 'compound') {
                 selectedDeck = shuffle(compoundDataset);
-                if (quizSubtitle) quizSubtitle.textContent = `জোড়া কাঞ্জি • মোট ${selectedDeck.length}টি প্রশ্ন`;
+                document.getElementById('quiz-subtitle').textContent = `জোড়া কাঞ্জি • মোট ${selectedDeck.length}টি প্রশ্ন`;
             } else {
                 selectedDeck = shuffle(kanjiDataset);
-                if (quizSubtitle) quizSubtitle.textContent = `Kanji 320 (121–320) • মোট ${selectedDeck.length}টি প্রশ্ন`;
+                document.getElementById('quiz-subtitle').textContent = `২৫টি লেসন • মোট ${selectedDeck.length}টি প্রশ্ন`;
             }
 
             quizQuestions = selectedDeck.map(correctItem => {
@@ -643,7 +789,10 @@
                     text: formatOptionText(opt),
                     isCorrect: opt.kanji === correctItem.kanji
                 }));
-                return { ...correctItem, options };
+                return {
+                    ...correctItem,
+                    options
+                };
             });
 
             currentIndex = 0;
@@ -659,21 +808,29 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        // Render Current Question
         function renderQuestion() {
             isAnswered = false;
             const q = quizQuestions[currentIndex];
             const total = quizQuestions.length;
 
+            // Update Header & Progress Bar
             progressText.textContent = `প্রশ্ন ${currentIndex + 1} / ${total}`;
             liveScore.textContent = `সঠিক: ${score}`;
-            progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
+            const progressPercent = ((currentIndex + 1) / total) * 100;
+            progressBar.style.width = `${progressPercent}%`;
 
+            // Update Type Badge
             questionTypeBadge.textContent = q.type === 'compound' ? 'জোড়া কাঞ্জি' : 'একক কাঞ্জি';
+
+            // Display Kanji
             kanjiDisplay.textContent = q.kanji;
 
+            // Hide Explanation & Next Button
             explanationCard.classList.add('hidden');
             nextBtn.classList.add('hidden');
 
+            // Render 4 Options
             const labels = ['A', 'B', 'C', 'D'];
             optionsContainer.innerHTML = '';
 
@@ -694,6 +851,7 @@
             });
         }
 
+        // Handle Option Selection
         function handleSelect(selectedIdx) {
             if (isAnswered) return;
             isAnswered = true;
@@ -709,6 +867,7 @@
                 liveScore.textContent = `সঠিক: ${score}`;
             }
 
+            // Record for Review Table
             userAnswers.push({
                 kanji: q.kanji,
                 correctText: correctOption.text,
@@ -716,6 +875,7 @@
                 isCorrect: isRight
             });
 
+            // Style Options & Disable Buttons
             buttons.forEach((btn, idx) => {
                 btn.disabled = true;
                 btn.classList.remove('cursor-pointer');
@@ -737,19 +897,27 @@
                 }
             });
 
-            document.getElementById('exp-answer').innerHTML =
+            // Populate & Show Warm Yellow Explanation Card
+            document.getElementById('exp-answer').innerHTML = 
                 `<span class="jp-text">答え</span> (সঠিক উত্তর): <span class="jp-text text-navy">${q.kanji}</span> (<span class="jp-text">${q.readings}</span>) — "${q.meaning}"`;
-            document.getElementById('exp-reading').innerHTML =
+            document.getElementById('exp-reading').innerHTML = 
                 `বানান : <span class="jp-text font-semibold text-navy">${q.hiragana}</span>`;
-            document.getElementById('exp-example-jp').innerHTML =
+            document.getElementById('exp-example-jp').innerHTML = 
                 `উদাহরণ : <span class="jp-text">${q.exampleJp}</span>`;
             document.getElementById('exp-example-bn').textContent = `(${q.exampleBn})`;
 
             explanationCard.classList.remove('hidden');
-            nextBtnText.textContent = currentIndex === quizQuestions.length - 1 ? 'ফলাফল দেখুন' : 'পরবর্তী প্রশ্ন';
+
+            // Show Next / Finish Button
+            if (currentIndex === quizQuestions.length - 1) {
+                nextBtnText.textContent = 'ফলাফল দেখুন';
+            } else {
+                nextBtnText.textContent = 'পরবর্তী প্রশ্ন';
+            }
             nextBtn.classList.remove('hidden');
         }
 
+        // Next Question or Show Results
         function nextQuestion() {
             if (currentIndex < quizQuestions.length - 1) {
                 currentIndex++;
@@ -760,6 +928,7 @@
             }
         }
 
+        // Show Result Screen
         function showResults() {
             quizScreen.classList.add('hidden');
             resultScreen.classList.remove('hidden');
@@ -770,22 +939,26 @@
             document.getElementById('result-score-text').textContent = `${score} / ${total}`;
             document.getElementById('result-percent').textContent = `${percent}%`;
 
+            // Animate SVG Circular Progress Ring
             const ring = document.getElementById('result-ring');
-            const circumference = 2 * Math.PI * 50;
+            const circumference = 2 * Math.PI * 50; // ~314.16
             ring.style.strokeDashoffset = circumference;
             setTimeout(() => {
-                ring.style.strokeDashoffset = circumference - (percent / 100) * circumference;
+                const offset = circumference - (percent / 100) * circumference;
+                ring.style.strokeDashoffset = offset;
             }, 100);
 
+            // Dynamic Encouraging Message based on Score Percentage
             const msgBox = document.getElementById('result-message-box');
             if (percent >= 80) {
-                msgBox.textContent = 'অসাধারণ! 🎉 JLPT N4 (Kanji 320)-এর ওপর আপনার দখল দারুণ। এভাবেই অনুশীলন চালিয়ে যান!';
+                msgBox.textContent = 'অসাধারণ! 🎉 JLPT N5 কাঞ্জির ওপর আপনার দখল দারুণ। এভাবেই অনুশীলন চালিয়ে যান!';
             } else if (percent >= 50) {
-                msgBox.textContent = 'ভালো চেষ্টা! 👍 ভুল হওয়া কাঞ্জিগুলোর রিডিং ও উদাহরণ বাক্যগুলো আরেকবার দেখে নিলেই আরও ভালো করবেন।';
+                msgBox.textContent = 'ভালো চেষ্টা! 👍 ভুল হওয়া কাঞ্জিগুলোর অন্যোমি, কুনিওমি ও উদাহরণ বাক্যগুলো আরেকবার দেখে নিলেই আরও ভালো করবেন।';
             } else {
                 msgBox.textContent = 'চিন্তা করবেন না, কাঞ্জি ধীরে ধীরে আয়ত্তে আসে। ব্যাখ্যাগুলো আবার পড়ে আরেকবার চেষ্টা করুন। 🙂';
             }
 
+            // Populate Answer Review Table
             const tbody = document.getElementById('review-table-body');
             tbody.innerHTML = '';
 
@@ -797,7 +970,9 @@
                     <td class="py-3 px-2 text-slate-700">${item.correctText}</td>
                     <td class="py-3 px-2 ${item.isCorrect ? 'text-slate-700' : 'text-red-700 font-medium'}">${item.userText}</td>
                     <td class="py-3 px-2 text-center font-bold text-base">
-                        ${item.isCorrect ? '<span class="text-green-600">✓</span>' : '<span class="text-red-600">✗</span>'}
+                        ${item.isCorrect 
+                            ? '<span class="text-green-600">✓</span>' 
+                            : '<span class="text-red-600">✗</span>'}
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -808,3 +983,4 @@
     </script>
 </body>
 </html>
+```
