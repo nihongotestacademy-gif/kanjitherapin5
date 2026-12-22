@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ManabiOrbit — JLPT N5 কাঞ্জি কুইজ</title>
+    <title>ManabiOrbit — JLPT N5 সম্পূর্ণ কাঞ্জি কুইজ</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ec4899'/%3E%3Cstop offset='50%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='96' fill='%23ffffff' stroke='url(%23g)' stroke-width='8'/%3E%3Ccircle cx='100' cy='80' r='36' fill='%23f43f5e' opacity='0.9'/%3E%3Cpath d='M35 128 L100 68 L165 128 Z' fill='%231e3a8a'/%3E%3Cpath d='M82 85 L100 68 L118 85 L110 92 L100 84 L90 92 Z' fill='%23ffffff'/%3E%3Crect x='132' y='88' width='36' height='5' rx='2' fill='%23dc2626'/%3E%3Crect x='138' y='98' width='24' height='4' fill='%23dc2626'/%3E%3Crect x='140' y='93' width='4' height='26' fill='%23dc2626'/%3E%3Crect x='156' y='93' width='4' height='26' fill='%23dc2626'/%3E%3Ccircle cx='100' cy='46' r='10' fill='%23f472b6'/%3E%3Ccircle cx='100' cy='46' r='4' fill='%23facc15'/%3E%3Cpath d='M60 140 Q100 132 100 148 Q100 132 140 140 L146 154 Q100 146 100 160 Q100 146 54 154 Z' fill='%23ffffff' stroke='%231e2d7d' stroke-width='3'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,7 +95,7 @@
                 </div>
 
                 <p class="text-xs sm:text-sm font-bold tracking-[0.12em] text-navy/75 uppercase mb-1">
-                    JLPT N5 — বেসিক ও জোড়া কাঞ্জি প্রস্তুতি
+                    N5 khanji.pdf • ১০ পাতার সবগুলো কাঞ্জি
                 </p>
                 <h1 class="text-2xl sm:text-[26px] font-bold text-navy leading-snug mb-4">
                     JLPT N5 কাঞ্জি কুইজ<br>সম্পূর্ণ মক টেস্ট
@@ -107,8 +107,8 @@
                 </div>
 
                 <div class="w-full bg-slate-100 text-slate-700 text-left text-sm sm:text-[15px] leading-relaxed p-4 rounded-2xl mb-5 border border-slate-200/70">
-                    <p class="font-semibold text-navy mb-1">কাঞ্জি হবে পানির মত সহজ! 💧</p>
-                    <p>একক কাঞ্জি ও গুরুত্বপূর্ণ <strong>জোড়া কাঞ্জি (Compound Kanji)</strong> নিয়ে এই কুইজ। উত্তরের পর পাবেন রিডিং, বানান ও উদাহরণ বাক্য!</p>
+                    <p class="font-semibold text-navy mb-1">আপনার N5 PDF-এর সবগুলো এন্ট্রি! 💧</p>
+                    <p>একক কাঞ্জি, বার, মাস, দিকনির্দেশনা, ক্রিয়া, বিশেষণ, জোড়া কাঞ্জি এবং <strong>সবগুলো গণনা (Counter)</strong> একসাথে যুক্ত করা হয়েছে।</p>
                 </div>
 
                 <div class="grid grid-cols-3 gap-2.5 w-full mb-5">
@@ -117,8 +117,8 @@
                         <div class="text-xs font-medium text-slate-500 mt-0.5">মোট প্রশ্ন</div>
                     </div>
                     <div class="bg-slate-50 border border-slate-200/80 rounded-2xl py-3 px-2 text-center shadow-sm">
-                        <div class="text-2xl font-bold text-navy">25</div>
-                        <div class="text-xs font-medium text-slate-500 mt-0.5">লেসন</div>
+                        <div class="text-2xl font-bold text-navy">10</div>
+                        <div class="text-xs font-medium text-slate-500 mt-0.5">PDF পাতা</div>
                     </div>
                     <div class="bg-slate-50 border border-slate-200/80 rounded-2xl py-3 px-2 text-center shadow-sm">
                         <div class="text-2xl font-bold text-navy">N5</div>
@@ -126,15 +126,18 @@
                     </div>
                 </div>
 
-                <div class="w-full grid grid-cols-3 gap-2 mb-4">
+                <div class="w-full grid grid-cols-2 gap-2 mb-4">
                     <button type="button" id="mode-all" onclick="setQuizMode('all')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border-2 border-navy bg-navy/10 text-navy transition cursor-pointer leading-tight">
-                        সব প্রশ্ন<br><span class="font-normal opacity-80">(All)</span>
+                        সব প্রশ্ন (All)<br><span class="font-normal opacity-80" id="all-count-label">(0টি)</span>
                     </button>
                     <button type="button" id="mode-quick" onclick="setQuizMode('quick')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border border-slate-200 bg-white text-slate-600 transition cursor-pointer leading-tight">
                         কুইক প্র্যাকটিস<br><span class="font-normal opacity-80">(২৫টি)</span>
                     </button>
                     <button type="button" id="mode-compound" onclick="setQuizMode('compound')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border border-slate-200 bg-white text-slate-600 transition cursor-pointer leading-tight">
                         জোড়া কাঞ্জি<br><span class="font-normal opacity-80" id="compound-count-label">(0টি)</span>
+                    </button>
+                    <button type="button" id="mode-counter" onclick="setQuizMode('counter')" class="py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold border border-slate-200 bg-white text-slate-600 transition cursor-pointer leading-tight">
+                        গণনা (Counters)<br><span class="font-normal opacity-80" id="counter-count-label">(0টি)</span>
                     </button>
                 </div>
 
@@ -258,28 +261,317 @@
     </main>
 
     <script>
+        // Complete dataset extracted from all 10 pages of N5 khanji.pdf
         const kanjiDataset = [
-            { kanji: "日", meaning: "সূর্য / দিন", hiragana: "ひ / にち", readings: "ニチ・ジツ・ひ", exampleJp: "今日はいい天気です。", exampleBn: "আজ আবহাওয়া ভালো।" },
-            { kanji: "月", meaning: "চাঁদ / মাস", hiragana: "つき / がつ", readings: "ゲツ・ガツ・つき", exampleJp: "来月日本へ行きます。", exampleBn: "আগামী মাসে জাপানে যাব।" },
-            { kanji: "水", meaning: "পানি", hiragana: "みず", readings: "スイ・みず", exampleJp: "水を飲みます。", exampleBn: "পানি খাই।" },
-            { kanji: "火", meaning: "আগুন", hiragana: "ひ", readings: "カ・ひ", exampleJp: "火に気をつけて。", exampleBn: "আগুন থেকে সাবধান।" },
-            { kanji: "木", meaning: "গাছ", hiragana: "き", readings: "ボク・モク・き", exampleJp: "大きい木があります。", exampleBn: "বড় গাছ আছে।" },
+            // Page 1: Body & Basic Kanji + 7 Days
+            { kanji: "足", meaning: "পা", hiragana: "あし", readings: "あし", exampleJp: "足が痛いです。", exampleBn: "পা ব্যথা করছে।" },
+            { kanji: "耳", meaning: "কান", hiragana: "みみ", readings: "みみ", exampleJp: "耳を澄ませます。", exampleBn: "কান পেতে শুনি।" },
+            { kanji: "口", meaning: "মুখ", hiragana: "くち", readings: "くち", exampleJp: "口を開けてください。", exampleBn: "মুখ খুলুন।" },
+            { kanji: "頭", meaning: "মাথা", hiragana: "あたま", readings: "あたま", exampleJp: "頭が痛いです。", exampleBn: "মাথা ব্যথা করছে।" },
+            { kanji: "目", meaning: "চোখ", hiragana: "め", readings: "め", exampleJp: "目が大きいです。", exampleBn: "চোখ বড়।" },
+            { kanji: "自", meaning: "নিজ", hiragana: "じぶん", readings: "ジ・じぶん", exampleJp: "自分でやります。", exampleBn: "নিজে করি।" },
+            { kanji: "首", meaning: "ঘাঁড়", hiragana: "くび", readings: "くび", exampleJp: "首を動かします。", exampleBn: "ঘাঁড় নাড়াই।" },
+            { kanji: "手首", meaning: "হাতের কব্জি", hiragana: "てくび", readings: "て・くび", exampleJp: "手首が痛いです。", exampleBn: "কব্জি ব্যথা করছে।", type: "compound" },
+            { kanji: "道", meaning: "রাস্তা", hiragana: "みち", readings: "みち", exampleJp: "この道を行きます。", exampleBn: "এই রাস্তা দিয়ে যাই।" },
+            { kanji: "人", meaning: "ব্যক্তি / মানুষ", hiragana: "ひと", readings: "ひと・じん", exampleJp: "あの人は誰ですか。", exampleBn: "ওই ব্যক্তি কে?" },
+            { kanji: "天", meaning: "আকাশ / জান্নাত", hiragana: "てん", readings: "テン", exampleJp: "今日はいい天気です。", exampleBn: "আজ আবহাওয়া ভালো।" },
+            { kanji: "犬", meaning: "কুকুর", hiragana: "いぬ", readings: "いぬ", exampleJp: "犬が走っています。", exampleBn: "কুকুর দৌড়াচ্ছে।" },
+            { kanji: "太い", meaning: "মোটা", hiragana: "ふとい", readings: "ふと(い)", exampleJp: "太い木です。", exampleBn: "মোটা গাছ।" },
+            { kanji: "林", meaning: "ছোট বন / কাঠ", hiragana: "はやし", readings: "はやし", exampleJp: "林のそばに住んでいます。", exampleBn: "বনের পাশে থাকি।" },
+            { kanji: "森", meaning: "জঙ্গল", hiragana: "もり", readings: "もり", exampleJp: "森の中を歩きます。", exampleBn: "জঙ্গলের ভেতর হাঁটি।" },
+            { kanji: "森林", meaning: "বন জঙ্গল", hiragana: "しんりん", readings: "シン・リン", exampleJp: "森林を守ります。", exampleBn: "বন জঙ্গল রক্ষা করি।", type: "compound" },
+            { kanji: "休み", meaning: "ছুটি", hiragana: "やすみ", readings: "やす(み)", exampleJp: "日曜日は休みです。", exampleBn: "রবিবার ছুটি।" },
+            { kanji: "本", meaning: "বই", hiragana: "ほん", readings: "ほん", exampleJp: "本を読みます。", exampleBn: "বই পড়ি।" },
+            { kanji: "体", meaning: "দেহ / শরীর", hiragana: "からだ", readings: "からだ", exampleJp: "体にいいです。", exampleBn: "শরীরের জন্য ভালো।" },
+            { kanji: "百", meaning: "শত / একশ", hiragana: "ひゃく", readings: "ヒャク", exampleJp: "百円です。", exampleBn: "একশ ইয়েন।" },
+            { kanji: "日", meaning: "দিন / তারিখ / সূর্য", hiragana: "ひ / にち", readings: "ひ・にち", exampleJp: "今日は何日ですか。", exampleBn: "আজ কত তারিখ?" },
+            { kanji: "月", meaning: "চাঁদ / মাস", hiragana: "つき / がつ", readings: "つき・がつ・げつ", exampleJp: "月がきれいです。", exampleBn: "চাঁদ সুন্দর।" },
+            { kanji: "火", meaning: "আগুন", hiragana: "ひ / か", readings: "ひ・カ", exampleJp: "火に気をつけて。", exampleBn: "আগুন থেকে সাবধান।" },
+            { kanji: "水", meaning: "পানি", hiragana: "みず / すい", readings: "みず・スイ", exampleJp: "水を飲みます。", exampleBn: "পানি খাই।" },
+            { kanji: "木", meaning: "গাছ", hiragana: "き / もく", readings: "き・モク", exampleJp: "大きい木があります。", exampleBn: "বড় গাছ আছে।" },
+            { kanji: "金", meaning: "টাকা / স্বর্ণ", hiragana: "きん / かね", readings: "きん・おかね", exampleJp: "お金がありません。", exampleBn: "টাকা নেই।" },
+            { kanji: "土", meaning: "মাটি", hiragana: "つち / ど", readings: "つち・ド", exampleJp: "土の上に座ります。", exampleBn: "মাটির ওপর বসি।" },
+            { kanji: "何", meaning: "কী", hiragana: "なん / なに", readings: "なん・なに", exampleJp: "これは何ですか。", exampleBn: "এটি কী?" },
+            { kanji: "曜日", meaning: "বার", hiragana: "ようび", readings: "ヨウ・ビ", exampleJp: "今日は何曜日ですか。", exampleBn: "আজ কী বার?", type: "compound" },
+            { kanji: "月曜日", meaning: "সোমবার", hiragana: "げつようび", readings: "ゲツ・ヨウ・ビ", exampleJp: "月曜日にテストがあります。", exampleBn: "সোমবার পরীক্ষা আছে।", type: "compound" },
+            { kanji: "火曜日", meaning: "মঙ্গলবার", hiragana: "かようび", readings: "カ・ヨウ・ビ", exampleJp: "火曜日は忙しいです。", exampleBn: "মঙ্গলবার ব্যস্ত।", type: "compound" },
+            { kanji: "水曜日", meaning: "বুধবার", hiragana: "すいようび", readings: "スイ・ヨウ・ビ", exampleJp: "水曜日に会いましょう。", exampleBn: "বুধবার দেখা করি।", type: "compound" },
+            { kanji: "木曜日", meaning: "বৃহস্পতিবার", hiragana: "もくようび", readings: "モク・ヨウ・ビ", exampleJp: "木曜日は休みです。", exampleBn: "বৃহস্পতিবার ছুটি।", type: "compound" },
+            { kanji: "金曜日", meaning: "শুক্রবার", hiragana: "きんようび", readings: "キン・ヨウ・ビ", exampleJp: "金曜日に帰ります。", exampleBn: "শুক্রবার ফিরি।", type: "compound" },
+            { kanji: "土曜日", meaning: "শনিবার", hiragana: "どようび", readings: "ド・ヨウ・ビ", exampleJp: "土曜日は映画を見ます。", exampleBn: "শনিবার সিনেমা দেখি।", type: "compound" },
+            { kanji: "日曜日", meaning: "রবিবার", hiragana: "にちようび", readings: "ニチ・ヨウ・ビ", exampleJp: "日曜日は買い物します。", exampleBn: "রবিবার কেনাকাটা করি।", type: "compound" },
+            { kanji: "何曜日", meaning: "কী বার", hiragana: "なんようび", readings: "なん・ヨウ・ビ", exampleJp: "明日は何曜日ですか。", exampleBn: "আগামীকাল কী বার?", type: "compound" },
+
+            // Page 2: Directions, Gates, Inside/Outside
+            { kanji: "門", meaning: "গেইট", hiragana: "もん", readings: "モン", exampleJp: "門を開けます。", exampleBn: "গেইট খুলি।" },
+            { kanji: "午", meaning: "দুপুর / বিকাল", hiragana: "ご", readings: "ゴ", exampleJp: "午前と午後。", exampleBn: "সকাল ও বিকাল।" },
+            { kanji: "前", meaning: "আগে / সামনে", hiragana: "まえ", readings: "まえ", exampleJp: "駅の前で待ちます。", exampleBn: "স্টেশনের সামনে অপেক্ষা করি।" },
+            { kanji: "後ろ", meaning: "পিছনে", hiragana: "うしろ", readings: "うしろ", exampleJp: "後ろを見てください。", exampleBn: "পিছনে দেখুন।" },
+            { kanji: "後で", meaning: "পরে", hiragana: "あとで", readings: "あとで", exampleJp: "後で電話します。", exampleBn: "পরে ফোন করব।", type: "compound" },
+            { kanji: "午前", meaning: "সকাল (AM)", hiragana: "ごぜん", readings: "ゴ・ゼン", exampleJp: "午前九時に来ます。", exampleBn: "সকাল ৯টায় আসি।", type: "compound" },
+            { kanji: "午後", meaning: "বিকাল (PM)", hiragana: "ごご", readings: "ゴ・ゴ", exampleJp: "午後三時に会議です。", exampleBn: "বিকাল ৩টায় মিটিং।", type: "compound" },
+            { kanji: "左", meaning: "বাম", hiragana: "ひだり", readings: "ひだり", exampleJp: "左に曲がります。", exampleBn: "বামে ঘুরি।" },
+            { kanji: "右", meaning: "ডান", hiragana: "みぎ", readings: "みぎ", exampleJp: "右を見てください。", exampleBn: "ডানে দেখুন।" },
+            { kanji: "上", meaning: "উপরে", hiragana: "うえ", readings: "うえ", exampleJp: "机の上に本があります。", exampleBn: "টেবিলের ওপর বই আছে।" },
+            { kanji: "下", meaning: "নিচে", hiragana: "した", readings: "した", exampleJp: "いすの下にねこがいます。", exampleBn: "চেয়ারের নিচে বিড়াল আছে।" },
+            { kanji: "間", meaning: "মাঝামাঝি / মাঝে", hiragana: "あいだ", readings: "あいだ", exampleJp: "銀行と郵便局の間です。", exampleBn: "ব্যাংক ও পোস্ট অফিসের মাঝে।" },
+            { kanji: "北", meaning: "উত্তর", hiragana: "きた", readings: "きた", exampleJp: "北へ行きます。", exampleBn: "উত্তরে যাই।" },
+            { kanji: "南", meaning: "দক্ষিণ", hiragana: "みなみ", readings: "みなみ", exampleJp: "南の島です。", exampleBn: "দক্ষিণের দ্বীপ।" },
+            { kanji: "東", meaning: "পূর্ব", hiragana: "ひがし", readings: "ひがし", exampleJp: "東から太陽が出ます。", exampleBn: "পূর্ব দিক থেকে সূর্য ওঠে।" },
+            { kanji: "西", meaning: "পশ্চিম", hiragana: "にし", readings: "にし", exampleJp: "西に沈みます。", exampleBn: "পশ্চিমে ডোবে।" },
+            { kanji: "手", meaning: "হাত", hiragana: "て", readings: "て", exampleJp: "手を洗います。", exampleBn: "হাত ধুই।" },
+            { kanji: "上手", meaning: "পারদর্শী / দক্ষ", hiragana: "じょうず", readings: "ジョウ・ズ", exampleJp: "日本語が上手ですね。", exampleBn: "জাপানি ভাষায় দক্ষ!", type: "compound" },
+            { kanji: "下手", meaning: "অপারদর্শী / দুর্বল", hiragana: "へた", readings: "ヘタ", exampleJp: "絵が下手です。", exampleBn: "ছবি আঁকায় দুর্বল।", type: "compound" },
+            { kanji: "出ます", meaning: "বাহির হওয়া", hiragana: "でます", readings: "で(ます)", exampleJp: "家を出ます。", exampleBn: "বাড়ি থেকে বের হই।" },
+            { kanji: "入ります", meaning: "প্রবেশ করা", hiragana: "はいります", readings: "はい(ります)", exampleJp: "部屋に入ります。", exampleBn: "ঘরে ঢুকি।" },
+            { kanji: "入口", meaning: "প্রবেশ পথ", hiragana: "いりぐち", readings: "いり・ぐち", exampleJp: "入口はここです。", exampleBn: "প্রবেশ পথ এখানে।", type: "compound" },
+            { kanji: "出口", meaning: "বাহির পথ", hiragana: "でぐち", readings: "で・ぐち", exampleJp: "出口はどこですか。", exampleBn: "বাহির পথ কোথায়?", type: "compound" },
+            { kanji: "中", meaning: "ভিতরে", hiragana: "なか", readings: "なか", exampleJp: "箱の中にあります。", exampleBn: "বাক্সের ভেতরে আছে।" },
+            { kanji: "外", meaning: "বাহিরে", hiragana: "そと", readings: "そと", exampleJp: "外は寒いです。", exampleBn: "বাইরে ঠান্ডা।" },
+            { kanji: "国", meaning: "দেশ", hiragana: "くに", readings: "くに・コク", exampleJp: "どの国から来ましたか。", exampleBn: "কোন দেশ থেকে এসেছেন?" },
+            { kanji: "中国", meaning: "চীন", hiragana: "ちゅうごく", readings: "チュウ・コク", exampleJp: "中国へ行きました。", exampleBn: "চীনে গিয়েছিলাম।", type: "compound" },
+            { kanji: "外国", meaning: "বিদেশ", hiragana: "がいこく", readings: "ガイ・コク", exampleJp: "外国で働きたいです。", exampleBn: "বিদেশে কাজ করতে চাই।", type: "compound" },
+            { kanji: "外国人", meaning: "বিদেশী নাগরিক", hiragana: "がいこくじん", readings: "ガイ・コク・ジン", exampleJp: "外国人の友だちがいます。", exampleBn: "বিদেশী বন্ধু আছে।", type: "compound" },
+            { kanji: "海外", meaning: "বিদেশ / সাগরপার", hiragana: "かいがい", readings: "カイ・ガイ", exampleJp: "海外旅行が好きです。", exampleBn: "বিদেশ ভ্রমণ পছন্দ করি।", type: "compound" },
+
+            // Page 3: Numbers, Yen, Days of Month
+            { kanji: "一", meaning: "এক", hiragana: "いち", readings: "イチ", exampleJp: "一つください。", exampleBn: "একটি দিন।" },
+            { kanji: "二", meaning: "দুই", hiragana: "に", readings: "ニ", exampleJp: "二階に行きます。", exampleBn: "দ্বিতীয় তলায় যাই।" },
+            { kanji: "三", meaning: "তিন", hiragana: "さん", readings: "サン", exampleJp: "三人います。", exampleBn: "তিনজন আছে।" },
+            { kanji: "四", meaning: "চার", hiragana: "よん / し", readings: "ヨン・シ", exampleJp: "四月です。", exampleBn: "এপ্রিল মাস।" },
+            { kanji: "五", meaning: "পাঁচ", hiragana: "ご", readings: "ゴ", exampleJp: "五百円です。", exampleBn: "পাঁচশ ইয়েন।" },
+            { kanji: "六", meaning: "ছয়", hiragana: "ろく", readings: "ロク", exampleJp: "六時に起きます。", exampleBn: "৬টায় উঠি।" },
+            { kanji: "七", meaning: "সাত", hiragana: "なな / しち", readings: "ナナ・シチ", exampleJp: "七月です。", exampleBn: "জুলাই মাস।" },
+            { kanji: "八", meaning: "আট", hiragana: "はち", readings: "ハチ", exampleJp: "八時に寝ます。", exampleBn: "৮টায় ঘুমাই।" },
+            { kanji: "九", meaning: "নয়", hiragana: "きゅう / く", readings: "キュウ・ク", exampleJp: "九月です。", exampleBn: "সেপ্টেম্বর মাস।" },
+            { kanji: "十", meaning: "দশ", hiragana: "じゅう", readings: "ジュウ", exampleJp: "十分待ちます。", exampleBn: "১০ মিনিট অপেক্ষা করি।" },
+            { kanji: "十一", meaning: "এগারো", hiragana: "じゅういち", readings: "ジュウ・イチ", exampleJp: "十一時です。", exampleBn: "১১টা বাজে।", type: "counter" },
+            { kanji: "二十", meaning: "বিশ", hiragana: "にじゅう", readings: "ニ・ジュウ", exampleJp: "二十円です。", exampleBn: "২০ ইয়েন।", type: "counter" },
+            { kanji: "三十", meaning: "ত্রিশ", hiragana: "さんじゅう", readings: "サン・ジュウ", exampleJp: "三十分かかります。", exampleBn: "৩০ মিনিট লাগে।", type: "counter" },
+            { kanji: "三十一", meaning: "একত্রিশ", hiragana: "さんじゅういち", readings: "サン・ジュウ・イチ", exampleJp: "三十一日まであります。", exampleBn: "৩১ তারিখ পর্যন্ত আছে।", type: "counter" },
+            { kanji: "九九", meaning: "নিরানব্বই", hiragana: "きゅうじゅうきゅう", readings: "キュウ・ジュウ・キュウ", exampleJp: "九九円です。", exampleBn: "৯৯ ইয়েন।", type: "counter" },
+            { kanji: "千", meaning: "হাজার", hiragana: "せん", readings: "セン", exampleJp: "千円札です。", exampleBn: "এক হাজার ইয়েনের নোট।" },
+            { kanji: "万", meaning: "দশ হাজার", hiragana: "まん", readings: "マン", exampleJp: "一万円です。", exampleBn: "দশ হাজার ইয়েন।" },
+            { kanji: "円", meaning: "ইয়েন", hiragana: "えん", readings: "エン", exampleJp: "いくらですか。五百円です。", exampleBn: "কত? ৫০০ ইয়েন।" },
+            { kanji: "一円", meaning: "এক ইয়েন", hiragana: "いちえん", readings: "イチ・エン", exampleJp: "一円玉です。", exampleBn: "এক ইয়েনের কয়েন।", type: "counter" },
+            { kanji: "二円", meaning: "দুই ইয়েন", hiragana: "にえん", readings: "ニ・エン", exampleJp: "二円です。", exampleBn: "দুই ইয়েন।", type: "counter" },
+            { kanji: "三円", meaning: "তিন ইয়েন", hiragana: "さんえん", readings: "サン・エン", exampleJp: "三円です。", exampleBn: "তিন ইয়েন।", type: "counter" },
+            { kanji: "四円", meaning: "চার ইয়েন", hiragana: "よんえん", readings: "ヨン・エン", exampleJp: "四円です。", exampleBn: "চার ইয়েন।", type: "counter" },
+            { kanji: "五円", meaning: "পাঁচ ইয়েন", hiragana: "ごえん", readings: "ゴ・エン", exampleJp: "五円玉です。", exampleBn: "পাঁচ ইয়েনের কয়েন।", type: "counter" },
+            { kanji: "六円", meaning: "ছয় ইয়েন", hiragana: "ろくえん", readings: "ロク・エン", exampleJp: "六円です。", exampleBn: "ছয় ইয়েন।", type: "counter" },
+            { kanji: "七円", meaning: "সাত ইয়েন", hiragana: "ななえん", readings: "ナナ・エン", exampleJp: "七円です。", exampleBn: "সাত ইয়েন।", type: "counter" },
+            { kanji: "八円", meaning: "আট ইয়েন", hiragana: "はちえん", readings: "ハチ・エン", exampleJp: "八円です。", exampleBn: "আট ইয়েন।", type: "counter" },
+            { kanji: "百円", meaning: "একশত ইয়েন", hiragana: "ひゃくえん", readings: "ヒャク・エン", exampleJp: "百円ショップ。", exampleBn: "১০০ ইয়েনের দোকান।", type: "counter" },
+            { kanji: "千円", meaning: "একহাজার ইয়েন", hiragana: "せんえん", readings: "セン・エン", exampleJp: "千円払いました。", exampleBn: "১০০০ ইয়েন দিয়েছি।", type: "counter" },
+            { kanji: "万円", meaning: "দশ হাজার ইয়েন", hiragana: "まんえん", readings: "マン・エン", exampleJp: "一万円です。", exampleBn: "১০ হাজার ইয়েন।", type: "counter" },
+            { kanji: "一日", meaning: "১ তারিখ / এক দিন", hiragana: "ついたち / いちにち", readings: "ついたち・いちにち", exampleJp: "毎月一日です。", exampleBn: "প্রতি মাসের ১ তারিখ।", type: "counter" },
+            { kanji: "二日", meaning: "২ তারিখ / দুই দিন", hiragana: "ふつか", readings: "ふつか", exampleJp: "二日に帰ります。", exampleBn: "২ তারিখে ফিরব।", type: "counter" },
+            { kanji: "三日", meaning: "৩ তারিখ / তিন দিন", hiragana: "みっか", readings: "みっか", exampleJp: "三日かかります。", exampleBn: "৩ দিন লাগে।", type: "counter" },
+            { kanji: "四日", meaning: "৪ তারিখ / চার দিন", hiragana: "よっか", readings: "よっか", exampleJp: "四日は休みです。", exampleBn: "৪ তারিখ ছুটি।", type: "counter" },
+            { kanji: "五日", meaning: "৫ তারিখ / পাঁচ দিন", hiragana: "いつか", readings: "いつか", exampleJp: "五日に会いましょう。", exampleBn: "৫ তারিখে দেখা করি।", type: "counter" },
+            { kanji: "六日", meaning: "৬ তারিখ / ছয় দিন", hiragana: "むいか", readings: "むいか", exampleJp: "六日です。", exampleBn: "৬ তারিখ।", type: "counter" },
+            { kanji: "七日", meaning: "৭ তারিখ / সাত দিন", hiragana: "なのか", readings: "なのか", exampleJp: "七日です。", exampleBn: "৭ তারিখ।", type: "counter" },
+            { kanji: "八日", meaning: "৮ তারিখ / আট দিন", hiragana: "ようか", readings: "ようか", exampleJp: "八日です。", exampleBn: "৮ তারিখ।", type: "counter" },
+            { kanji: "九日", meaning: "৯ তারিখ / নয় দিন", hiragana: "ここのか", readings: "ここのか", exampleJp: "九日です。", exampleBn: "৯ তারিখ।", type: "counter" },
+            { kanji: "十日", meaning: "১০ তারিখ / দশ দিন", hiragana: "とおか", readings: "とおか", exampleJp: "十日です。", exampleBn: "১০ তারিখ।", type: "counter" },
+            { kanji: "十一日", meaning: "১১ তারিখ", hiragana: "じゅういちにち", readings: "ジュウ・イチ・ニチ", exampleJp: "十一日です。", exampleBn: "১১ তারিখ।", type: "counter" },
+            { kanji: "十四日", meaning: "১৪ তারিখ", hiragana: "じゅうよっか", readings: "ジュウ・よっか", exampleJp: "十四日です。", exampleBn: "১৪ তারিখ।", type: "counter" },
+            { kanji: "二十日", meaning: "২০ তারিখ", hiragana: "はつか", readings: "はつか", exampleJp: "二十日に帰ります。", exampleBn: "২০ তারিখে ফিরব।", type: "counter" },
+            { kanji: "二十四日", meaning: "২৪ তারিখ", hiragana: "にじゅうよっか", readings: "ニジュウ・よっか", exampleJp: "二十四日です。", exampleBn: "২৪ তারিখ।", type: "counter" },
+            { kanji: "何日", meaning: "কত তারিখ / কয় দিন", hiragana: "なんにち", readings: "なん・ニチ", exampleJp: "今日は何日ですか。", exampleBn: "আজ কত তারিখ?", type: "counter" },
+
+            // Page 4: Months, People, Order, Flat things
+            { kanji: "一月", meaning: "জানুয়ারি", hiragana: "いちがつ", readings: "イチ・ガツ", exampleJp: "一月は寒いです。", exampleBn: "জানুয়ারি ঠান্ডা।", type: "counter" },
+            { kanji: "二月", meaning: "ফেব্রুয়ারি", hiragana: "にがつ", readings: "ニ・ガツ", exampleJp: "二月です。", exampleBn: "ফেব্রুয়ারি।", type: "counter" },
+            { kanji: "三月", meaning: "মার্চ", hiragana: "さんがつ", readings: "サン・ガツ", exampleJp: "三月です。", exampleBn: "মার্চ।", type: "counter" },
+            { kanji: "四月", meaning: "এপ্রিল", hiragana: "しがつ", readings: "シ・ガツ", exampleJp: "四月です。", exampleBn: "এপ্রিল।", type: "counter" },
+            { kanji: "五月", meaning: "মে", hiragana: "ごがつ", readings: "ゴ・ガツ", exampleJp: "五月です。", exampleBn: "মে।", type: "counter" },
+            { kanji: "六月", meaning: "জুন", hiragana: "ろくがつ", readings: "ロク・ガツ", exampleJp: "六月です。", exampleBn: "জুন।", type: "counter" },
+            { kanji: "七月", meaning: "জুলাই", hiragana: "しちがつ", readings: "シチ・ガツ", exampleJp: "七月です。", exampleBn: "জুলাই।", type: "counter" },
+            { kanji: "八月", meaning: "আগস্ট", hiragana: "はちがつ", readings: "ハチ・ガツ", exampleJp: "八月です。", exampleBn: "আগস্ট।", type: "counter" },
+            { kanji: "九月", meaning: "সেপ্টেম্বর", hiragana: "くがつ", readings: "ク・ガツ", exampleJp: "九月です。", exampleBn: "সেপ্টেম্বর।", type: "counter" },
+            { kanji: "十月", meaning: "অক্টোবর", hiragana: "じゅうがつ", readings: "ジュウ・ガツ", exampleJp: "十月です。", exampleBn: "অক্টোবর।", type: "counter" },
+            { kanji: "十一月", meaning: "নভেম্বর", hiragana: "じゅういちがつ", readings: "ジュウ・イチ・ガツ", exampleJp: "十一月です。", exampleBn: "নভেম্বর।", type: "counter" },
+            { kanji: "十二月", meaning: "ডিসেম্বর", hiragana: "じゅうにがつ", readings: "ジュウ・ニ・ガツ", exampleJp: "十二月です。", exampleBn: "ডিসেম্বর।", type: "counter" },
+            { kanji: "何月", meaning: "কোন মাস", hiragana: "なんがつ", readings: "なん・ガツ", exampleJp: "今何月ですか。", exampleBn: "এখন কোন মাস?", type: "counter" },
+            { kanji: "一人", meaning: "একজন", hiragana: "ひとり", readings: "ひとり", exampleJp: "一人で行きます。", exampleBn: "একা যাই।", type: "counter" },
+            { kanji: "二人", meaning: "দুইজন", hiragana: "ふたり", readings: "ふたり", exampleJp: "二人で食べます。", exampleBn: "দুইজনে খাই।", type: "counter" },
+            { kanji: "三人", meaning: "তিনজন", hiragana: "さんにん", readings: "サン・ニン", exampleJp: "三人います。", exampleBn: "তিনজন আছে।", type: "counter" },
+            { kanji: "四人", meaning: "চারজন", hiragana: "よにん", readings: "よ・ニン", exampleJp: "四人家族です。", exampleBn: "চারজনের পরিবার।", type: "counter" },
+            { kanji: "五人", meaning: "পাঁচজন", hiragana: "ごにん", readings: "ゴ・ニン", exampleJp: "五人です。", exampleBn: "পাঁচজন।", type: "counter" },
+            { kanji: "六人", meaning: "ছয়জন", hiragana: "ろくにん", readings: "ロク・ニン", exampleJp: "六人です。", exampleBn: "ছয়জন।", type: "counter" },
+            { kanji: "七人", meaning: "সাতজন", hiragana: "ななにん", readings: "ナナ・ニン", exampleJp: "七人です。", exampleBn: "সাতজন।", type: "counter" },
+            { kanji: "八人", meaning: "আটজন", hiragana: "はちにん", readings: "ハチ・ニン", exampleJp: "八人です。", exampleBn: "আটজন।", type: "counter" },
+            { kanji: "九人", meaning: "নয়জন", hiragana: "きゅうにん", readings: "キュウ・ニン", exampleJp: "九人です。", exampleBn: "নয়জন।", type: "counter" },
+            { kanji: "十人", meaning: "দশজন", hiragana: "じゅうにん", readings: "ジュウ・ニン", exampleJp: "十人います。", exampleBn: "দশজন আছে।", type: "counter" },
+            { kanji: "百人", meaning: "একশত জন", hiragana: "ひゃくにん", readings: "ヒャク・ニン", exampleJp: "百人います。", exampleBn: "একশত জন আছে।", type: "counter" },
+            { kanji: "何人", meaning: "কতজন", hiragana: "なんにん", readings: "なん・ニン", exampleJp: "家族は何人ですか。", exampleBn: "পরিবারে কতজন?", type: "counter" },
+            { kanji: "一番", meaning: "এক নম্বর / সবচেয়ে", hiragana: "いちばん", readings: "イチ・バン", exampleJp: "これが一番好きです。", exampleBn: "এটি সবচেয়ে পছন্দ।", type: "counter" },
+            { kanji: "二番", meaning: "দুই নম্বর", hiragana: "にばん", readings: "ニ・バン", exampleJp: "二番です。", exampleBn: "দুই নম্বর।", type: "counter" },
+            { kanji: "三番", meaning: "তিন নম্বর", hiragana: "さんばん", readings: "サン・バン", exampleJp: "三番です。", exampleBn: "তিন নম্বর।", type: "counter" },
+            { kanji: "四番", meaning: "চার নম্বর", hiragana: "よんばん", readings: "ヨン・バン", exampleJp: "四番です。", exampleBn: "চার নম্বর।", type: "counter" },
+            { kanji: "五番", meaning: "পাঁচ নম্বর", hiragana: "ごばん", readings: "ゴ・バン", exampleJp: "五番です。", exampleBn: "পাঁচ নম্বর।", type: "counter" },
+            { kanji: "六番", meaning: "ছয় নম্বর", hiragana: "ろくばん", readings: "ロク・バン", exampleJp: "六番です。", exampleBn: "ছয় নম্বর।", type: "counter" },
+            { kanji: "七番", meaning: "সাত নম্বর", hiragana: "ななばん", readings: "ナナ・バン", exampleJp: "七番です。", exampleBn: "সাত নম্বর।", type: "counter" },
+            { kanji: "八番", meaning: "আট নম্বর", hiragana: "はちばん", readings: "ハチ・バン", exampleJp: "八番です。", exampleBn: "আট নম্বর।", type: "counter" },
+            { kanji: "九番", meaning: "নয় নম্বর", hiragana: "きゅうばん", readings: "キュウ・バン", exampleJp: "九番です。", exampleBn: "নয় নম্বর।", type: "counter" },
+            { kanji: "十番", meaning: "দশ নম্বর", hiragana: "じゅうばん", readings: "ジュウ・バン", exampleJp: "十番です。", exampleBn: "দশ নম্বর।", type: "counter" },
+            { kanji: "何番", meaning: "কত নম্বর", hiragana: "なんばん", readings: "なん・バン", exampleJp: "何番のバスですか。", exampleBn: "কত নম্বর বাস?", type: "counter" },
+            { kanji: "一枚", meaning: "একটি (পাতলা/চ্যাপ্টা)", hiragana: "いちまい", readings: "イチ・マイ", exampleJp: "紙を一枚ください。", exampleBn: "একটি কাগজ দিন।", type: "counter" },
+            { kanji: "二枚", meaning: "দুইটি (পাতলা)", hiragana: "にまい", readings: "ニ・マイ", exampleJp: "切手を二枚買います。", exampleBn: "দুইটি ডাকটিকিট কিনি।", type: "counter" },
+            { kanji: "三枚", meaning: "তিনটি (পাতলা)", hiragana: "さんまい", readings: "サン・マイ", exampleJp: "三枚あります。", exampleBn: "তিনটি আছে।", type: "counter" },
+            { kanji: "十枚", meaning: "দশটি (পাতলা)", hiragana: "じゅうまい", readings: "ジュウ・マイ", exampleJp: "十枚です。", exampleBn: "দশটি।", type: "counter" },
+            { kanji: "何枚", meaning: "কতটি (পাতলা)", hiragana: "なんまい", readings: "なん・マイ", exampleJp: "何枚ありますか。", exampleBn: "কতটি আছে?", type: "counter" },
+
+            // Page 5: Machines, Age, Books, Frequency
+            { kanji: "一台", meaning: "একটি (যন্ত্র/গাড়ি)", hiragana: "いちだい", readings: "イチ・ダイ", exampleJp: "車が一台あります。", exampleBn: "একটি গাড়ি আছে।", type: "counter" },
+            { kanji: "二台", meaning: "দুইটি (যন্ত্র/গাড়ি)", hiragana: "にだい", readings: "ニ・ダイ", exampleJp: "自転車が二台あります。", exampleBn: "দুইটি সাইকেল আছে।", type: "counter" },
+            { kanji: "十台", meaning: "দশটি (যন্ত্র/গাড়ি)", hiragana: "じゅうだい", readings: "ジュウ・ダイ", exampleJp: "十台です。", exampleBn: "দশটি।", type: "counter" },
+            { kanji: "何台", meaning: "কতটি (যন্ত্র/গাড়ি)", hiragana: "なんだい", readings: "なん・ダイ", exampleJp: "何台ありますか。", exampleBn: "কতটি আছে?", type: "counter" },
+            { kanji: "一歳", meaning: "এক বছর বয়স", hiragana: "いっさい", readings: "イッ・サイ", exampleJp: "一歳です。", exampleBn: "এক বছর।", type: "counter" },
+            { kanji: "八歳", meaning: "আট বছর বয়স", hiragana: "はっさい", readings: "ハッ・サイ", exampleJp: "八歳です。", exampleBn: "আট বছর।", type: "counter" },
+            { kanji: "十歳", meaning: "দশ বছর বয়স", hiragana: "じゅっさい", readings: "ジュッ・サイ", exampleJp: "十歳です。", exampleBn: "দশ বছর।", type: "counter" },
+            { kanji: "何歳", meaning: "কত বছর বয়স", hiragana: "なんさい", readings: "なん・サイ", exampleJp: "何歳ですか。", exampleBn: "বয়স কত?", type: "counter" },
+            { kanji: "一冊", meaning: "একটি বই", hiragana: "いっさつ", readings: "イッ・サツ", exampleJp: "本を一冊買いました。", exampleBn: "একটি বই কিনেছি।", type: "counter" },
+            { kanji: "八冊", meaning: "আটটি বই", hiragana: "はっさつ", readings: "ハッ・サツ", exampleJp: "八冊あります。", exampleBn: "আটটি বই আছে।", type: "counter" },
+            { kanji: "十冊", meaning: "দশটি বই", hiragana: "じゅっさつ", readings: "ジュッ・サツ", exampleJp: "十冊です。", exampleBn: "দশটি বই।", type: "counter" },
+            { kanji: "何冊", meaning: "কতটি বই", hiragana: "なんさつ", readings: "なん・サツ", exampleJp: "何冊読みましたか。", exampleBn: "কতটি বই পড়েছেন?", type: "counter" },
+            { kanji: "一回", meaning: "একবার", hiragana: "いっかい", readings: "イッ・カイ", exampleJp: "一回見ました。", exampleBn: "একবার দেখেছি।", type: "counter" },
+            { kanji: "六回", meaning: "ছয়বার", hiragana: "ろっかい", readings: "ロッ・カイ", exampleJp: "六回です。", exampleBn: "ছয়বার।", type: "counter" },
+            { kanji: "十回", meaning: "দশবার", hiragana: "じゅっかい", readings: "ジュッ・カイ", exampleJp: "十回練習します。", exampleBn: "দশবার অনুশীলন করি।", type: "counter" },
+            { kanji: "何回", meaning: "কতবার", hiragana: "なんかい", readings: "なん・カイ", exampleJp: "何回行きましたか。", exampleBn: "কতবার গেছেন?", type: "counter" },
+
+            // Page 6: Small things, Floors, Long things, Cups
+            { kanji: "一個", meaning: "একটি (ছোট জিনিস)", hiragana: "いっこ", readings: "イッ・コ", exampleJp: "りんごを一個食べます。", exampleBn: "একটি আপেল খাই।", type: "counter" },
+            { kanji: "六個", meaning: "ছয়টি (ছোট জিনিস)", hiragana: "ろっこ", readings: "ロッ・コ", exampleJp: "六個あります。", exampleBn: "ছয়টি আছে।", type: "counter" },
+            { kanji: "十個", meaning: "দশটি (ছোট জিনিস)", hiragana: "じゅっこ", readings: "ジュッ・コ", exampleJp: "十個ください。", exampleBn: "দশটি দিন।", type: "counter" },
+            { kanji: "何個", meaning: "কতটি (ছোট জিনিস)", hiragana: "なんこ", readings: "なん・コ", exampleJp: "何個ありますか。", exampleBn: "কতটি আছে?", type: "counter" },
+            { kanji: "一階", meaning: "১ম তলা", hiragana: "いっかい", readings: "イッ・カイ", exampleJp: "一階にあります。", exampleBn: "১ম তলায় আছে।", type: "counter" },
+            { kanji: "三階", meaning: "৩য় তলা", hiragana: "さんがい", readings: "サン・ガイ", exampleJp: "三階です。", exampleBn: "৩য় তলা।", type: "counter" },
+            { kanji: "何階", meaning: "কত তলা", hiragana: "なんがい", readings: "なん・ガイ", exampleJp: "何階ですか。", exampleBn: "কত তলা?", type: "counter" },
+            { kanji: "一本", meaning: "একটি (লম্বা/পাতলা)", hiragana: "いっぽん", readings: "イッ・ポン", exampleJp: "ペンを一本借ります。", exampleBn: "একটি কলম ধার নিই।", type: "counter" },
+            { kanji: "三本", meaning: "তিনটি (লম্বা)", hiragana: "さんぼん", readings: "サン・ボン", exampleJp: "三本あります。", exampleBn: "তিনটি আছে।", type: "counter" },
+            { kanji: "六本", meaning: "ছয়টি (লম্বা)", hiragana: "ろっぽん", readings: "ロッ・ポン", exampleJp: "六本です。", exampleBn: "ছয়টি।", type: "counter" },
+            { kanji: "十本", meaning: "দশটি (লম্বা)", hiragana: "じゅっぽん", readings: "ジュッ・ポン", exampleJp: "十本です。", exampleBn: "দশটি।", type: "counter" },
+            { kanji: "何本", meaning: "কতটি (লম্বা)", hiragana: "なんぼん", readings: "なん・ボン", exampleJp: "何本ありますか。", exampleBn: "কতটি আছে?", type: "counter" },
+            { kanji: "一杯", meaning: "এক গ্লাস / এক কাপ", hiragana: "いっぱい", readings: "イッ・パイ", exampleJp: "コーヒーを一杯ください。", exampleBn: "এক কাপ কফি দিন।", type: "counter" },
+            { kanji: "三杯", meaning: "তিন গ্লাস / কাপ", hiragana: "さんばい", readings: "サン・バイ", exampleJp: "三杯飲みました。", exampleBn: "তিন কাপ খেয়েছি।", type: "counter" },
+            { kanji: "六杯", meaning: "ছয় গ্লাস / কাপ", hiragana: "ろっぱい", readings: "ロッ・パイ", exampleJp: "六杯です。", exampleBn: "ছয় কাপ।", type: "counter" },
+            { kanji: "十杯", meaning: "দশ গ্লাস / কাপ", hiragana: "じゅっぱい", readings: "ジュッ・パイ", exampleJp: "十杯です。", exampleBn: "দশ কাপ।", type: "counter" },
+            { kanji: "何杯", meaning: "কত গ্লাস / কাপ", hiragana: "なんばい", readings: "なん・バイ", exampleJp: "何杯飲みますか。", exampleBn: "কত কাপ খাবেন?", type: "counter" },
+
+            // Page 7: Animals, Colors, Verbs
+            { kanji: "一匹", meaning: "একটি (ছোট প্রাণী/মাছ)", hiragana: "いっぴき", readings: "イッ・ピキ", exampleJp: "ねこが一匹います。", exampleBn: "একটি বিড়াল আছে।", type: "counter" },
+            { kanji: "三匹", meaning: "তিনটি (ছোট প্রাণী)", hiragana: "さんびき", readings: "サン・ビキ", exampleJp: "魚が三匹います。", exampleBn: "তিনটি মাছ আছে।", type: "counter" },
+            { kanji: "六匹", meaning: "ছয়টি (ছোট প্রাণী)", hiragana: "ろっぴき", readings: "ロッ・ピキ", exampleJp: "六匹です。", exampleBn: "ছয়টি।", type: "counter" },
+            { kanji: "十匹", meaning: "দশটি (ছোট প্রাণী)", hiragana: "じゅっぴき", readings: "ジュッ・ピキ", exampleJp: "十匹います。", exampleBn: "দশটি আছে।", type: "counter" },
+            { kanji: "何匹", meaning: "কতটি (ছোট প্রাণী)", hiragana: "なんびき", readings: "なん・ビキ", exampleJp: "何匹いますか。", exampleBn: "কতটি আছে?", type: "counter" },
+            { kanji: "赤い", meaning: "লাল", hiragana: "あかい", readings: "あか(い)", exampleJp: "赤いりんごです。", exampleBn: "লাল আপেল।" },
+            { kanji: "青い", meaning: "নীল", hiragana: "あおい", readings: "あお(い)", exampleJp: "青い空です。", exampleBn: "নীল আকাশ।" },
+            { kanji: "黒い", meaning: "কালো", hiragana: "くろい", readings: "くろ(い)", exampleJp: "黒いねこです。", exampleBn: "কালো বিড়াল।" },
+            { kanji: "白い", meaning: "সাদা", hiragana: "しろい", readings: "しろ(い)", exampleJp: "白い雪です。", exampleBn: "সাদা তুষার।" },
+            { kanji: "緑", meaning: "সবুজ", hiragana: "みどり", readings: "みどり", exampleJp: "緑の山です。", exampleBn: "সবুজ পাহাড়।" },
+            { kanji: "黄色", meaning: "হলুদ", hiragana: "きいろ", readings: "き・いろ", exampleJp: "黄色い花です。", exampleBn: "হলুদ ফুল।", type: "compound" },
+            { kanji: "茶色", meaning: "বাদামী", hiragana: "ちゃいろ", readings: "ちゃ・いろ", exampleJp: "茶色いかばんです。", exampleBn: "বাদামী ব্যাগ।", type: "compound" },
+            { kanji: "何色", meaning: "কী রং", hiragana: "なにいろ", readings: "なに・いろ", exampleJp: "何色が好きですか。", exampleBn: "কোন রং পছন্দ?", type: "compound" },
+            { kanji: "食べます", meaning: "খাওয়া", hiragana: "たべます", readings: "た(べます)", exampleJp: "朝ごはんを食べます。", exampleBn: "সকালের নাস্তা খাই।" },
+            { kanji: "飲みます", meaning: "পান করা", hiragana: "のみます", readings: "の(みます)", exampleJp: "お茶を飲みます。", exampleBn: "চা খাই।" },
+            { kanji: "行きます", meaning: "যাওয়া", hiragana: "いきます", readings: "い(きます)", exampleJp: "学校へ行きます。", exampleBn: "স্কুলে যাই।" },
+            { kanji: "来ます", meaning: "আসা", hiragana: "きます", readings: "く(る)・き(ます)", exampleJp: "友だちが来ます。", exampleBn: "বন্ধু আসছে।" },
+            { kanji: "帰ります", meaning: "ফিরে আসা / যাওয়া", hiragana: "かえります", readings: "かえ(ります)", exampleJp: "家に帰ります。", exampleBn: "বাসায় ফিরি।" },
+            { kanji: "見ます", meaning: "দেখা", hiragana: "みます", readings: "み(ます)", exampleJp: "テレビを見ます。", exampleBn: "টিভি দেখি।" },
+            { kanji: "買います", meaning: "ক্রয় করা", hiragana: "かいます", readings: "か(います)", exampleJp: "パンを買います。", exampleBn: "রুটি কিনি।" },
+            { kanji: "書きます", meaning: "লেখা", hiragana: "かきます", readings: "か(きます)", exampleJp: "名前を書きます。", exampleBn: "নাম লিখি।" },
+            { kanji: "聞きます", meaning: "শোনা", hiragana: "ききます", readings: "き(きます)", exampleJp: "音楽を聞きます。", exampleBn: "গান শুনি।" },
+            { kanji: "話します", meaning: "কথা বলা", hiragana: "はなします", readings: "はな(します)", exampleJp: "日本語で話します。", exampleBn: "জাপানিতে কথা বলি।" },
+            { kanji: "読みます", meaning: "পড়া", hiragana: "よみます", readings: "よ(みます)", exampleJp: "新聞を読みます。", exampleBn: "পত্রিকা পড়ি।" },
+            { kanji: "生活", meaning: "জীবনযাপন", hiragana: "せいかつ", readings: "セイ・カツ", exampleJp: "日本の生活はどうですか。", exampleBn: "জাপানের জীবনযাপন কেমন?", type: "compound" },
+            { kanji: "生まれます", meaning: "জন্মগ্রহণ করা", hiragana: "うまれます", readings: "うま(れます)", exampleJp: "日本で生まれました。", exampleBn: "জাপানে জন্মেছি।" },
+            { kanji: "会います", meaning: "দেখা করা", hiragana: "あいます", readings: "あ(います)", exampleJp: "友だちに会います。", exampleBn: "বন্ধুর সাথে দেখা করি।" },
+            { kanji: "仕事します", meaning: "কাজ করা (চাকরি)", hiragana: "しごとします", readings: "シ・ゴト", exampleJp: "毎日仕事します。", exampleBn: "প্রতিদিন কাজ করি।", type: "compound" },
+            { kanji: "働きます", meaning: "কাজ করা", hiragana: "はたらきます", readings: "はたら(きます)", exampleJp: "会社で働きます。", exampleBn: "কোম্পানিতে কাজ করি।" },
+            { kanji: "開けます", meaning: "খোলা", hiragana: "あけます", readings: "あ(けます)", exampleJp: "窓を開けます。", exampleBn: "জানালা খুলি।" },
+            { kanji: "閉まります", meaning: "বন্ধ হওয়া", hiragana: "しまります", readings: "しま(ります)", exampleJp: "ドアが閉まります。", exampleBn: "দরজা বন্ধ হয়।" },
+
+            // Pages 8, 9, 10: Animals, Food, Time, Family, School, Places, Adjectives
+            { kanji: "牛", meaning: "গরু", hiragana: "うし", readings: "ギュウ・うし", exampleJp: "牛がいます。", exampleBn: "গরু আছে।" },
+            { kanji: "肉", meaning: "মাংস", hiragana: "にく", readings: "ニク", exampleJp: "肉を食べます。", exampleBn: "মাংস খাই।" },
+            { kanji: "牛肉", meaning: "গরুর মাংস", hiragana: "ぎゅうにく", readings: "ギュウ・ニク", exampleJp: "牛肉が好きです。", exampleBn: "গরুর মাংস পছন্দ।", type: "compound" },
+            { kanji: "鳥", meaning: "পাখি", hiragana: "とり", readings: "とり", exampleJp: "鳥が飛んでいます。", exampleBn: "পাখি উড়ছে।" },
+            { kanji: "鳥肉", meaning: "মুরগির মাংস", hiragana: "とりにく", readings: "とり・ニク", exampleJp: "鳥肉を買います。", exampleBn: "মুরগির মাংস কিনি।", type: "compound" },
+            { kanji: "馬", meaning: "ঘোড়া", hiragana: "うま", readings: "うま", exampleJp: "馬に乗ります。", exampleBn: "ঘোড়ায় চড়ি।" },
+            { kanji: "荷物", meaning: "লাগেজ / পার্সেল", hiragana: "にもつ", readings: "ニ・ブツ", exampleJp: "荷物が重いです。", exampleBn: "লাগেজ ভারী।", type: "compound" },
+            { kanji: "物", meaning: "জিনিস", hiragana: "もの", readings: "もの", exampleJp: "いい物ですね。", exampleBn: "ভালো জিনিস!" },
+            { kanji: "花", meaning: "ফুল", hiragana: "はな", readings: "はな", exampleJp: "きれいな花です。", exampleBn: "সুন্দর ফুল।" },
             { kanji: "山", meaning: "পাহাড়", hiragana: "やま", readings: "サン・やま", exampleJp: "富士山は高いです。", exampleBn: "ফুজি পাহাড় উঁচু।" },
-            { kanji: "川", meaning: "নদী", hiragana: "かわ", readings: "セン・かわ", exampleJp: "長い川です。", exampleBn: "লম্বা নদী।" },
-            { kanji: "人", meaning: "মানুষ", hiragana: "ひと", readings: "ジン・ニン・ひと", exampleJp: "あの人は先生です。", exampleBn: "ওই ব্যক্তি শিক্ষক।" },
-            { kanji: "本", meaning: "বই", hiragana: "ほん", readings: "ホン・もと", exampleJp: "本を読みます。", exampleBn: "বই পড়ি।" },
-            { kanji: "日本", meaning: "জাপান", hiragana: "にほん", readings: "ニチ・ホン", exampleJp: "日本に住んでいます。", exampleBn: "জাপানে থাকি।", type: "compound" },
-            { kanji: "学校", meaning: "বিদ্যালয়", hiragana: "がっこう", readings: "ガク・コウ", exampleJp: "学校へ行きます。", exampleBn: "স্কুলে যাই।", type: "compound" },
-            { kanji: "先生", meaning: "শিক্ষক", hiragana: "せんせい", readings: "セン・セイ", exampleJp: "先生に聞きます。", exampleBn: "শিক্ষককে জিজ্ঞেস করি।", type: "compound" },
-            { kanji: "学生", meaning: "ছাত্র / ছাত্রী", hiragana: "がくせい", readings: "ガク・セイ", exampleJp: "私は学生です。", exampleBn: "আমি ছাত্র।", type: "compound" },
-            { kanji: "毎日", meaning: "প্রতিদিন", hiragana: "まいにち", readings: "マイ・ニチ", exampleJp: "毎日勉強します。", exampleBn: "প্রতিদিন পড়াশোনা করি।", type: "compound" },
+            { kanji: "店", meaning: "দোকান", hiragana: "みせ", readings: "みせ", exampleJp: "店に入ります。", exampleBn: "দোকানে ঢুকি।" },
+            { kanji: "今", meaning: "এখন", hiragana: "いま", readings: "いま", exampleJp: "今何時ですか。", exampleBn: "এখন কয়টা বাজে?" },
+            { kanji: "昨日", meaning: "গতকাল", hiragana: "きのう", readings: "きのう", exampleJp: "昨日映画を見ました。", exampleBn: "গতকাল সিনেমা দেখেছি।", type: "compound" },
+            { kanji: "今日", meaning: "আজ", hiragana: "きょう", readings: "きょう", exampleJp: "今日は暑いです。", exampleBn: "আজ গরম।", type: "compound" },
+            { kanji: "明日", meaning: "আগামীকাল", hiragana: "あした", readings: "あした", exampleJp: "明日会いましょう。", exampleBn: "আগামীকাল দেখা করি।", type: "compound" },
+            { kanji: "先月", meaning: "গত মাস", hiragana: "せんげつ", readings: "セン・ゲツ", exampleJp: "先月旅行しました。", exampleBn: "গত মাসে ভ্রমণ করেছি।", type: "compound" },
+            { kanji: "今月", meaning: "এই মাস", hiragana: "こんげつ", readings: "コン・ゲツ", exampleJp: "今月は忙しいです。", exampleBn: "এই মাস ব্যস্ত।", type: "compound" },
+            { kanji: "来月", meaning: "আগামী মাস", hiragana: "らいげつ", readings: "ライ・ゲツ", exampleJp: "来月日本へ行きます。", exampleBn: "আগামী মাসে জাপানে যাব।", type: "compound" },
+            { kanji: "先週", meaning: "গত সপ্তাহ", hiragana: "せんしゅう", readings: "セン・シュウ", exampleJp: "先週休みでした。", exampleBn: "গত সপ্তাহে ছুটি ছিল।", type: "compound" },
+            { kanji: "今週", meaning: "এই সপ্তাহ", hiragana: "こんしゅう", readings: "コン・シュウ", exampleJp: "今週は試験です。", exampleBn: "এই সপ্তাহে পরীক্ষা।", type: "compound" },
+            { kanji: "来週", meaning: "আগামী সপ্তাহ", hiragana: "らいしゅう", readings: "ライ・シュウ", exampleJp: "来週会いましょう。", exampleBn: "আগামী সপ্তাহে দেখা করি।", type: "compound" },
+            { kanji: "去年", meaning: "গত বছর", hiragana: "きょねん", readings: "キョ・ネン", exampleJp: "去年来ました。", exampleBn: "গত বছর এসেছি।", type: "compound" },
+            { kanji: "今年", meaning: "এই বছর", hiragana: "ことし", readings: "ことし", exampleJp: "今年はいい年です。", exampleBn: "এই বছর ভালো।", type: "compound" },
+            { kanji: "来年", meaning: "আগামী বছর", hiragana: "らいねん", readings: "ライ・ネン", exampleJp: "来年帰ります。", exampleBn: "আগামী বছর ফিরব।", type: "compound" },
+            { kanji: "父", meaning: "বাবা", hiragana: "ちち", readings: "ちち", exampleJp: "父は会社員です。", exampleBn: "বাবা চাকরিজীবী।" },
+            { kanji: "母", meaning: "মা", hiragana: "はは", readings: "はは", exampleJp: "母は優しいです。", exampleBn: "মা দয়ালু।" },
+            { kanji: "兄さん", meaning: "বড় ভাই", hiragana: "にいさん", readings: "にい・さん", exampleJp: "お兄さんは学生ですか。", exampleBn: "বড় ভাই কি ছাত্র?", type: "compound" },
+            { kanji: "妹", meaning: "ছোট বোন", hiragana: "いもうと", readings: "いもうと", exampleJp: "妹がいます。", exampleBn: "ছোট বোন আছে।" },
+            { kanji: "車", meaning: "গাড়ি", hiragana: "くるま", readings: "くるま", exampleJp: "車を運転します。", exampleBn: "গাড়ি চালাই।" },
             { kanji: "電車", meaning: "ট্রেন", hiragana: "でんしゃ", readings: "デン・シャ", exampleJp: "電車に乗ります。", exampleBn: "ট্রেনে চড়ি।", type: "compound" },
             { kanji: "電話", meaning: "টেলিফোন", hiragana: "でんわ", readings: "デン・ワ", exampleJp: "電話をかけます。", exampleBn: "ফোন করি।", type: "compound" },
-            { kanji: "食べ物", meaning: "খাবার", hiragana: "たべもの", readings: "ショク・ブツ", exampleJp: "日本の食べ物が好きです。", exampleBn: "জাপানি খাবার পছন্দ করি।", type: "compound" },
-            { kanji: "飲み物", meaning: "পানীয়", hiragana: "のみもの", readings: "イン・ブツ", exampleJp: "飲み物を買います。", exampleBn: "পানীয় কিনি।", type: "compound" }
+            { kanji: "電気", meaning: "বিদ্যুৎ", hiragana: "でんき", readings: "デン・キ", exampleJp: "電気をつけます。", exampleBn: "বাতি জ্বালাই।", type: "compound" },
+            { kanji: "元気", meaning: "সুস্থ / ভালো", hiragana: "げんき", readings: "ゲン・キ", exampleJp: "お元気ですか。", exampleBn: "আপনি কেমন আছেন?", type: "compound" },
+            { kanji: "天気", meaning: "আবহাওয়া", hiragana: "てんき", readings: "テン・キ", exampleJp: "いい天気ですね。", exampleBn: "আবহাওয়া ভালো!", type: "compound" },
+            { kanji: "字", meaning: "বর্ণ / অক্ষর", hiragana: "じ", readings: "ジ", exampleJp: "きれいな字ですね。", exampleBn: "সুন্দর অক্ষর!" },
+            { kanji: "学校", meaning: "বিদ্যালয়", hiragana: "がっこう", readings: "ガク・コウ", exampleJp: "学校へ行きます。", exampleBn: "স্কুলে যাই।", type: "compound" },
+            { kanji: "大学", meaning: "বিশ্ববিদ্যালয়", hiragana: "だいがく", readings: "ダイ・ガク", exampleJp: "大学で勉強します。", exampleBn: "বিশ্ববিদ্যালয়ে পড়ি।", type: "compound" },
+            { kanji: "先生", meaning: "শিক্ষক", hiragana: "せんせい", readings: "セン・セイ", exampleJp: "先生に聞きます。", exampleBn: "শিক্ষককে জিজ্ঞেস করি।", type: "compound" },
+            { kanji: "日本語", meaning: "জাপানি ভাষা", hiragana: "にほんご", readings: "ニホン・ゴ", exampleJp: "日本語を話します。", exampleBn: "জাপানি ভাষায় কথা বলি।", type: "compound" },
+            { kanji: "日本人", meaning: "জাপানি মানুষ", hiragana: "にほんじん", readings: "ニホン・ジン", exampleJp: "日本人の友だちです。", exampleBn: "জাপানি বন্ধু।", type: "compound" },
+            { kanji: "日本", meaning: "জাপান", hiragana: "にほん", readings: "ニホン", exampleJp: "日本に住んでいます。", exampleBn: "জাপানে থাকি।", type: "compound" },
+            { kanji: "英語", meaning: "ইংরেজি ভাষা", hiragana: "えいご", readings: "エイ・ゴ", exampleJp: "英語がわかります。", exampleBn: "ইংরেজি বুঝি।", type: "compound" },
+            { kanji: "中国語", meaning: "চীনা ভাষা", hiragana: "ちゅうごくご", readings: "チュウ・コク・ゴ", exampleJp: "中国語を勉強します。", exampleBn: "চীনা ভাষা শিখি।", type: "compound" },
+            { kanji: "先に", meaning: "সবার আগে / প্রথমে", hiragana: "さきに", readings: "さき(に)", exampleJp: "お先に失礼します。", exampleBn: "আমি আগে বিদায় নিচ্ছি।" },
+            { kanji: "半", meaning: "অর্ধেক", hiragana: "はん", readings: "ハン", exampleJp: "一時半です。", exampleBn: "দেড়টা বাজে।" },
+            { kanji: "分", meaning: "মিনিট", hiragana: "ぷん / ふん", readings: "フン・プン", exampleJp: "五分待ちます。", exampleBn: "৫ মিনিট অপেক্ষা করি।" },
+            { kanji: "半分", meaning: "অর্ধেক", hiragana: "はんぶん", readings: "ハン・ブン", exampleJp: "半分食べました。", exampleBn: "অর্ধেক খেয়েছি।", type: "compound" },
+            { kanji: "同じ", meaning: "একই রকম", hiragana: "おなじ", readings: "おな(じ)", exampleJp: "同じ色です。", exampleBn: "একই রং।" },
+            { kanji: "町", meaning: "শহর", hiragana: "まち", readings: "まち", exampleJp: "静かな町です。", exampleBn: "শান্ত শহর।" },
+            { kanji: "下町", meaning: "নিচু শহর / পুরনো শহর", hiragana: "したまち", readings: "した・まち", exampleJp: "下町を歩きます。", exampleBn: "পুরনো শহরে হাঁটি।", type: "compound" },
+            { kanji: "村", meaning: "গ্রাম", hiragana: "むら", readings: "むら", exampleJp: "小さい村です。", exampleBn: "ছোট গ্রাম।" },
+            { kanji: "村人", meaning: "গ্রামবাসী", hiragana: "むらびと", readings: "むら・びと", exampleJp: "村人は親切です。", exampleBn: "গ্রামবাসীরা দয়ালু।", type: "compound" },
+            { kanji: "男", meaning: "পুরুষ", hiragana: "おとこ", readings: "おとこ", exampleJp: "男の人がいます。", exampleBn: "পুরুষ মানুষ আছে।" },
+            { kanji: "子ども", meaning: "শিশু", hiragana: "こども", readings: "こども", exampleJp: "子どもが遊んでいます。", exampleBn: "শিশু খেলছে।", type: "compound" },
+            { kanji: "友だち", meaning: "বন্ধু", hiragana: "ともだち", readings: "ともだち", exampleJp: "友だちと行きます。", exampleBn: "বন্ধুর সাথে যাই।", type: "compound" },
+            { kanji: "新聞", meaning: "সংবাদপত্র", hiragana: "しんぶん", readings: "シン・ブン", exampleJp: "新聞を読みます。", exampleBn: "পত্রিকা পড়ি।", type: "compound" },
+            { kanji: "海", meaning: "সাগর", hiragana: "うみ", readings: "カイ・うみ", exampleJp: "海へ行きます。", exampleBn: "সাগরে যাই।" },
+            { kanji: "川", meaning: "নদী", hiragana: "かわ", readings: "かわ", exampleJp: "長い川です。", exampleBn: "লম্বা নদী।" },
+            { kanji: "色", meaning: "রং", hiragana: "いろ", readings: "いろ", exampleJp: "好きな色は何ですか。", exampleBn: "পছন্দের রং কী?" },
+            { kanji: "雨", meaning: "বৃষ্টি", hiragana: "あめ", readings: "あめ", exampleJp: "雨が降っています。", exampleBn: "বৃষ্টি পড়ছে।" },
+            { kanji: "魚", meaning: "মাছ", hiragana: "さかな", readings: "さかな", exampleJp: "魚を食べます。", exampleBn: "মাছ খাই।" },
+            { kanji: "大きい", meaning: "বড়", hiragana: "おおきい", readings: "おお(きい)", exampleJp: "大きい家です。", exampleBn: "বড় বাড়ি।" },
+            { kanji: "小さい", meaning: "ছোট", hiragana: "ちいさい", readings: "ちい(さい)", exampleJp: "小さいいぬです。", exampleBn: "ছোট কুকুর।" },
+            { kanji: "新しい", meaning: "নতুন", hiragana: "あたらしい", readings: "あたら(しい)", exampleJp: "新しいくつです。", exampleBn: "নতুন জুতা।" },
+            { kanji: "古い", meaning: "পুরাতন", hiragana: "ふるい", readings: "ふる(い)", exampleJp: "古い本です。", exampleBn: "পুরাতন বই।" },
+            { kanji: "長い", meaning: "দীর্ঘ / লম্বা", hiragana: "ながい", readings: "なが(い)", exampleJp: "長い髪です。", exampleBn: "লম্বা চুল।" },
+            { kanji: "短い", meaning: "ছোট / সংকীর্ণ", hiragana: "みじかい", readings: "みじか(い)", exampleJp: "短い休みです。", exampleBn: "ছোট বিরতি।" },
+            { kanji: "高い", meaning: "উঁচু / দামি / লম্বা", hiragana: "たかい", readings: "たか(い)", exampleJp: "高い山です。", exampleBn: "উঁচু পাহাড়।" },
+            { kanji: "低い", meaning: "নিচু", hiragana: "ひくい", readings: "ひく(い)", exampleJp: "低い机です。", exampleBn: "নিচু টেবিল।" },
+            { kanji: "安い", meaning: "সস্তা", hiragana: "やすい", readings: "やす(い)", exampleJp: "安いです。", exampleBn: "সস্তা।" },
+            { kanji: "多い", meaning: "অনেক", hiragana: "おおい", readings: "おお(い)", exampleJp: "人が多いです。", exampleBn: "মানুষ অনেক।" },
+            { kanji: "少ない", meaning: "অল্প", hiragana: "すくない", readings: "すく(ない)", exampleJp: "人が少ないです。", exampleBn: "মানুষ অল্প।" },
+            { kanji: "明るい", meaning: "উজ্জ্বল", hiragana: "あかるい", readings: "あか(るい)", exampleJp: "明るい部屋です。", exampleBn: "উজ্জ্বল ঘর।" },
+            { kanji: "暗い", meaning: "অন্ধকার", hiragana: "くらい", readings: "くら(い)", exampleJp: "暗い道です。", exampleBn: "অন্ধকার রাস্তা।" }
         ];
 
         const compoundDataset = kanjiDataset.filter(item => item.type === 'compound');
+        const counterDataset = kanjiDataset.filter(item => item.type === 'counter');
 
         let quizMode = 'all';
         let quizQuestions = [];
@@ -303,7 +595,9 @@
         const nextBtnText = document.getElementById('next-btn-text');
 
         document.getElementById('home-total-q').textContent = kanjiDataset.length;
+        document.getElementById('all-count-label').textContent = `(${kanjiDataset.length}টি)`;
         document.getElementById('compound-count-label').textContent = `(${compoundDataset.length}টি)`;
+        document.getElementById('counter-count-label').textContent = `(${counterDataset.length}টি)`;
 
         function shuffle(array) {
             const arr = [...array];
@@ -333,6 +627,7 @@
             document.getElementById('mode-all').className = mode === 'all' ? activeClass : inactiveClass;
             document.getElementById('mode-quick').className = mode === 'quick' ? activeClass : inactiveClass;
             document.getElementById('mode-compound').className = mode === 'compound' ? activeClass : inactiveClass;
+            document.getElementById('mode-counter').className = mode === 'counter' ? activeClass : inactiveClass;
         }
 
         function startQuiz() {
@@ -341,11 +636,14 @@
                 selectedDeck = shuffle(kanjiDataset).slice(0, Math.min(25, kanjiDataset.length));
                 quizSubtitle.textContent = `কুইক প্র্যাকটিস • ${selectedDeck.length}টি প্রশ্ন`;
             } else if (quizMode === 'compound') {
-                selectedDeck = shuffle(compoundDataset.length ? compoundDataset : kanjiDataset);
+                selectedDeck = shuffle(compoundDataset);
                 quizSubtitle.textContent = `জোড়া কাঞ্জি • মোট ${selectedDeck.length}টি প্রশ্ন`;
+            } else if (quizMode === 'counter') {
+                selectedDeck = shuffle(counterDataset);
+                quizSubtitle.textContent = `গণনা (Counters) • মোট ${selectedDeck.length}টি প্রশ্ন`;
             } else {
                 selectedDeck = shuffle(kanjiDataset);
-                quizSubtitle.textContent = `২৫টি লেসন • মোট ${selectedDeck.length}টি প্রশ্ন`;
+                quizSubtitle.textContent = `N5 PDF • মোট ${selectedDeck.length}টি প্রশ্ন`;
             }
 
             quizQuestions = selectedDeck.map(correctItem => {
@@ -380,7 +678,7 @@
             liveScore.textContent = `সঠিক: ${score}`;
             progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
 
-            questionTypeBadge.textContent = q.type === 'compound' ? 'জোড়া কাঞ্জি' : 'একক কাঞ্জি';
+            questionTypeBadge.textContent = q.type === 'compound' ? 'জোড়া কাঞ্জি' : (q.type === 'counter' ? 'গণনা (Counter)' : 'একক কাঞ্জি');
             kanjiDisplay.textContent = q.kanji;
 
             explanationCard.classList.add('hidden');
